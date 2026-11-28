@@ -1,94 +1,152 @@
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9677.1795884902432927648
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3294.1795900080595977665
  for <yocto-patches@lists.yoctoproject.org>;
- Sat, 28 Nov 2026 08:55:02 -0800
+ Sat, 28 Nov 2026 13:08:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=FhPftYoL;
- spf=pass (domain: konsulko.com, ip: 209.85.128.42, mailfrom: scott.murray@konsulko.com)
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso91312395e9.1
-        for <yocto-patches@lists.yoctoproject.org>; Sat, 28 Nov 2026 08:55:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795884901; x=1796489701; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=m7qPgtzE6FT2q3pW/fCknkh2eDbw/ORVF8LIKJE4uyo=;
-        b=FhPftYoLg/A+sj/PUxloqHb7Z2hvDdsDvEBNpbK2gd29gwWwE6vUesBpuCSaDuVKOs
-         l4wFZuoqgLcP2Xb3fxHIE5IxSNsH2ZbjaJX18EOs/o554U4Dchn6sn3N/RaunJJIeGFR
-         nYp4qXApDARjfAmIblB+TVgaj39Y1rYHo+8fA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884901; x=1796489701;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=m7qPgtzE6FT2q3pW/fCknkh2eDbw/ORVF8LIKJE4uyo=;
-        b=zXf1MYqXqudgpC6QGXv5zMTaggCtgqQEd+AqX1kJSUBmI2ryuy9aBisP+9hilFsjrH
-         vCYnRw8hBK/l9GXWPntJwJsUo8CSPY6zmW7ft/2el1cD4r5qFjaBkh7Zgjqmt3oxREbn
-         p4RC3Diwky3vKCJEU5Wob7Li+EuZNOPmMoE770WzYSYYYlr6kNNrcJZE3aPXe8stsGXr
-         Q7rvG606vzgh4mdqJhoE11D4qW/NeylDEVwwEn5/7CBnd2PMaUJmBBbI4IFL999Ftpgg
-         9P8Ao9f8dvBJj0hmCVf+2HV5Er42vfPVEcybw4cXewOAWlU7POLKhmHHgW4zFlSoLwhk
-         Rz2w==
-X-Gm-Message-State: APuU4Z9ylJNF95aTLyhhIBVj5dNBnAcAekA5vEB+sJAYD8Ohi3EC3sg/
-	zIHTHDOy5+kwvKa6RDdivY75W9RtqRQo0vUe1VwMC9+zzvx354mWXPWIvMRNRWjnZosMwwcL5Mw
-	5zkbnIqc=
-X-Gm-Gg: AZFdTZdm+XrRMz+DECcYt/8DlBobVs/LQFQm/Lm/dGPxhooaR0Wk8cs/81fvvgFzfbE
-	i2d1i/PNwOMjrGO1Eh5aLOSWpwu5pYdES3wnOBoZV9rk/26eR5iY/SnO6ZYFLsosifcd3p7SVMW
-	m/4w32OHQhZ1IOy1DG7kdPzhRxcLDGNs6dDVqyXOwqLcFJpAR3RlhS8ZhdpF4C7jNSqxlJmjT3g
-	k3Ixx7QBHazsn9mW243Du3M7leLF8gAULmp4wUfbBdebndjsp771DO9s7jZVHc+St2hC4Ae+ceo
-	9z6sVA9WF8Jlv5tV0oB3bA/4Ff94t/HpLuUqZtZX1PaHJ3RYEeBdKMzJknlxQHdlCM7eonNyZ/J
-	BljU7s+Afo7uWNaf15xBjBiEuDYaRhUFbKCIpU5F8ShK3sGeLhvARX3COfrRNBF9Ae2kNQ5QhRT
-	14tiJD2UMvyawfFB9xEBfSb5Eg5qOSVbJJWEzJF/XqPDUf4KgmwrVyNAp3HEF8Hgp3xapa6mXul
-	8G9hNNzIML//rq5JI/xEMLsIIGv5uxxhCEzCgfOmX6qPiaR25my+Mq7GSPvHhDn/OF+4mj6tv8n
-	kNCfF897shRTS8vEd0UuhwlhoKe6VKOYraQQKPAgxQYcx868S5ZQjXBFppSVK2dl4k7EGDMo9Yy
-	jFmNKdPizaKrgoV5Y2iltIZv1JR2NbGGTAysLf1Ya5KQbkVmVFF4=
-X-Received: by 2002:a05:600c:3ba4:b0:4ba:493b:3401 with SMTP id 5b1f17b1804b1-4bb8880abafmr676859815e9.9.1795884900501;
-        Sat, 28 Nov 2026 08:55:00 -0800 (PST)
-Return-Path: <scott.murray@konsulko.com>
-Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853ca452sm755951155e9.15.2026.11.28.08.54.59
-        for <yocto-patches@lists.yoctoproject.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:55:00 -0800 (PST)
-From: Scott Murray <scott.murray@konsulko.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@suomi24.fi header.s=MBO0001 header.b=xuSBBtud;
+ spf=pass (domain: suomi24.fi, ip: 80.241.56.152, mailfrom: esa.jaaskela@suomi24.fi)
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jcNCx5GdNzKmBV;
+	Sat, 28 Nov 2026 22:07:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suomi24.fi; s=MBO0001;
+	t=1795900077;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=fwkH26HuSdk2L6/ZdJkXKjqsPxaovLX3Ul+DXD00c+Y=;
+	b=xuSBBtudbCtbBHLF74hdfv06F4XcuM9/66Hn1LyTmYqz852a98y4MBzbt1xwmi94asGEcV
+	wPRkNs9S3yyfkVC+CS4nQRMJ2NB8e8yHPzwrNGzhezpBjXGaFazIJxlHTIB3tEV15btxMZ
+	wkMUvY1kkLo4HxngLgu2xZJaHiNjqdW12uGNckL7nHgh1lpYvM0SlVwtpe4rNughKJLsl0
+	/lJ5tx6tenAGxFCVtBWD0qJJrO5PPvUsA+8A+HDJtgRuo7ixpmn4jCSj8T0deuB5Rez1aM
+	BfwTdlzSkZUCiQbGv3aDmH4i24e9ljrnDRMR4XZVigEC1niF/upJ4kdu3Nd2qA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of esa.jaaskela@suomi24.fi designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=esa.jaaskela@suomi24.fi
+From: Esa Jaaskela <esa.jaaskela@suomi24.fi>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-security][wrynose][PATCH 14/14] sssd: Upgrade 2.13.1 -> 2.13.2
-Date: Sat, 28 Nov 2026 18:54:32 +0200
-Message-ID: <3b3a25cf5d2dc252815b182daa0dbd6c9fb65d91.1795883420.git.scott.murray@konsulko.com>
+Cc: Esa Jaaskela <esa.jaaskela@suomi24.fi>
+Subject: [meta-security][PATCH] dmverity: Check the root device before sleeping
+Date: Sat, 28 Nov 2026 23:07:46 +0200
+Message-ID: <20261128210746.461103-1-esa.jaaskela@suomi24.fi>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1795883420.git.scott.murray@konsulko.com>
-References: <cover.1795883420.git.scott.murray@konsulko.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jcNCx5GdNzKmBV
+Content-Transfer-Encoding: quoted-printable
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 28 Nov 2026 16:55:11 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5584
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 28 Nov 2026 21:08:07 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5585
 Content-Type: text/plain; charset="utf-8"
 
-Release notes:
-https://sssd.io/release-notes/sssd-2.13.2.html
+The loop that waits for the root device resolves root=3D and then sleeps
+for rootdelay seconds before it checks the result. Before the loop,
+only a PARTUUID=3D root is resolved, so with any other form of root=3D th=
+e
+boot always waits rootdelay seconds (1 by default), even when the
+device already exists.
 
-Signed-off-by: Scott Murray <scott.murray@konsulko.com>
+Move resolving root=3D into dmverity_root_device(), and call it before
+the loop and after each sleep, so that the boot waits only while the
+root device does not exist.
+
+Signed-off-by: Esa Jaaskela <esa.jaaskela@suomi24.fi>
 ---
- .../recipes-security/sssd/{sssd_2.13.1.bb => sssd_2.13.2.bb}    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename dynamic-layers/networking-layer/recipes-security/sssd/{sssd_2.13.1.bb => sssd_2.13.2.bb} (98%)
+ .../initramfs-framework-dm/dmverity           | 51 ++++++++++---------
+ 1 file changed, 27 insertions(+), 24 deletions(-)
 
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.1.bb b/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
-similarity index 98%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.1.bb
-rename to dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
-index 1e71300..303a121 100644
---- a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.1.bb
-+++ b/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
-@@ -24,7 +24,7 @@ SRC_URI = "https://github.com/SSSD/sssd/releases/download/${PV}/${BP}.tar.gz \
-            file://fix-ldblibdir.patch \
-            file://musl_fixup.patch \
-            "
--SRC_URI[sha256sum] = "05ea79e89f0be399983925b8874ac196d6dc5fd4416f83609557b9fc8ef798b5"
-+SRC_URI[sha256sum] = "449d2e69dfc7fbbadaf971514561482abdcabd08014ea942323a28862de9f328"
- 
- inherit autotools pkgconfig gettext python3native features_check systemd useradd github-releases
- 
--- 
+diff --git a/recipes-core/initrdscripts/initramfs-framework-dm/dmverity b=
+/recipes-core/initrdscripts/initramfs-framework-dm/dmverity
+index 1923490..4b29af4 100644
+--- a/recipes-core/initrdscripts/initramfs-framework-dm/dmverity
++++ b/recipes-core/initrdscripts/initramfs-framework-dm/dmverity
+@@ -4,6 +4,31 @@ dmverity_enabled() {
+     return 0
+ }
+=20
++dmverity_root_device() {
++    case "${bootparam_root}" in
++        ID=3D*)
++            realpath /dev/disk/by-id/${bootparam_root#ID=3D} 2>/dev/null
++            ;;
++        LABEL=3D*)
++            realpath /dev/disk/by-label/${bootparam_root#LABEL=3D} 2>/de=
+v/null
++            ;;
++        PARTLABEL=3D*)
++            realpath /dev/disk/by-partlabel/${bootparam_root#PARTLABEL=3D=
+} 2>/dev/null
++            ;;
++        PARTUUID=3D*)
++            realpath /dev/disk/by-partuuid/${bootparam_root#PARTUUID=3D}=
+ 2>/dev/null
++            ;;
++        PATH=3D*)
++            realpath /dev/disk/by-path/${bootparam_root#PATH=3D} 2>/dev/=
+null
++            ;;
++        UUID=3D*)
++            realpath /dev/disk/by-uuid/${bootparam_root#UUID=3D} 2>/dev/=
+null
++            ;;
++        *)
++            echo "${bootparam_root}"
++    esac
++}
++
+ dmverity_run() {
+     DATA_SIZE=3D"__not_set__"
+     DATA_BLOCK_SIZE=3D"__not_set__"
+@@ -43,39 +68,17 @@ dmverity_run() {
+ 	    return
+     fi
+=20
+-    RDEV=3D"$(realpath /dev/disk/by-partuuid/${bootparam_root#PARTUUID=3D=
+} 2>/dev/null)"
++    RDEV=3D"$(dmverity_root_device)"
+     while [ ! -b "${RDEV}" ]; do
+         if [ $(( $C * $delay )) -gt $timeout ]; then
+             fatal "Root device resolution failed"
+             exit 1
+         fi
+=20
+-        case "${bootparam_root}" in
+-            ID=3D*)
+-                RDEV=3D"$(realpath /dev/disk/by-id/${bootparam_root#ID=3D=
+} 2>/dev/null)"
+-                ;;
+-            LABEL=3D*)
+-                RDEV=3D"$(realpath /dev/disk/by-label/${bootparam_root#L=
+ABEL=3D} 2>/dev/null)"
+-                ;;
+-            PARTLABEL=3D*)
+-                RDEV=3D"$(realpath /dev/disk/by-partlabel/${bootparam_ro=
+ot#PARTLABEL=3D} 2>/dev/null)"
+-                ;;
+-            PARTUUID=3D*)
+-                RDEV=3D"$(realpath /dev/disk/by-partuuid/${bootparam_roo=
+t#PARTUUID=3D} 2>/dev/null)"
+-                ;;
+-            PATH=3D*)
+-                RDEV=3D"$(realpath /dev/disk/by-path/${bootparam_root#PA=
+TH=3D} 2>/dev/null)"
+-                ;;
+-            UUID=3D*)
+-                RDEV=3D"$(realpath /dev/disk/by-uuid/${bootparam_root#UU=
+ID=3D} 2>/dev/null)"
+-                ;;
+-            *)
+-                RDEV=3D"${bootparam_root}"
+-        esac
+         debug "Sleeping for $delay second(s) to wait root to settle..."
+         sleep $delay
+         C=3D$(( $C + 1 ))
+-
++        RDEV=3D"$(dmverity_root_device)"
+     done
+=20
+     veritysetup \
+--=20
 2.47.3
 
