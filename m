@@ -1,95 +1,109 @@
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.27396.1796021032806514620
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.28658.1796028841543362181
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 22:43:53 -0800
+ Mon, 30 Nov 2026 00:54:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=diPVJ1iK;
- spf=pass (domain: konsulko.com, ip: 209.85.221.50, mailfrom: scott.murray@konsulko.com)
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso4579948f8f.1
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:52 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=qQd7lU2a;
+ spf=pass (domain: gmail.com, ip: 209.85.221.49, mailfrom: rybczynska@gmail.com)
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so9873826f8f.2
+        for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:54:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796021031; x=1796625831; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fDVvLYZaP33wj/Z3NIlGowVNI131L5Cxb+XI+sUjnxk=;
-        b=diPVJ1iKCbQO8ycWZcbnBRafBPJyy5p0gLNPg6szzR93HNPmG2+fTvWFC5Ra0jLaSX
-         9pcKNxr5On0ltn6VzhxriX2RDJE5xYCGXGBD4iTY4WaYI1r+k0lUJw6IeZj1Qg2/y1cn
-         X+hko120ZJl8WS1Bi74spXfqIm3D999oO6UCo=
+        d=gmail.com; s=20260707; t=1796028840; x=1796633640; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LJZK/1HS5kXTzoqwImCL5ZTAuuiULqbJiQJoCGXrDfo=;
+        b=qQd7lU2aC6yvx5uSpmd9EfkPeVFBw3PXyITDP/roytj9ZgOMy9OgEe9tn8ZWXKsILG
+         5tnZPEccP+iQpTJDEdIZHDHWm5rmfLWt18XT1QGIcfeFZr4VG88JCN055949dO5XWSfd
+         Bb+dqiw8WWwzKUXqPLxQpgmuuDQv2WbkvgXlYFAK4QYRBZXAfd8CC6bQrQlOimOf9jf6
+         wF4eMLxmoY0ADrAOQz5mPuyoFY7WtZzI+HDxV2iZss78bgPHjfQO4E5Q/qz+jZ0+vJtx
+         H0xIX9YeTAW+myddgMNz3U4EByBcOpUYE8QtNwY1xYYpfousDz7xgMMQ2wI81W9MJj39
+         MiOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796021031; x=1796625831;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fDVvLYZaP33wj/Z3NIlGowVNI131L5Cxb+XI+sUjnxk=;
-        b=qzKEPtkGYwLMsXATquKCL8/noP+SXfhPul/WcMpTuaNPfnOG0Hdv8WVM0kQw9zN1oM
-         lmQJyXbGSxKIdELIbr3km2kOC1tOzAGqE+18ihlQehFC0de75hnwv1doiLd5LCdXJAVp
-         GPJcseg46u/m/OoAXvdYbZmT4Tln5vK2u++upGoLS97xfmf9Ml6jtrBdm7DdWKHhlq80
-         DkTZjYrU9ACphzBfeSRgOMxigFwqcfa5c3GuNWEQDM7o8+n2awFKCIfNY3SM0ttA47hn
-         ZlkGgbyS/bOThZLvPH0Meq3YFt8RQ/KuKOpnpgTohUK7Y9kL22rf2O3VD+cztujSQ6y1
-         E8DA==
-X-Gm-Message-State: APuU4Z/fkFG9Nol0Op9Cjuv3aGEqkq82TuqH/jLgP6ktbLt+0x19tcOZ
-	2en+cujFRVD/egpeVglpi+uFmLuyHOBdpeMIkc/DLyMThM7rp73VJc1iHguUnxuFgaX23fh40GR
-	lDyPi25U=
-X-Gm-Gg: AZFdTZegMUwLSjwYTOPzXDemGDuYuljsPK1raO3Bng1CUe08+RqzDDN4yNFbnNR6eMu
-	hk43c07fTdKFsBhG+LD1+86ao1ZtTqKvnc2WBrAFiU6Os3I9gYLANR2vwvFjfYbQWt37IH68PIY
-	doRamhqlMaj0xeR5boRKKr/8D9pmsKMij4gY5jpeGbZFur53SnIthKft0LXtEuVktjtx06NJDPx
-	R6LCRQgplc2y6mNSoPVnwueQuN9STbrUxtkCi5A+LERrSNBDs6aM1ZqOQn3rxAGLxOgzw5tP/58
-	21HZQJoVf+pcVwqvkoN68JabMga1rWpHbcUeWGbJ/SRkGgEsVVbtv2xvG2DS8ZUL/lzv590KdZq
-	GhIiO36CVVbwFc77PVfigNqTmh5j1yixtnyUCfNaXlTdMxWaRWOF+NhsNLccj9MgcYvkrkHNSWb
-	qa80lacbJFENbe+E6mpNvO7tZ8muCGpRb5qaiAmBKcqIAY5gnNiysjDVc2xzwGcG4gzLIDjMQ4j
-	zkNJEojAMRKnWOCbCtLmaLqBX8cX50Ex51qMwD1IjPe5vs1Ef9LHKr85EiYBaHE8HrcEODTn9HO
-	GND3emuVBSp/hC0HvonbRmPUy5RS1PbAdOQJvRsJnqPxObZGvIMWkU+X1GHxxX2FjUDXo6leGn7
-	Zsqj1/6uqW6DRufkGYoc2mvRwwkSgUYvVhAJaeUOV1uInfxaV7c7x
-X-Received: by 2002:a5d:64c9:0:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4aec8ff24c1mr53778434f8f.49.1796021030991;
-        Sun, 29 Nov 2026 22:43:50 -0800 (PST)
-Return-Path: <scott.murray@konsulko.com>
-Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.49
-        for <yocto-patches@lists.yoctoproject.org>
+        d=1e100.net; s=20260707; t=1796028840; x=1796633640;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LJZK/1HS5kXTzoqwImCL5ZTAuuiULqbJiQJoCGXrDfo=;
+        b=krW8n8bH/vYPdMRuoRJLsn5lXFlR7XQsC/FY9BRGirSO8alsBvNDIHsmARn8bF4G0Z
+         c9nWxUG0J2oUi6APEfK28RzJB/Pip8sx249q3hEdiHvd4mPi9qeJ3QxNnyEBJPHYAwqE
+         WAOGEIStl5tNMmmqLIHJgKKdTCukO8dVVMx29codtbiCDK14eDknO3Ku1R5rpPxOyW1W
+         NlYmllsniyaiUiZkZOEz7r6AnCZdUjBNrXT+Gxu3CCbFdNE6g7BHtwoI9j4r8GJRDjon
+         ZaIupiHG2HLcunN7jx4+eraNSpHOqaWUAkP8MAdcS6+l7Mt8O7WiOAdnlvgTtduKH4EI
+         86NA==
+X-Gm-Message-State: APuU4Z/YwK0iDDIGY5BXKccbRnOqR6tDMrZAqOMIXFB59JhYQEHkwm+X
+	JYGwWci+pfzCvRfhjyIeHbnXEzhLD4YxMjOF8ygfMyI6RUu7Wl3ixPw7ohsRKw==
+X-Gm-Gg: AZFdTZcrA4w/xWPqhrOp/6z6XPjLP+39Z+VUcrogPUW2Ff+Yr1FGC8LiI+rkhte9yz0
+	D8cjWuVNZECGIsXrHzzbyN5Bnt3c868OlqW/KV8RjxZz5JIilwUDkF9s3+z81jkJ7GnRfailNHG
+	NOqzQ7MT92R1ytxqTCKNAiOT2JRNgaDD+7VdEyL8oa/VMeF0uLVWiAhSBHq5DK6I+Jt1sXQJwj/
+	bzOGRF3GwzVbSfEMoVfVa+futhx6OE83WwGcAkE8RnOiiJ4M2cVc1F4tWUMqVJb1ecpwXox4MCV
+	jFHumERg067CEl4fCPKifTrVkidGIrOKbD6FzhImngXzilVYfbi0i8ewJ7JPCE6NCAKBnaUQSFj
+	kHGWNicFaw4K2mvdIcS2n9JU4vT3KXmYFllBLwYUhLGYTmCfKv59mGnM921KeYKUnD4IOR079u5
+	I2Davocx96Fn7Z3yWy6WNLyugfpeTgOchfn66yJoqzUzMBQWZpV1HLar/OaqfxnZ/fI4nAcjoHE
+	V9uyf0TeMCjjQwgrxjVUIvlzdUJWOF+ic/VWaNYmVwpDYPdzoGdbLGSZ04ASc6CKb4LK/n5QTfb
+	im/O0qGwn6u97oAasF7cnuffaTglVdSm74KhOOurbZ5Sel0ZgayPKQAY4xqk+dxJnWEdVFvPBcg
+	qVRjGfs0O9PqJCjF8MU16u2eYGzrZPyW8mMidFCpegIlBEVlOE7X/c2KUcDzeHiHam1fombT5zT
+	KBDUGTuhDNBA==
+X-Received: by 2002:a05:6000:4a15:b0:49f:eb4b:faa3 with SMTP id ffacd0b85a97d-4abb2168f46mr63689469f8f.9.1796028839523;
+        Mon, 30 Nov 2026 00:53:59 -0800 (PST)
+Return-Path: <rybczynska@gmail.com>
+Received: from host2.home (88-170-249-143.subs.proxad.net. [88.170.249.143])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm62236592f8f.37.2026.11.30.00.53.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:43:49 -0800 (PST)
-From: Scott Murray <scott.murray@konsulko.com>
+        Mon, 30 Nov 2026 00:53:59 -0800 (PST)
+From: Marta Rybczynska <rybczynska@gmail.com>
+X-Google-Original-From: Marta Rybczynska <marta.rybczynska@ygreky.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-security][scarthgap][PATCH 27/27] aide: upgrade 0.19.3 -> 0.19.5
-Date: Mon, 30 Nov 2026 08:43:12 +0200
-Message-ID: <12c1ddce4f839e37fd0de32f51edaf932c039286.1796019369.git.scott.murray@konsulko.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796019369.git.scott.murray@konsulko.com>
-References: <cover.1796019369.git.scott.murray@konsulko.com>
+Cc: Marta Rybczynska <marta.rybczynska@ygreky.com>
+Subject: [meta-security][PATCH 1/2] README.md: update links
+Date: Mon, 30 Nov 2026 09:53:49 +0100
+Message-ID: <20261130085350.20519-1-marta.rybczynska@ygreky.com>
+X-Mailer: git-send-email 2.53.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:44:01 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5627
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 08:54:05 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5628
 Content-Type: text/plain; charset="utf-8"
 
-Release notes:
-https://github.com/aide/aide/releases/tag/v0.19.4
-https://github.com/aide/aide/releases/tag/v0.19.5
+git: links are no longer supported, we should use https: now.
 
-Signed-off-by: Scott Murray <scott.murray@konsulko.com>
+Signed-off-by: Marta Rybczynska <marta.rybczynska@ygreky.com>
 ---
- recipes-ids/aide/{aide_0.19.3.bb => aide_0.19.5.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename recipes-ids/aide/{aide_0.19.3.bb => aide_0.19.5.bb} (96%)
+ README.md | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/recipes-ids/aide/aide_0.19.3.bb b/recipes-ids/aide/aide_0.19.5.bb
-similarity index 96%
-rename from recipes-ids/aide/aide_0.19.3.bb
-rename to recipes-ids/aide/aide_0.19.5.bb
-index 58aae58..8058148 100644
---- a/recipes-ids/aide/aide_0.19.3.bb
-+++ b/recipes-ids/aide/aide_0.19.5.bb
-@@ -10,7 +10,7 @@ SRC_URI = "https://github.com/aide/aide/releases/download/v${PV}/${BPN}-${PV}.ta
-            file://aide.conf \
- "
+diff --git a/README.md b/README.md
+index c92d3f2..cacc4fd 100644
+--- a/README.md
++++ b/README.md
+@@ -30,10 +30,10 @@ Dependencies
  
--SRC_URI[sha256sum] = "6513170bb5b8c22802dd1b72f02d8aa9f432aef2b4470522db03e755212a3f47"
-+SRC_URI[sha256sum] = "6b004557e9493048ceb5fa84fb44b904c16e23bed8850dc21316e7c44247a350"
+ This layer depends on:
  
- UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
+-  URI: git://git.openembedded.org/openembedded-core
++  URI: https://git.openembedded.org/openembedded-core
+   branch: [same one as checked out for this layer]
  
+-  URI: git://git.openembedded.org/meta-openembedded/meta-oe
++  URI: https://git.openembedded.org/meta-openembedded
+   branch: [same one as checked out for this layer]
+ 
+ Adding the security layer to your build
+@@ -55,11 +55,11 @@ other layers needed. e.g.:
+ Optional Dynamic layer dependancy
+ ======================================
+ 
+-  URI: git://git.openembedded.org/meta-openembedded/meta-oe
++  URI: https://git.openembedded.org/meta-openembedded/meta-oe
+ 
+-  URI: git://git.openembedded.org/meta-openembedded/meta-perl
++  URI: https://git.openembedded.org/meta-openembedded/meta-perl
+ 
+-  URI: git://git.openembedded.org/meta-openembedded/meta-python
++  URI: https://git.openembedded.org/meta-openembedded/meta-python
+ 
+   BBLAYERS += "/path/to/layer/meta-openembedded/meta-oe"
+   BBLAYERS += "/path/to/layer/meta-openembedded/meta-perl"
 -- 
-2.47.3
+2.53.0
 
