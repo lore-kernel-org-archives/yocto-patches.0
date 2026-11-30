@@ -1,204 +1,155 @@
-Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.3])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.31797.1796044044728116442
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.32267.1796045876651368883
  for <yocto-patches@lists.yoctoproject.org>;
- Mon, 30 Nov 2026 05:07:25 -0800
+ Mon, 30 Nov 2026 05:37:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=MjYLUlef;
- spf=pass (domain: est.tech, ip: 52.101.70.3, mailfrom: david.nystrom@est.tech)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gtykdFcmDrMlkoApghmyrKu/nSzLQEae0Mcg6syypSRK/hmHUf81r+Q95YafsVEcZBGGwxa4Jd2Qln7Z+rrClg8dkbcnEe3VpTX4PJYiYhF08+2LBkVxssvfDyJxm7mbuBjNC92mYg+iMqh+CYyfU76vcpO8Nvb73jeLq32SNV8NhMel/0LbUfidIZOHYAFI6aaTMjlofxTtmXAalP/nckgoHK/HAlOGcwoZn1IuyhG5orKmnnffRXHlO7/WuTQ4D9GPgnF8+7QL4GhKIZvgaQNaCdbBZvOYU1NbiQvrt/ZYt8EZCSE4M+uqo1HwNU/StoCrfJE05BvjvcdwX7W2HA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pLVQtjgUcncx56CecbMC1/mRimwhpfi5mvB7bED7f2c=;
- b=RBsBf9lTjx9S4dsIFh4wz51ll8XOrZgNc/U/p4Foqspu8/BwS30Z3BZM/jKR0VweB97f9Tzhlwqk/HjyTHqhDM5XQ+lVr8GzY2Ky6cvnwHqhXIOuP1tRY3DqT/eM9WKqtDn+p2I/KtE2XOAqh9mOYtPY34n2kxDPqqiAtOyBDe/cBpNaSVnUX/+kEb8sL+JwGY1iWM7+/QhCbozkZMKc5jkFKfFars8UVFdYPxgpIzwR2bMT96q5FrsxujaSNygqIFiqdzJ+3/7k9ndzTt7Ns9oJ+zvin+IDgh0gVcJzM1SGJUtr3EVTUEa1X84Uk7m5aUHAdA4EQJ6vhwLHn2LiGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pLVQtjgUcncx56CecbMC1/mRimwhpfi5mvB7bED7f2c=;
- b=MjYLUlef6Yl+ftiVsSXGXLg0SSYcMnmiEO0YhEfC5HRdGkoZEWnjRDiVc84jVVSEy6rtBGQeMinQ7pgq2b8gtnyXie5AAMCSNiRZJJFpX5j0pgT+Y7p5RwOkI6eN9aI09FiVn2VYzpP5ROb4N7LZLYoTD3oTQlEqgfOLuOKIYlErIOmlWZ2HDJEzgCs048xzDE0OOeFCpk3XsAOSuT7PMY1CRP8FEUJJ5JAt1tm3SmkX+8dIChSyAnih5LH7nt3fDqRR7uqrOUEYfLRftfTPXVaykhxwMf053mxqR4+4s/eYCRXYvp/EhsVrVUjsJl+hPdBOcket4pTPMFAT5yST6A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by AM0P189MB0723.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:208:192::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 13:07:20 +0000
-Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 13:07:20 +0000
-From: =?UTF-8?q?David=20Nystr=C3=B6m?= <david.nystrom@est.tech>
-To: yocto-patches@lists.yoctoproject.org
-CC: =?UTF-8?q?David=20Nystr=C3=B6m?= <david.nystrom@est.tech>
-Subject: [pseudo][PATCH] test-glibc-symver: Add test for glibc version deps
-Date: Mon, 30 Nov 2026 14:06:50 +0100
-Message-ID: <20261130130650.942556-1-david.nystrom@est.tech>
-X-Mailer: git-send-email 2.53.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: GVX0EPF0009E2FE.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:400::3ee) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18)
-Return-Path: david.nystrom@est.tech
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=VG2cwI6n;
+ spf=pass (domain: gmail.com, ip: 209.85.218.47, mailfrom: mateuszmar2@gmail.com)
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c516a574bffso718052366b.3
+        for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 05:37:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796045875; x=1796650675; darn=lists.yoctoproject.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vaSVqruAbehgRKdoRoTys850nzrBn3Ns8gRwV+Mijok=;
+        b=VG2cwI6n9LVHsNJ9HojtT3X/Ek/EuNtQMIe9JPTXSho6eNk7Kt9F0c6nx+MKX0dacA
+         9S5Uv3Gox3n0lIGhyZ7DtSJOjBIeUO2mFcMkxiztlABDlOc4IaFmFTuxTRkh+rwxH+Lo
+         Ky5DA7u16q7s23Js8cfF1YPB+DpVgENIJtBPANxojiGqq50DxEz3tSq7XBka7FhO9J0W
+         GRJb+lcQP7F2PZ4Nfy5IqZoxrs5XWeHr07/bdrJeliiF+KUKavqs2eiBgwPyuhOm+96i
+         qlhsziuOzM9PlQRBTLpTKQ6gc0REzSBzFdnSmgwmHg1lIZcBLtLVTPXjj3zmVqcTbp3/
+         Ow9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045875; x=1796650675;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=vaSVqruAbehgRKdoRoTys850nzrBn3Ns8gRwV+Mijok=;
+        b=e390EMD/74HEznx+Tx+/tRD5HFf8rleuXohc6jIPhTECj/vGnUIS9Eh4Z26EoMt1OD
+         TYJDjN+xioRpFhwTqW0CFRYkZS9imFHWG2EOO3NAII+6hZOv4BhZgaGt7V+DeYco33uI
+         KnQnRqQwy/jrUXyUfA80A5UqQLK5Yn/L7RaypzJ6J8YzQ7DOLjy9QJkciKsaHtrGxQjp
+         BnYvSPGbzdxg3dTwOEcflZ/FT66MfoCqZVFxKDHjRdL1XpohHIBaxUnMdf5jzxD2kI6H
+         emkhFlyaUsPKPr3BFHuvNPBF0kPBmjJpLU2rrPYD8T2wYP48J6ypL+JCt2D2egeoHSDT
+         vuHA==
+X-Gm-Message-State: APuU4Z/5f8AHDFbsa8zHewq4bUhKBU7H5/c5+a6eFA3AsbVH9D45TwC1
+	jfmcRhC6ZoR9G7z1PgyifC2+KhY7XOg0fTcLTKmw7b/EZy1bJ3hQpzLD
+X-Gm-Gg: AZFdTZeEcwhQVZmvVVPiZ8AH8ugWXJknOj1SIhvwHFLmaZCToELVnG6S6ZJLACdVPR+
+	F2k8RqB7p+4vurKw8OA3GqvH4XrJ6tiioETTylhhUGcZQRbSFN+DrjtuImZTQcb2aR6xZI9l+H+
+	04VrB+n/Sfq/owxQeQeAJrqCBNVUtHdLsV5P+R2jZb0nm6Fuc+jM6NvXhCAGwdXC+ER2bMKLBQA
+	ySh6FvHqn7Z4fEevV2RMk/JgqY7vlGuk1NVx0n1x9+gC4A67dVP6ZF1+4T8mecSSyyW3iC61pNQ
+	GGIMYCox4+ak5mr6BtQVnW/hznzHFBv/UPX7ER+6phC1TZjMJxNHTDfeetc2LchTOKeELim24sa
+	WkCOkjBYMt9MiVbIFJqdXh8JCD+vQrfiFikd0VULzMwCQWJ2fS5rdi6U6Rxw31UsqIz9eSO3I3u
+	I7aJDYfyxoOadSOHmL2E+KTk6aBiFOv6syu3pOqWvvRnGXmnIXVhOruOUgJISbVG9BxShnmuxf8
+	aV9gqYVmukq3FmLMSrrr8j70xUfSmNQRflWtU46l0yd1dPBfcnKjwpe/Ck0jGy1HEnzhJ/7IrZg
+	bjtbLLjF/Kuo0zCMdfBJGnOqOBhiWCMuHAxAYNBV7e5FHTUWhKfBlcpwnn+Zr+cp1o8C6vOLWn7
+	BPj42bvXkJkI4G4qTjDmPmUmLOj4EB/c6VC4d53OYMsGl7g==
+X-Received: by 2002:a17:907:3e90:b0:c51:898c:ff with SMTP id a640c23a62f3a-c51898c01a9mr1730141466b.12.1796045874834;
+        Mon, 30 Nov 2026 05:37:54 -0800 (PST)
+Return-Path: <mateuszmar2@gmail.com>
+Received: from [127.0.1.1] (93-159-55-135.cgnat.inetia.pl. [93.159.55.135])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b02de1dsm1132256066b.85.2026.11.30.05.37.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:37:54 -0800 (PST)
+From: "Mateusz Marciniec" <mateuszmar2@gmail.com>
+Date: Mon, 30 Nov 2026 14:37:39 +0100
+Subject: [PATCH meta-tensorflow] bazel.bbclass: Properly set interpreter of bazel
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|AM0P189MB0723:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28eb3b77-0a30-4abd-b3bc-08df4ee2dde0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|10070799003|10067099003|56012099006|5023799004|11063799006|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info: yjOVHtmBXaLWZdJ/2CMXtORkqN8UhSzVT2PWlHcM/42F1TSweiNP3kPJiWe2ou1Dfo6IgpF82TW/vrMKnCVDo3Ih6xw+7h1OPywJ4Qh2EioFIbogn5tuVTNszV8QcTpAmLVueFQd7dIIVMm0+f1vP1sYMc/vw+JotJyRcErVDyxCLoTsxBRJnYFyN33wN6hJ5C0igeCKw2/1KymFmJtlFAmNNQnbeXnhnWe1aaCqCgdXOvL6RMxfxT1gwTKdWj2/lCM7TWwZ9fTK7GWorPD8NrUVTXlUpvSDfYWeGoVUHrKCG8mADZdrzd8jObHrEWv4E9vkUc8eIiPPXuPQ/ySWDHRz933ncC+cy9TsL5ANLE8Xu4wZq3DxmX6Pm5FTuwvLLqprCw9kphGqAspIX+GAdy9ZXea+onTX6NctLiR3Jg4gG5sXcdYAkYthrQsvoCnYnaIlRAplYNM1ZLUQSvqM1Iag9qNlZnjp+z5nDF3RPeHq+HL51MrJvQDxPsHz/TYlzStLPKn1csmva151FZUR9Peh1zsC9d0rFr6h6LbGSteQfbpKTWFt8EurzJP5BbRA83OlVMbPQ5msGXkbQqBNIePig4cjc9iKF/uuBle9FlW6OhpDHIG7BSt5e5vN+cNXLctjcs+cLWxWkgcAB/0KTCsT6GcuYPea5h01FogDwmY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:GV2P189MB691417.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(10070799003)(10067099003)(56012099006)(5023799004)(11063799006)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?704PEIT9ZQLyj+6fNOXkWDUXjGfGQ3BQfuqvZ3p9b9h4ax1B3cWAJlRt1LYW?=
- =?us-ascii?Q?Hr9t75X7t9BfQDaz7NZdEF2dqBNikXHRMURft3lu2EN4rToOrsdmuvWbzyYF?=
- =?us-ascii?Q?+7NH381H8OA/A+Q3SsUIWUDWmr+rpTDVsOsP6OrPJNlhHgaVdr8jd8nzP6Bd?=
- =?us-ascii?Q?5tvZftq6sy+QZ5nN2qCPrqBUlebkvkgXIWoJwtyBwwhQPQEt9W7DVdrN8M5W?=
- =?us-ascii?Q?vj+bREvyuLCMfjY1GEKnUy9474OSA0NEntfrOL5Om/8HzDMmpJQROZLZ8bGu?=
- =?us-ascii?Q?IYuJno3kU9g9EZJUbGPPHUDxGpxhWl4VZdGkchuyso9HMUDk48OjqyOX/gpY?=
- =?us-ascii?Q?YmSvdNhETi7qc96sL/1qnFW7gtF0aclmGjTpSUetC1PUwUJLjj2tqsol3fcd?=
- =?us-ascii?Q?3Pt5lWdYg9c9KcQ1jHHycnc+y+iEbHhPKhTrbrM6uu+DRkCD8UrI+t3kSOHz?=
- =?us-ascii?Q?+yrqq506EexbV5uT+xwSxn6XjfqgbY56EOlSFCFE2jmLkGUX84YTvYtvDxg5?=
- =?us-ascii?Q?i++JzTcbpM2SEFmaB/rOZI3v9/7fxPPL0Kr1//JpDJzl4xG1J2mU2aovhdNJ?=
- =?us-ascii?Q?Z64s1/FbR94pZMlVdnoz17zkgLfLlDv7uhoZ0z6IGE52/LNdHNHlymmc9AcH?=
- =?us-ascii?Q?wuJv2bhT5aTn+8I0BeGXTxpgtRDJoWOdb9nlh/G7KLPYKWCwgTN5Fp4zramK?=
- =?us-ascii?Q?RD+c4WELlt10wyQa40k0KBI29517omG3uXgIuuvdeI3PJWFOGsN1tCRtdv2f?=
- =?us-ascii?Q?/9RyiAq8rSYrETC3fhF0Lr/qSqi/4PzGtG/+/0TOlM/NXfDAQpYs8eyiiNRH?=
- =?us-ascii?Q?nmSD0FRJ4FJj9Oq4Ko0oETAwACs28lg+S2tJKmKGoe/zGPMjPf0nCI4U1KZj?=
- =?us-ascii?Q?U+v94DisRUVsopTBNNLBiA2uwL5CJAGM6wFIEC4IWf+axqcmWSe0aDATXANE?=
- =?us-ascii?Q?5Ui0wwl1ZYhR8GpRJ7xF3DukmeeWAMsivYNIXbn8hP+WiTRiccQlwTjDAT87?=
- =?us-ascii?Q?4ZD9+9Tc4uyZnbdcM1WvFe03mGvDPjS8UPxfuwPZ9+d9Gh2fRc6VCq2u2yjX?=
- =?us-ascii?Q?bqn8vSSBXd6ENG+maoaRAwO0kFwQjHgAVyExo44UGh2s5JGmGp7wxcriDt7q?=
- =?us-ascii?Q?Pij91dAc00xHvdlnzCToFuUhn9v+abvJUETxDFRbJ7pOCU3BqaNP/3ocE0Fr?=
- =?us-ascii?Q?4bxCcpvsp+Bq9an5UjyC6qcOfRouerWQGbcZOVS7yCgKfYlxwv+2SnvCkzlA?=
- =?us-ascii?Q?TPdUrJXdPdjLASGihV/0bh4M3I4wkoD2BHQ4mOzKqfrisQolfQS1dlnk2+wf?=
- =?us-ascii?Q?BpS+MbMBUPvtWf3XJTGEzHo6cvLvmcxU+qSQ0y2pxsvDe+G63tmHp20piDRU?=
- =?us-ascii?Q?g+ruRzi/ef68jTViF9jI8X3lYFDeWx3hOJ1MtrGyeIpcKXmCapZKWoKgyD1o?=
- =?us-ascii?Q?bmYliTCII3RXw16wb2x9DK8pnzGrzG0AzF2cri+Jz3JpyBele9//xYixhpwm?=
- =?us-ascii?Q?lN4DoLchiXuMGA+b0EheeXz6hRsUkRIQ3z4i9LkIcEmQ8sU5RXo9rFcOV57l?=
- =?us-ascii?Q?h7rbxGNFrfe/wCpwwkiZyXuFZ6rQfcivmLRc5qhBsl+YxSs9YxhanVTguvxo?=
- =?us-ascii?Q?SgD0M++LXnlUK9yak70rEV8bkxQmDAtUxeno1sl544scEQlcB/1LPhcENShF?=
- =?us-ascii?Q?H99V1mS2masW6oazJstkPI76mlWavoGak/b8WpxyWHXBP9ZCLm5lez15kG1p?=
- =?us-ascii?Q?Ro0M25c50ojYiP56p5m/uw/QA00OnoTbYR+aDmpcFIi1Gk2uyORfkMXlS4SX?=
-X-MS-Exchange-AntiSpam-MessageData-1: O+Qyxyb4q1swag==
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28eb3b77-0a30-4abd-b3bc-08df4ee2dde0
-X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:07:20.3001
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: A/7bFylvhUQ8n6qWkmhOceFAjr0BOPEyr1rNp5o6G2Ljg8WGj+0wt7NB1cz0S8x9sh939L5yUJxTckFQBumpFg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0P189MB0723
+Message-Id: <20261130-bazel-set-interpreter-properly-v1-1-6b4a4ee1a3b8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWN2wrCMBBEf6XsswtJEyr4K+JDmm41EpOwm3or/
+ XejvgwcZpizghAHEjh0KzDdg4ScGuhdB/7i0pkwTI2hV/2gtVE4ujdFFKoYUiUuTC2xcC7E8YX
+ Gqr2xg/HeTtBOWj+H509whBtVh5WSZJ5jfsDpP5BlvJKvXw1s2weVTvVkkwAAAA==
+X-Change-ID: 20261130-bazel-set-interpreter-properly-34073463cc4d
+To: yocto-patches@lists.yoctoproject.org
+Cc: Mateusz Marciniec <mateusz.marciniec@nokia.com>, 
+ Michal Sieron <michal.sieron@nokia.com>, 
+ Mateusz Marciniec <mateuszmar2@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796045874; l=3246;
+ i=mateuszmar2@gmail.com; s=20261130; h=from:subject:message-id;
+ bh=JkFCIUxLK2sivhWzQKtG5eUTqbXicvywu2bhulKjYUA=;
+ b=h5N6cPM5XgGCu6qY7kTgjJu86pI3AoEkyzvNIeDE5zVaxAftN0+ad83s+0bbS3motcKHqQeH+
+ YiPIeF+YmlkDogiV/XCZ9rXGAqfPed439W1l9gvvn49UKYxAtpEmiOj
+X-Developer-Key: i=mateuszmar2@gmail.com; a=ed25519;
+ pk=QYCVT382Ab6lC4F3hm8JDIaBGSAsUL8Et9twnzvyRUc=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 13:07:27 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5633
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 13:40:18 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5634
 
-A symbol version the host's glibc doesn't have makes every process
-libpseudo.so is preloaded into die, so it is worth noticing at build
-time rather than on whichever host is oldest.  Fail on the __isoc23_*
-redirects, and on anything future needing more than
-PSEUDO_MAX_GLIBC_VERSION (2.34 today)
+From: Mateusz Marciniec <mateusz.marciniec@nokia.com>
 
-Checked against both revisions of the io_uring mode parsing: it fails
-on strtol() and passes on pseudo_strtol_wrapper().
+UNINATIVE_LOADER is unset in bazel-native because patchelf may break
+self-extracting executable archive. In such a case
+populate_sysroot_setscene task won't change the interpreter and
+sstate-cache artifacts won't work in different workspaces.
+For more details see following commits in meta-tensorflow:
+  - dd7642b bazel-native: explicitly disable uninative
+  - 16f5def bazel-native: Allow build from sstate-cache
+  - f3c18c0 bazel-native: disable uninative
 
-AI-Generated: Uses Kiro CLI (claude-opus-5)
-Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
+We know that patchelf may break self-extracting archive, but we still
+can use it only on the executable part, following steps were added to
+accomplish this task:
+  - Use `zip --junk-sfx` to get only compressed data
+  - Remove compressed data from the original file to get executable part
+  - Set interpreter of executable part
+  - Merge back executable and compressed data
+  - Adjust self-extracting executable archive:
+    | Zip entry offsets appear off by 5795984 bytes - correcting...
+
+Additionally I fixed the parts shellcheck would complain about to unify
+syntax in do_install_bazel function.
+
+Signed-off-by: Mateusz Marciniec <mateusz.marciniec@nokia.com>
+Signed-off-by: Michal Sieron <michal.sieron@nokia.com>
 ---
- test/test-glibc-symver.sh | 68 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100755 test/test-glibc-symver.sh
+Signed-off-by: Mateusz Marciniec <mateuszmar2@gmail.com>
+---
+ classes/bazel.bbclass | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/test/test-glibc-symver.sh b/test/test-glibc-symver.sh
-new file mode 100755
-index 0000000..da3d4c3
---- /dev/null
-+++ b/test/test-glibc-symver.sh
-@@ -0,0 +1,68 @@
-+#!/bin/bash
-+#
-+# SPDX-License-Identifier: LGPL-2.1-only
-+#
-+# libpseudo.so is preloaded into every process of a build, and a native bu=
-ild
-+# of pseudo is shared between hosts (Yocto ships one in sstate).  A symbol
-+# version the running host's glibc doesn't have is not ignored like a miss=
-ing
-+# preload: it is a fatal relocation error for every process, which is the
-+# bitbake fakeroot worker dying before it reads its first byte.
-+#
-+# glibc 2.38 and later headers turn strtol(), strtoll() and atoi() into
-+# __isoc23_* calls when _GNU_SOURCE is defined, which pseudo defines
-+# everywhere, so those have to be reached through the wrappers in strtol.c=
- and
-+# pseudo_client_scanf.c.  This checks none of them, and nothing else newer
-+# than PSEUDO_MAX_GLIBC_VERSION, has crept back in.
-+#
-+# A host whose own glibc is no newer than PSEUDO_MAX_GLIBC_VERSION cannot =
-link
-+# anything too new in the first place, so a pass there says nothing about =
-the
-+# source: pre-2.38 headers emit no __isoc23_* redirect at all, and the sam=
-e
-+# tree built on a newer host can still fail.
+diff --git a/classes/bazel.bbclass b/classes/bazel.bbclass
+index 085eff1..0276f5b 100644
+--- a/classes/bazel.bbclass
++++ b/classes/bazel.bbclass
+@@ -18,10 +18,26 @@ BAZEL ?= "${BAZEL_DIR}/bazel"
+ 
+ do_prepare_recipe_sysroot[postfuncs] += "do_install_bazel"
+ do_install_bazel() {
+-    mkdir -p ${BAZEL_DIR}
+-    install -m 0755 ${STAGING_BINDIR_NATIVE}/bazel ${BAZEL_DIR}
+-    create_cmdline_wrapper ${BAZEL} \$BAZEL_STARTUP_OPTIONS
+-    zip -A ${BAZEL}.real
++    mkdir -p "${BAZEL_DIR}"
++    install -m 0755 "${STAGING_BINDIR_NATIVE}/bazel" "${BAZEL_DIR}"
++    create_cmdline_wrapper "${BAZEL}" \$BAZEL_STARTUP_OPTIONS
 +
-+: "${PSEUDO_PREFIX:=3D$PWD}"
-+: "${PSEUDO_MAX_GLIBC_VERSION:=3D2.34}"
++    if which patchelf-uninative; then
++        # Uninative is disabled in bazel-native, bazel will fail if interpreter path has changed
++        # patchelf may break self-extracting executable archive, let's set interpreter only for executable part
++        cp "${BAZEL}.real" "${BAZEL}.real.non-sfx"
++        # Strip SFX stub from the archive
++        zip --junk-sfx "${BAZEL}.real.non-sfx"
++        # Save all but the last x bytes, which are compressed data, to get SFX stub
++        head --bytes=-"$(wc --bytes "${BAZEL}.real.non-sfx" | cut -d' ' -f1)" "${BAZEL}.real" > "${BAZEL}.real.sfx-stub"
++        # Change the dynamic loader of executable part only
++        patchelf-uninative --set-interpreter "${UNINATIVE_LOADER}" "${BAZEL}.real.sfx-stub"
++        # Merge back executable and compressed data
++        cat "${BAZEL}.real.sfx-stub" "${BAZEL}.real.non-sfx" > "${BAZEL}.real"
++        rm "${BAZEL}.real.sfx-stub" "${BAZEL}.real.non-sfx"
++    fi
 +
-+if ! command -v nm >/dev/null 2>&1; then
-+	echo "no nm to read symbol versions with" >&2
-+	exit 255
-+fi
-+
-+files=3D()
-+for f in "$PSEUDO_PREFIX"/lib*/libpseudo.so \
-+	 "$PSEUDO_PREFIX"/lib*/*/libpseudo.so \
-+	 "$PSEUDO_PREFIX"/bin/pseudo "$PSEUDO_PREFIX"/bin/pseudodb; do
-+	[ -f "$f" ] && files+=3D("$f")
-+done
-+
-+if [ ${#files[@]} -eq 0 ]; then
-+	echo "nothing built to check in $PSEUDO_PREFIX" >&2
-+	exit 255
-+fi
-+
-+newer_than_max() {
-+	[ "$(printf '%s\n%s\n' "$1" "$PSEUDO_MAX_GLIBC_VERSION" | sort -V |
-+	     tail -n 1)" !=3D "$PSEUDO_MAX_GLIBC_VERSION" ]
-+}
-+
-+# nm -D -u lists the symbols an object needs from elsewhere with the versi=
-on
-+# each resolves against, "U strtol@GLIBC_2.2.5", so what is left of those
-+# lines once sed drops the symbol is the set of versions needed.
-+rc=3D0
-+seen=3D
-+for f in "${files[@]}"; do
-+	for v in $(nm -D -u "$f" 2>/dev/null | sed -n 's/.*@GLIBC_//p' | sort -u =
--V); do
-+		seen=3Dy
-+		newer_than_max "$v" || continue
-+
-+		echo "$f needs GLIBC_$v, newer than the" >&2
-+		echo "  GLIBC_$PSEUDO_MAX_GLIBC_VERSION pseudo has to run against" >&2
-+		rc=3D1
-+	done
-+done
-+
-+# nm prints @GLIBC_ only from binutils 2.35(2020) on, and everything check=
-ed here
-+# needs something from glibc, so no versions at all means the check could =
-not
-+# be made rather than that it passed.
-+[ -n "$seen" ] || { echo "nm reports no symbol versions" >&2; exit 255; }
-+
-+exit $rc
---=20
-2.53.0
++    zip -A "${BAZEL}.real"
+ }
+ 
+ def bazel_get_target_flags(d):
+
+---
+base-commit: 5a8e3e631d8147911de36ea264489a1950cef7b0
+change-id: 20261130-bazel-set-interpreter-properly-34073463cc4d
+
+Best regards,
+--  
+Mateusz Marciniec <mateuszmar2@gmail.com>
 
