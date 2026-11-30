@@ -1,59 +1,59 @@
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.23237.1795999969996161488
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.23420.1795999968572981791
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 16:52:50 -0800
+ Sun, 29 Nov 2026 16:52:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=bcb2ct8G;
- spf=pass (domain: konsulko.com, ip: 209.85.160.174, mailfrom: scott.murray@konsulko.com)
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55c38cdd5b7so96533931cf.2
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:49 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=YiRoodF1;
+ spf=pass (domain: konsulko.com, ip: 209.85.219.53, mailfrom: scott.murray@konsulko.com)
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9210f2622ccso108532546d6.3
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795999969; x=1796604769; darn=lists.yoctoproject.org;
+        d=konsulko.com; s=google; t=1795999967; x=1796604767; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=1GqdQ/ROLlxtuDfINUakVo6V0I2xL1J3vajwnTt6XVA=;
-        b=bcb2ct8GkZRIvrfssFAF6N2TGfj7793FbN8sDtqvXgCk66EkyNKVd1tSpN2RaBzSgi
-         +BJDhKXk7zOkmNbALQrOsjFvGGO+6qpoXDOn/OMdO816nFwDUwJ23nY0wBFJj5+RW6om
-         VZB6x5CawXQvmzs5xes6ffPj9m7CCxqWtVVHo=
+        bh=nvnzUQuQMN08BSpRGdQANn8Kzym9QYuHj6Hg2Nr9cT0=;
+        b=YiRoodF1gpQIaknrE8F/K7UWSJz4nJ3A+Tw28UObTPgQR5nQIHcK5zPVlTzU7aRuZ/
+         SeB0W0uFCk6qR2v1od5Ytpz4sVJEB0+98duZXQA3vqTg6JPxRrZes4vlun1bDoM4qOyd
+         2xRpy9R3L6DXdF9WFgtT9mAYF9t6+NqrnbfGM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795999969; x=1796604769;
+        d=1e100.net; s=20260707; t=1795999967; x=1796604767;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=1GqdQ/ROLlxtuDfINUakVo6V0I2xL1J3vajwnTt6XVA=;
-        b=uOv6PbJkzznwss59vt9HCy8ZBrU4IGGvbrjscYpSxzcNFIksY9JWaSmGF5Am/oFdYl
-         78FfgPaaPnK4hgvmotVg87wfY2WvtzQ665Lqr8jDNub4/wtihbD9UcWxNbq9KIDxec3e
-         98zAGOlorrcplschfiRlgayQPJlBmYX60N5Xmv2ZsMC9c+YYcs6Ocd5EXA29s9hHDtF7
-         GZqBS/QTj8ic2r8vD0uXc+dqcty7EQZcdOV2wsOjhdEaNleunMQzfN2t/df9z/CHQXch
-         6YWCAZuq26QZff+ylzMMEEVUDAItxrDx1KeEf9NNogn7XkCQsfBeTFgz1nOXxu2/JpFC
-         eC/w==
-X-Gm-Message-State: APuU4Z+4QQfIYC0JMKn8xgm92ZtLnaqFZqabTuoag13gweVphTc1KPlj
-	1Wv20OMZPoRqCRea3vCt9fq1UETLlQ80BTFyHHIHvKfbEn67sxV4ucbmzHGWsVyFUcnToYt3zl2
-	FjXfO
-X-Gm-Gg: AZFdTZcg29Qff+Jsw1bg/3i5gZJiC4HXeZZJ9ilAWJYU4/NsCGixBNMkB2e2e5V9MZx
-	IP+ONheBk9NzzBhIC5XVq7M4ludY7KjDytG43Ca/mZI4txD3KWhN95jKU3HGfZeBA1+Y8/ai69D
-	fjBCNvJ+hcmNvzs7LxZEC5XFmk+CYVIxPk0Ra0C9N8xQ4GVFElJQsqepU+DlUutDwA2vFowPKGh
-	Gc4N4Qa0IMO9xY/pgbNOjbloMpFrhLDxzNCb3zu11DmVQUd3ACjEtEf57KLSPey+rPSUDMMCq8v
-	d3lJqdaaxDEXkmR2rD1EVjz9f73BPF92T/zoSnHblz1MClyznMeWme+Tp2LIRc3FhRGLLu1NKf/
-	ShCJuCaGMFWrYgAZ3fShFDEzFsNM51LmgGagmzT6K0iieVwTELGM694aNIppRrTxuTzlBddrQPj
-	b3RPT7vKwKOdzPpmF6tS/oSzwQ8fflLmgMHAGcvqUugHKiG0Wj5Go5BWpcJleIJP+Jhm61cbnh5
-	tXhFKZq35LlFLTnj6jLE0PAeFUIKgMG93ZBWyVCffDYbaQIo7ZD0oeDDodGL3bcisN+4OsI1dL4
-	OYuryNihiCVT3LO0Y/DgnF0vwlzSsId80WFOzqHNdtDTIEvpEJw5RhGik2aFXc8qQovAiXfbO89
-	dRJm5Vx107aVTC9KBIIb812cYjkDvBGS/w5Zmo609/VugQQdmgNZKNVSgxdhgZY6CEQ==
-X-Received: by 2002:a05:622a:988:b0:55d:5ba6:bf25 with SMTP id d75a77b69052e-55d767ab475mr619362651cf.0.1795999968810;
-        Sun, 29 Nov 2026 16:52:48 -0800 (PST)
+        bh=nvnzUQuQMN08BSpRGdQANn8Kzym9QYuHj6Hg2Nr9cT0=;
+        b=M5Pz4hE4M1Mz9hwVJKgJT2th0xo0uMHeb/lmTEPVZlRxpDVbzpnNW5TnvoNKrvwvOp
+         I6JVOPJEBbvnD5ahBq88iw7dNWytml6Toh5ih2Kq0mGBsdt89B8105e1Uy1k5brkRtoC
+         L1UXdDcS06ZDGHkdNazwRTHtWAPIzZFhMHvMUtOJ5XIaxGUbyk5WztpdBA6P/iL7DT+/
+         EaAJrBYc/JiS9YlOHzna+16ZD2flNbm/Ge1OrZWQHrDskVllmkjjNOriaunDPW3IEh1j
+         6+WKTuGLj2Zv9/qnxjL3/N33KFiV7KiKWGnfkDG7VF7Xx9KY8RU1By1R0DzjQvOz1wDi
+         Vewg==
+X-Gm-Message-State: APuU4Z/gx1YpXsQUDmHY4dpp1hjADzB6FYitljq2P0zKBmg6LskvYyu5
+	rPT46iK/5OIKq4ap43ZMpRRHyn8SCGw9ZABDssMPYex2LOMJF2YS6oziyhZtEwT659WzxbVg+iJ
+	0Ro4/
+X-Gm-Gg: AZFdTZeBfJjXLkKy3Cnodxb5hhmHUA7peIcW2F4AmYbnde0uFLYRh1toBYXTHbfX/Y9
+	8qQK7GliJ4seESy0JDRbKMBg/mpihApsVlm9/+6trPL9+pciejqmIJ8MceOvOUteAIGGPwpFdiX
+	kUEaKgOpQY0FKxpqov713cdv8vy08vrN6YbQIGZEZdQsfL3Y6hP1gaHWa/z3xlJfM800LLf/bPM
+	lecCR+kMePNcChFfuAR4IfbNgCym7UIkdmFKjP3D/1HsSqp8ZLknPqXGqV4S7UX/hwud2F0nPkn
+	b5KgsXDe/bC/HcwDGboJFZ0WzfBem5cTraAX92tC+LAKJEglSq7tudvDsIX06zTyYKXPXUWANuG
+	mjAGaTNPWIPdBnxicqBSRqs0aIL05LD8JEi1FJ/Jm5FKWEf1YceXKQ4nfgUPIgsA7vlq8R72AdB
+	rRw2BwABJ4i6l1gL8gtSYObpLMBRqXXwZLXHWRu5pxtie0WiA4Py7DvgTFkKUFo6m4tG7NWXN+5
+	6cxS7I/PcBfwjbnek+TjKlgfttqVxy/SR37Bu70DNeeWpEOHDC13y+rd8tqYEzvZD1L654mX9dF
+	8kIRUi8uhsMnhey5xaoWpsBEd8yC1x02jpps09hG/R2IFLsvJv3p3NyOU2QcYuE1MF14rEypket
+	40+tCx8oBfb9UOEIGQUvpbZDqM0kAlodtvEPQohlHOHX49th8JFIxIuG8Kb+7fr44IQ==
+X-Received: by 2002:a05:6214:4599:b0:921:fc6:bd94 with SMTP id 6a1803df08f44-9213477151bmr584774406d6.0.1795999967367;
+        Sun, 29 Nov 2026 16:52:47 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from ghidorah.spiteful.org (107-179-213-3.cpe.teksavvy.com. [107.179.213.3])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.48
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.46
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:52:48 -0800 (PST)
+        Sun, 29 Nov 2026 16:52:47 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-lts-mixins][wrynose/rust][PATCH 10/10] ptest-cargo.bbclass: don't follow symlinks when chowning
-Date: Sun, 29 Nov 2026 19:52:28 -0500
-Message-ID: <c1bbed2a5dfdbf2d5ca734d21d036077ad670bcd.1795997683.git.scott.murray@konsulko.com>
+Subject: [meta-lts-mixins][wrynose/rust][PATCH 08/10] ptest-cargo.bbclass: run do_install_ptest_cargo as a postfunc
+Date: Sun, 29 Nov 2026 19:52:26 -0500
+Message-ID: <da9a6b4d8d79bc37bc70ce42063f5763eb888a2d.1795997683.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1795997683.git.scott.murray@konsulko.com>
 References: <cover.1795997683.git.scott.murray@konsulko.com>
@@ -61,48 +61,85 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:52:51 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5597
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5595
 Content-Type: text/plain; charset="utf-8"
 
 From: Trevor Gamblin <tgamblin@baylibre.com>
 
-Use os.lchown() instead of shutil.chown(), as the former follows
-symlinks.  os.lchown changes the owner of the link itself.
-shutil.chown() didn't add the follow_symlinks option until Python
-3.13[1], so we can't just add that argument.
+do_install_ptest_cargo appends to run-ptest, but run-ptest is only reset
+by do_install_ptest_base's cleandirs. This means that changes to its
+signature (e.g. by setting 'RUST_TEST_ARGS:pn-hyperfine = "--test-threads=1"'
+in local.conf) just append another block to run-ptest with an 'exit $rc'
+in between, so changed test arguments aren't actually used. Run
+do_install_ptest_cargo as a postfunc for do_install_ptest_base instead
+so that changes are always reflected.
 
-[1]: https://docs.python.org/3/library/shutil.html#shutil.chown
+do_install_ptest_cargo is removed as a task.
+
+Tested by setting RUST_TEST_ARGS in local.conf as described above. Here
+is a snippet of what the double-appended run-ptest script would look
+like without this fix:
+
+|if ! /usr/lib/hyperfine/ptest/hyperfine-e8776e44d98845b7
+|then
+|    rc=1
+|    echo "FAIL: /usr/lib/hyperfine/ptest/hyperfine-e8776e44d98845b7"
+|else
+|    echo "PASS: /usr/lib/hyperfine/ptest/hyperfine-e8776e44d98845b7"
+|fi
+|exit $rc
+|
+|echo ""
+|echo "## starting to run rust tests ##"
+|if [ -z "$rc" ]; then rc=0; fi
+|if ! /usr/lib/hyperfine/ptest/execution_order_tests-0fccc0f22d97e11e --test-threads=1
+|then
+|    rc=1
+|    echo "FAIL: /usr/lib/hyperfine/ptest/execution_order_tests-0fccc0f22d97e11e"
+|else
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-(adapted from oe-core commit c88df9d0ef9b1418d96fea347475c331e54d5dd0)
+(adapted from oe-core commit 24a1b261834bbbe1b131dd31e5e2454f130250b3)
 Signed-off-by: Scott Murray <scott.murray@konsulko.com>
 ---
- classes-recipe/ptest-cargo.bbclass | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ classes-recipe/ptest-cargo.bbclass | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/classes-recipe/ptest-cargo.bbclass b/classes-recipe/ptest-cargo.bbclass
-index 0173a2e..340fccf 100644
+index 5cdd1c4..0173a2e 100644
 --- a/classes-recipe/ptest-cargo.bbclass
 +++ b/classes-recipe/ptest-cargo.bbclass
-@@ -115,12 +115,11 @@ python do_install_ptest_cargo() {
-     if not script_exists:
-         os.chmod(ptest_script, 0o755)
- 
--    # this is chown -R root:root ${D}${PTEST_PATH}
-+    # Equivalent to 'chown -R root:root ${D}${PTEST_PATH}, which doesn't follow
-+    # symlinks
-     for root, dirs, files in os.walk(ptest_dir):
--        for d in dirs:
--            shutil.chown(os.path.join(root, d), "root", "root")
--        for f in files:
--            shutil.chown(os.path.join(root, f), "root", "root")
-+        for name in dirs + files:
-+            os.lchown(os.path.join(root, name), 0, 0)
+@@ -123,21 +123,19 @@ python do_install_ptest_cargo() {
+             shutil.chown(os.path.join(root, f), "root", "root")
  }
  
+-do_install_ptest_cargo[dirs] = "${B}"
+-do_install_ptest_cargo[doc] = "Create or update the run-ptest script with rust test binaries generated"
  do_compile_ptest_cargo[dirs] = "${B}"
+ do_compile_ptest_cargo[doc] = "Generate rust test binaries through cargo"
+ 
+ addtask compile_ptest_cargo after do_compile            before do_compile_ptest_base
+-addtask install_ptest_cargo after do_install_ptest_base before do_package
+ 
+-python () {
+-    if not bb.data.inherits_class('native', d) and not bb.data.inherits_class('cross', d):
+-        d.setVarFlag('do_install_ptest_cargo', 'fakeroot', '1')
+-        d.setVarFlag('do_install_ptest_cargo', 'umask', '022')
++# Run as part of do_install_ptest_base so its cleandirs always provides a fresh
++# run-ptest to append to. As a separate task, a signature change (e.g.
++# RUST_TEST_ARGS) re-ran only this step, appending a second block after the
++# first "exit $rc".
++do_install_ptest_base[postfuncs] += "do_install_ptest_cargo"
+ 
++python () {
+     # Remove all '*ptest_cargo' tasks when ptest is not enabled
+     if not(d.getVar('PTEST_ENABLED') == "1"):
+-        for i in ['do_compile_ptest_cargo', 'do_install_ptest_cargo']:
+-            bb.build.deltask(i, d)
++        bb.build.deltask('do_compile_ptest_cargo', d)
+ }
 -- 
 2.56.1
 
