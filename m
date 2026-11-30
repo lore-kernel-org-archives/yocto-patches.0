@@ -1,60 +1,59 @@
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.27176.1796021024125031606
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.27175.1796021022797676785
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 22:43:44 -0800
+ Sun, 29 Nov 2026 22:43:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=K4zbrGNn;
- spf=pass (domain: konsulko.com, ip: 209.85.221.47, mailfrom: scott.murray@konsulko.com)
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so7807679f8f.0
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:43 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=nZYQ+eJR;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.48, mailfrom: scott.murray@konsulko.com)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-497614c95f0so5594008f8f.1
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796021022; x=1796625822; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P+GuNDVOXiyVhnGL+t0FCm1qHxxe/9Wo23JIbcrg/Pg=;
-        b=K4zbrGNnKvSA3RUHd9UTrD1fR2GhfiZczPo6qR+hL4MqgobUZ/b/UqaenewLNp7kv9
-         N0cp7HRnxDC5Ibw/RIgYmq4pymbpeLQJg5I/2cTrPrUHLXBh1A8SkwxiwAxeT0wz0386
-         lfr1IdlOsueL0Q3qGnrGqnOgUsKX671g6Tb4Y=
+        d=konsulko.com; s=google; t=1796021021; x=1796625821; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dUHL93PWLS1fD0a3o9HpzyFrtBqc6eP71RMz7DZ2D9g=;
+        b=nZYQ+eJRR0xrjEwSstYaORF9uFVVMLW1y05BUXtNJmuNvEcdSpnlOETmYwNCztsxHU
+         m0oyrc+Pwg2vXaAFLkKjQvn+V9rHkWvS3C2LC5jHpcW2Gig0z9qcNSWouVU3FXyZGOMm
+         IVknZxG7Oj5IS1TDn6yVUSkhUIImDV5ZABUd0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796021022; x=1796625822;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P+GuNDVOXiyVhnGL+t0FCm1qHxxe/9Wo23JIbcrg/Pg=;
-        b=J7KNOTQieWnyc+l8ryd30MBgPu0QhFy9Ih3QpZpjIQ7Mq+5czB7NakD/h6mX1XlSzp
-         mhxFMySwPeOcmZaO8QF+Hvgyg4I+MHRF8xugu/j5VGcEe9Cpiil3NjuvrxqvgA3nX+Ft
-         enb8Lqf4TpcLmcbCgYkqcGPQzl5c6uLzXABmztz32/m3z+vaF8PHh1p1ciVq+s1O8HJa
-         cI5FldoNyOrmnq6DWJPWmEyWmX82JXAA2xSEMjuqmYQ/819OxSLoofVlbD6NnZ3NBmDU
-         V6IkdYrQLG3hxp7hhWxZZx4f/mYvLvJpNLEyOoxCpn4MpX0FWtUMFAXbbYEGByEF6N3p
-         jxog==
-X-Gm-Message-State: APuU4Z/6pCt1RaydqaHN4km/tIXu+jVB+pC1Z7K2RqeNXzQobjVUuV1e
-	DjjolQYC/DloztLFbRZ68hTu9XUqF8XHuGhCvNCvCDBd07ZtmIjfnlztMOSzgG/Clzb2f+RLs4W
-	xtpRVeU0=
-X-Gm-Gg: AZFdTZeRNfqXbDjZjwnmTM7kfKAtk2WpvWLeVrs4Ut8Ejynt4/HJvzCRkFvfp3WQ+xC
-	sYP1byuFLnbSnLJ+BzyU0fBl79NItgB/isxzU3wJtTXe+wx3XiZ/jNcB2rIT6i2DF+fjwx3M97N
-	rFRpoFBG8VkH4z575BoJ3t4LYflsl2w9vjvTerCuSrrpqijFtvFb4/OR/3Vy/a7Jzqg6eWwos93
-	Vl2n+FlrObDJKivoRZE0F4UQtstcSxxD1U8DqERgHRtkA329TAfv8Vo0Kwy3UNOKPMTCiFsnU+l
-	mpSenXq/oWdCS209zz9PKkQL1diLUWAhogo5uYbQY7ONp8q+CvxWfzeqLNHof1JPR1CGIl7neS6
-	p7PyNc40DJCEJXcElVktwWiH5AaG9ES52F7HTfz5yjFJa5Ez1v/TdJN/8QJn/lC0MITaKPQYTpf
-	LG11iloELopcDBdkCeRDYEZeBWMv1x5tF+AhCC0Sn0mxj+AAbiIZRTsAviNpOaK/mqhKjXyT7Ry
-	RQgc7gFK2vSTMX7bZ+KwLPm+t5VF/dPG1laGsGs0Cck906lbqF0Tnu+xMGzDcywOp7fnCTKRK/c
-	KWkKe1/3zDtQsQ5IZCXA7FVhYWD64BwTaM+L876VyuKOHuX7qJYy+Sx8LwXMs0J32zsJaCsFR0+
-	AeGXp/dEoVbz1NRstrVeJTiWqunUAPg==
-X-Received: by 2002:a05:6000:4616:b0:4a8:cf12:6f34 with SMTP id ffacd0b85a97d-4abaab6318fmr62336950f8f.4.1796021022269;
-        Sun, 29 Nov 2026 22:43:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796021021; x=1796625821;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=dUHL93PWLS1fD0a3o9HpzyFrtBqc6eP71RMz7DZ2D9g=;
+        b=Zr0QIpaTtLs7NiwXzlAQWk637LDQ15rjaeMtS9eUTK4+JL5EvzTSXu+HxDJrlIjiVu
+         JNFKUCT25Atly4nukSD+lTUE1j0CAxe8OGNOcSYIO6c9au+8Q6BT6oXZc76pR/BfMv47
+         j7QuKDeXjvNWxnOmySAQI7sCBtUWDr0r09DO6nrrxfWntrStkQ/DUM9pTCrewRepMXKP
+         4KZNyPySI2lUd1udwBhMYG0Clqdb53JiKdjrWlsGKOClmoQQyNzJjND90DaY8F80ESF0
+         PNppjc6xnxYdSC1ZUL45/Hzg1H8rWleJyBK4ePXT+IrZZzOeGB5yxQni/C1NmQW9wyHR
+         M2Rg==
+X-Gm-Message-State: APuU4Z/Wh2n8i8TFjmHT5waVSAjl8ZqfRPMKvdBxpqUEvpYRZVm58hWc
+	9usHOQCZbWIYWGhtwhzAHsmo/08zNsKbvQu/gM5PqOuiG/DpesMlcF/w/SEoJJXj/YArFC1Xqnb
+	FVZe0qdE=
+X-Gm-Gg: AZFdTZe2yPkAL4CiWm68IUXjrz3pDudu2cyn/KJxcFVdIGefkeF0WTHOhin7uBio1Hu
+	bLFrS1DW1Ohhwafvj12K2QjjlSp9QMsnp3cFe8xTHjnif39yKML+jJaNbHSlgm3FNWnybChlSz0
+	UGKamAMM/qcSZ+4cBvep2DEu8uH/d3tKgwXk+MZVOId5Hba5pnYOa24BEaL/1Sf0JcFMEtF0oTq
+	oeczltJJXLH1fPb/dETVRwJ+wGkeSB/qIbB6ba78rJgFqRmvZJQBdrO7EoE+W/S/h0o7a6R/h9u
+	0UVOB5Kp3eJ3XZxOYR4QFFk4KLfuNGvM9t9M4hVdJex9uubzLQEpcvc3j0GixcvGnJBrTxjGOm8
+	W5js2X6w4J39km9z/GzYwZ+kOrqys6HnKrHn8Ug8qywrsCfhukmJxOJrHjSQHHGD8HDurvxG/tP
+	Vl7czeTBRLwIm12NfT3jqAkENvNuXmCuwMPHtcrRSKjmsVo+bVJw/kQUrmPxa53We30wp89BDnd
+	hMvp/VqKUy5oQP2nFZIeyKcfgy2uXt23Nkov/eQe/wfdqhXzN67P46nM6DF9dZl27ovJiMQcqO2
+	wqa1BTSGMR55EepFzwaT9ib0Ll6ofgXepB2kjI0RcQx89Yo9KmE3SeF9tuOXj8XhWAmbQUPV69m
+	GqEGRmH+AAeZtgdvUp43KIRtQ253oig==
+X-Received: by 2002:a05:6000:4a03:b0:4ae:f6b2:9fa4 with SMTP id ffacd0b85a97d-4aef6b2a3b1mr51460811f8f.47.1796021020949;
+        Sun, 29 Nov 2026 22:43:40 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.40
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:43:41 -0800 (PST)
+        Sun, 29 Nov 2026 22:43:40 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-security][scarthgap][PATCH 16/27] sssd: Upgrade 2.9.7 -> 2.9.10
-Date: Mon, 30 Nov 2026 08:43:01 +0200
-Message-ID: <46ada1b42c383790654a4485ad70a01d5f765c34.1796019369.git.scott.murray@konsulko.com>
+Subject: [meta-security][scarthgap][PATCH 14/27] suricata: drop oe_cargo_build usage
+Date: Mon, 30 Nov 2026 08:42:59 +0200
+Message-ID: <cbe190f4ee379d4b4622d791209051a3f83b65bb.1796019369.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796019369.git.scott.murray@konsulko.com>
 References: <cover.1796019369.git.scott.murray@konsulko.com>
@@ -62,99 +61,44 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:43:51 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5615
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5612
 Content-Type: text/plain; charset="utf-8"
 
-The patch for CVE-2025-11561 has been dropped as it was a backport
-from 2.9.8.
-
-Release notes:
-https://sssd.io/release-notes/sssd-2.9.8.html
-https://sssd.io/release-notes/sssd-2.9.9.html
-https://sssd.io/release-notes/sssd-2.9.10.html
+Accommodate removal of oe_cargo_build function in oe-core commit
+a64ac03a61 by renaming our local override to cargo_do_compile to get
+the same effect.  This allows building with the wrynose/rust mixin
+layer.
 
 Signed-off-by: Scott Murray <scott.murray@konsulko.com>
 ---
- .../sssd/files/CVE-2025-11561.patch           | 50 -------------------
- .../sssd/{sssd_2.9.7.bb => sssd_2.9.10.bb}    |  3 +-
- 2 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
- rename dynamic-layers/networking-layer/recipes-security/sssd/{sssd_2.9.7.bb => sssd_2.9.10.bb} (98%)
+ recipes-ids/suricata/suricata_8.0.8.bb | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch b/dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
-deleted file mode 100644
-index 110444a..0000000
---- a/dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
-+++ /dev/null
-@@ -1,50 +0,0 @@
--From 9fdc7f2b4ed50a5ce788a86f2a5be448668381f5 Mon Sep 17 00:00:00 2001
--From: Sumit Bose <sbose@redhat.com>
--Date: Fri, 10 Oct 2025 12:57:40 +0200
--Subject: [PATCH] krb5: disable Kerberos localauth an2ln plugin for AD/IPA
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--If a client is joined to AD or IPA SSSD's localauth plugin can handle
--the mapping of Kerberos principals to local accounts. In case it cannot
--map the Kerberos principals libkrb5 is currently configured to fall back
--to the default localauth plugins 'default', 'rule', 'names',
--'auth_to_local', 'k5login' and 'an2ln' (see man krb5.conf for details).
--All plugins except 'an2ln' require some explicit configuration by either
--the administrator or the local user. To avoid some unexpected mapping is
--done by the 'an2ln' plugin this patch disables it in the configuration
--snippets for SSSD's localauth plugin.
--
--Resolves: https://github.com/SSSD/sssd/issues/8021
--
--:relnote: After startup SSSD already creates a Kerberos configuration
-- snippet typically in /var/lib/sss/pubconf/krb5.include.d/localauth_plugin
-- if the AD or IPA providers are used. This enables SSSD's localauth plugin.
-- Starting with this release the an2ln plugin is disabled in the
-- configuration snippet as well. If this file or its content are included in
-- the Kerberos configuration it will fix CVE-2025-11561.
--
--Reviewed-by: Alexey Tikhonov <atikhono@redhat.com>
--Reviewed-by: Pavel Březina <pbrezina@redhat.com>
--(cherry picked from commit 9939c39d1949fad48af2f0b43c788bad0809e310)
--
--Upstream-Status: Backport [https://github.com/SSSD/sssd/commit/e5224f0cb684e61203d2cd8045266f7248696204]
--CVE: CVE-2025-11561
--Signed-off-by: Vijay Anusuri <vanusuri@mvista.com>
-----
-- src/util/domain_info_utils.c | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/src/util/domain_info_utils.c b/src/util/domain_info_utils.c
--index edaf967..5c1f050 100644
----- a/src/util/domain_info_utils.c
--+++ b/src/util/domain_info_utils.c
--@@ -751,6 +751,7 @@ done:
-- #define LOCALAUTH_PLUGIN_CONFIG \
-- "[plugins]\n" \
-- " localauth = {\n" \
--+"  disable = an2ln\n" \
-- "  module = sssd:"APP_MODULES_PATH"/sssd_krb5_localauth_plugin.so\n" \
-- " }\n"
-- 
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.7.bb b/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.10.bb
-similarity index 98%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.7.bb
-rename to dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.10.bb
-index f92fe65..2a37da0 100644
---- a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.7.bb
-+++ b/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.10.bb
-@@ -25,9 +25,8 @@ SRC_URI = "https://github.com/SSSD/sssd/releases/download/${PV}/${BP}.tar.gz \
-            file://fix-ldblibdir.patch \
-            file://musl_fixup.patch \
-            file://0001-sssctl-add-error-analyzer.patch \
--           file://CVE-2025-11561.patch \
-            "
--SRC_URI[sha256sum] = "6b5284a4d72b67c0897699794360d79e0f67461957e20273c2649f025e76c248"
-+SRC_URI[sha256sum] = "e05bdedfcbcecf5e989599bb3ba6c84c45b3150a9f80e19fc7b481aa89562114"
+diff --git a/recipes-ids/suricata/suricata_8.0.8.bb b/recipes-ids/suricata/suricata_8.0.8.bb
+index 0206e14..749cf2b 100644
+--- a/recipes-ids/suricata/suricata_8.0.8.bb
++++ b/recipes-ids/suricata/suricata_8.0.8.bb
+@@ -86,12 +86,17 @@ CFLAGS += "-Wno-error=incompatible-pointer-types \
+ # breaks building this recipe. Providing a copy of the original function
+ # Armin 2025/04/01
+ #
+-oe_cargo_build () {
++# 08/2026 note - oe_cargo_build function inlined into cargo_do_compile
++# upstream in openembedded-core commit a64ac03a61, handle by renaming
++# our forked function to cargo_do_compile to override it directly.
++# This still works since before a64ac03a61 cargo_do_compile did nothing
++# but call oe_cargo_build.
++cargo_do_compile () {
+     export RUSTFLAGS="${RUSTFLAGS}"
+     bbnote "Using rust targets from ${RUST_TARGET_PATH}"
+     bbnote "cargo = $(which ${CARGO})"
+-    bbnote "${CARGO} build ${CARGO_BUILD_FLAGS}$@"
+-    "${CARGO}" build ${CARGO_BUILD_FLAGS}"$@"
++    bbnote "${CARGO} build ${CARGO_BUILD_FLAGS} $@"
++    "${CARGO}" build ${CARGO_BUILD_FLAGS} "$@"
+ }
  
- UPSTREAM_CHECK_URI = "https://github.com/SSSD/${BPN}/releases"
- 
+ do_compile () {
 -- 
 2.47.3
 
