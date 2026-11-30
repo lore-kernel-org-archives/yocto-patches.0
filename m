@@ -1,104 +1,191 @@
-Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.26548.1796016090880282471
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.27378.1796021007825790505
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 21:21:31 -0800
+ Sun, 29 Nov 2026 22:43:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=iDT7LpQy;
- spf=none, err=permanent DNS error (domain: oak-lpgbuild14.wrs.com, ip: 205.220.166.238, mailfrom: prvs=67947575ab=sshivaji@oak-lpgbuild14.wrs.com)
-Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5HHav3200274;
-	Sun, 29 Nov 2026 21:21:18 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	PPS06212021; bh=D1vlGV5KNgt7vGs1a+cJRU/zNGvK1S2U9VnHwphPfHc=; b=
-	iDT7LpQy/CY7GRl744/fyLSZuxxNcOmgwASjs458OOcJSZwBtmSpZ+Kn/V2R5+9l
-	F8pPyImLfTCegC51EgjkZZ3HjTAv6Zbyx51z7WQ/bRR62VDOnw2cvMeE3XZ0Udrv
-	HpfCQWU555IicQuqQlDtZMjF1wfjeuNUt8rreuRmltnVwT2UxQaLEpTeIfaD7Y+7
-	8v2kf/RuMSFS0Pj67t80YnsZuGNvlxvqEru1yjjBPKUqgKa/+MFpem2mcpVLanXg
-	kfuyLxC4GjKYjBz9bYB2tcoHHoQ0QN6hGu7uYWhtQwM9HqDXLGJa6knDhU7dn8Wr
-	Z6J546Qzw0JM4gu8dbfw0w==
-Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u451pp3-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 21:21:18 -0800 (PST)
-Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Sun, 29 Nov 2026 21:21:17 -0800
-Received: from oak-lpgbuild14.wrs.com (10.11.232.110) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Sun, 29 Nov 2026 21:21:17 -0800
-Received: by oak-lpgbuild14.wrs.com (Postfix, from userid 1762445472)
-	id 206FF6D00284; Mon, 30 Nov 2026 05:21:17 +0000 (UTC)
-From: Swati Koli <Swati.ShivajiKoli@windriver.com>
-To: <yocto-patches@lists.yoctoproject.org>
-CC: Hongxu Jia <jiahongxujia@163.com>
-Subject: [meta-tensorflow][PATCH 1/1] openjdk-21-native: use non-deprecated SPDX license ID
-Date: Mon, 30 Nov 2026 05:21:16 +0000
-Message-ID: <20261130052117.386296-2-Swati.ShivajiKoli@windriver.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130052117.386296-1-Swati.ShivajiKoli@windriver.com>
-References: <20261130052117.386296-1-Swati.ShivajiKoli@windriver.com>
+ dkim=pass header.i=@konsulko.com header.s=google header.b=ONDGRtW7;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.43, mailfrom: scott.murray@konsulko.com)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so5439236f8f.0
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=konsulko.com; s=google; t=1796021006; x=1796625806; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LWoGadUyeWa+QCNxqVglN0Jq2yp448q/qaRyeGNUApM=;
+        b=ONDGRtW7S9LVZmkQqtugda4HeLMJsdLyDkV3hTSGRb69LuqfCl79I6UJNic+IEMqIO
+         bM4SOy/5WuK9xB9ZLigiQkEsXSlvXHq5GIzDgWLe3TqWVIjJnVugvyh5nlg/zK+ucmrm
+         gKlikoToJsWzoBo5c0twkkImww4+/MDnnrZu8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796021006; x=1796625806;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LWoGadUyeWa+QCNxqVglN0Jq2yp448q/qaRyeGNUApM=;
+        b=D8e80eKrcDUrMH4i+rDHqHKnPOLbRTSQghUI4REmU86U6FLehkuLKTyDdVZloDmLj6
+         rpnCax6D2Up3ChlPxt6noTNQnvQUHeiAPL5mzxQlBDuGw68gG9w96hIktpwgx8+0hRGD
+         o/mkKynK7SIltoREIXgX9KbKWvpVvK8OqAIPg1Z7Vl2pedPNLMaFYAwKTSGm/AoZ2PyF
+         SsZUnLc90gkD7D9bMYlcBTO8RGgRogJ8z2qRds55OaviIudoQ9dndGbj/yvFIgDZOAZ3
+         f7TO8TDpvh2iZ4f7XGegYhUY6O+C5mb3Ijdo79K4ikCA0Vv2yHToscIrntU7HWW25WpY
+         lRmA==
+X-Gm-Message-State: APuU4Z9fnayd4sqKGWMyl7oUP7E+pba97on0qJ8popcWOtU+W/igQY4K
+	++16eSy6kwF7COQAvKi17WPMCf/99O0Xji3nc2QpapTW/Xrv4vQY6cUXBwpbuzHCK4+n12jqxaH
+	BGz54Nck=
+X-Gm-Gg: AZFdTZehkfLQJSQB2mYY/hjVdSaJ8S10d7zv5yr54AlicKgBbnEQSNXzUj777yhJ2Mv
+	Gr4nK/BEwpqJXuz+grfN20+vyYiLJe8djyC1rBZA+1/MJs7I30rERwY6JQOnaompKJeWXcR51Ye
+	e1BmY9bM/4gOhdZEwdkz5spEVWSLy+zC5Q+ota8rfWqz2iF36KCKbNx0fU7HXsI5eDMTyfG6JNK
+	Wz0VpKA5ZqjNsJ8b65FVl2NI+3vCkNXFlAoXEjFkZNjQYP1JDZ9g+Ev2SFKYF23Vzo4cUBJi9ej
+	zR8AhJxjSmlzFkLy40luX1mT8RxTmoojbk3z37Rz60jlVcwyM1C2R17dBZtuVkUl4KiXzO+RDiy
+	Kn4u65TEWyeCCgaHA3ONnwN1lup0+5GnKq8wv62hKGZYh90DsnsiV4Gg5wp7/RbixYyCRrB+EIr
+	msuamKkrCrhKa2czSJJBpZEYbKX387EQqeUou3kWxjG0NQsFTbaqRCZBBMbmegys54jL4Jb3pkI
+	SHwAyKZdmARkRMlycgDsKcYCs6yeZZuDMzdlwYOKo+UfeaxyPDbVCH2r/kFxF4V4Namhn5cSnYc
+	ZeP6sZaEa5LJ8zByYyaxHN7Htu8IDXn9KmANtdoFsQTkV+P7AhQrYrHRpUFRSRG5zzz6eIZkcod
+	WkKpRqEA8ipIwOpbsDZ8BMhuAf1ix5hOzsp22f1vGWezffoQmT2I=
+X-Received: by 2002:a05:6000:2501:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4ac45921a1cmr58760446f8f.18.1796021005393;
+        Sun, 29 Nov 2026 22:43:25 -0800 (PST)
+Return-Path: <scott.murray@konsulko.com>
+Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.24
+        for <yocto-patches@lists.yoctoproject.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:43:24 -0800 (PST)
+From: Scott Murray <scott.murray@konsulko.com>
+To: yocto-patches@lists.yoctoproject.org
+Subject: [meta-security][scarthgap][PATCH 00/27] Assorted updates 11/30
+Date: Mon, 30 Nov 2026 08:42:45 +0200
+Message-ID: <cover.1796019369.git.scott.murray@konsulko.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Z6GETUsiLUJqO9Qfd8j_wwnUNknqgIBo
-X-Proofpoint-ORIG-GUID: Z6GETUsiLUJqO9Qfd8j_wwnUNknqgIBo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyMSBTYWx0ZWRfX003ZO+9QBqow
- rWer1ii9oQoA0ApETi9uS/SuT2t13ZPtv4q8wt6dLBxQx/vP37dv5RRNobl5L9nZOk/VORYUWzY
- trmcgxYH00yySrtOyoYpyw6EcC8yX2emodBXrYBi3mPMqKvBHvbU
-X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b0d07ce cx=c_pps
- a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=HK-ge7EqtdluswH-FwHe:22 a=t7CeM3EgAAAA:8 a=DKvmJS61jLQhsivfRmgA:9
- a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyMSBTYWx0ZWRfXx+pEZnJiRPrZ
- 3vILH5+Xtarpj47p6FcufNwj+9LW/YLnfZMefVBymtn4ZjOMjbO/QGLR4DY+erFFpkuZNKrq2SY
- t7mfaFhuml6TcGj2YQFMdm9PWzfaNA4hQhRh/M1smYIagTWY3zspFUNaPf+Eq/18bpfj0lgq6JZ
- zPT61NG5ceJLmSqG8VsD8BWRs3W1yoEAS01eRI20xnrnZCnLNSbTrzTmOs6DB5WvPwSVCEheJn+
- lUsyWCxvvBd7v/BgEprcJ9OjnZCN/9lr7ngYodCGQOEyw61+m+JvRZ2C1kE9q1VJQORce3Ap5rv
- lWiXv/caz8qulaDUQqOTN9kqH86tr0cANAf8aWSwyumjgTwLOjC1VuT0jIOk3+QUZLTooKmPxSO
- Dl+yRubRdzCEtaqRdX/RhQAc3i9ojT+MbYqEddddHfWcRRnEsl4nWfk0SlCBSiRe1cQ9vRbxs/V
- Ld9lJa10isihD/O6/AA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300021
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 05:21:36 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5599
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:43:28 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5600
 Content-Type: text/plain; charset="utf-8"
 
-Current oe-core warns while parsing this recipe:
+This series is a mix of backports of package upgrades and build
+fixes.  I believe the upgrades of sssd and suricata cover what a
+couple of recent(ish) contributions were aiming for.  I have pushed
+these changes to scarthgap-next, and plan to merge them by Wednesday,
+Dec. 2, if there are no objections.
 
-  openjdk-21-native: LICENSE contains deprecated licenses
-  GPL-2.0-with-classpath-exception
+Some notes:
+- I've mostly focused on actively maintained packages that are
+  relatively self-contained and/or that people have been steadily
+  contributing changes for.  This does result in a bit of leaning
+  towards intrusion detection / scanning tools.
+- crowdsec is a bit of an exception.  The recipe was broken for
+  a while before scarthgap was released, and the newer fixed recipes
+  in wrynose and later are not a clean backport due to differences
+  in Go support.  No one has yet contributed or asked for fixing
+  it in scarthgap, if you happen to absolutely need it, or have a
+  working scarthgap level recipe for it, please reach out.
+- I bumped swtpm to latest 0.8.x in addition to backporting a
+  couple of contributed recipe fixes that were requested.
+  There look to be some non-trivial functional/API changes in
+  0.9.x/0.10.x.  If you happen to have a strong need for 0.10.x
+  on scarthgap, please speak up.
+- I have not touched tpm2-tss or the associated tpm2-pytss Python
+  module in this go around, as things get messy with dependencies
+  quickly.  If you have a strong need for a newer version on scarthgap
+  and are in a position to assist, please reach out.
+- I did squash some updates from myself to reduce the number of
+  patches, but have for the most part kept contributions from
+  others as their own patches to hopefully give a more readable
+  commit history.
 
-Replace it with the SPDX expression
-"GPL-2.0-only WITH Classpath-exception-2.0".
-LIC_FILES_CHKSUM is unchanged.
+Scott
 
-Signed-off-by: Swati Koli <Swati.ShivajiKoli@windriver.com>
----
- recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb b/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
-index 9b4949e..5c2b6ba 100644
---- a/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
-+++ b/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
-@@ -1,6 +1,6 @@
- DESCRIPTION = "Java runtime based upon the OpenJDK Project, the community \
- builds using source code from OpenJDK project"
--LICENSE = "GPL-2.0-with-classpath-exception"
-+LICENSE = "GPL-2.0-only WITH Classpath-exception-2.0"
- LIC_FILES_CHKSUM = "file://legal/java.base/LICENSE;md5=3e0b59f8fac05c3c03d4a26bbda13f8f"
- 
- SRC_URI[sha256sum] = "a2def047a73941e01a73739f92755f86b895811afb1f91243db214cff5bdac3f"
+Changes:
+
+Armin Kuster (1):
+  aide: update to latest stable.
+
+Clayton Casciato (6):
+  suricata: drop deprecated nss, nspr PACKAGECONFIGs
+  suricata: drop trailing whitespace
+  suricata: update PACKAGECONFIG[jansson] option to required
+  suricata: add PACKAGECONFIG[seccomp] - MemoryDenyWriteExecute
+  suricata: improve PACKAGECONFIG[unittests] control
+  suricata: update 7.0.13 -> 8.0.4
+
+Esa Jaaskela (1):
+  aide: Fix unstable install task hash
+
+Niranjan Reddy Mekala (1):
+  swtpm: backport sysusers and tmpfiles support
+
+Scott Murray (12):
+  glome: update branch name
+  swtpm: Add missing useradd inherit
+  dm-verity-image-initramfs: Fix IMAGE_PREPROCESS_COMMAND
+  parsec-tool: Fix building with Rust 1.100
+  suricata: upgrade 8.0.4 -> 8.0.8
+  suricata: drop oe_cargo_build usage
+  ding-libs: Update SRC_URI
+  sssd: Upgrade 2.9.7 -> 2.9.10
+  lynis: upgrade 3.1.6 -> 3.1.7
+  openscap: Upgrade 1.3.10 -> 1.3.16
+  aide: Upgrade to 0.19.3
+  aide: upgrade 0.19.3 -> 0.19.5
+
+Tim Orling (1):
+  swtpm: upgrade 0.8.1 -> 0.8.2
+
+Yi Zhao (4):
+  openscap: upgrade 1.3.9 -> 1.3.10
+  openscap: fix PACKAGECONFIG[remediate_service]
+  scap-security-guide: Upgrade 0.1.71 -> 0.1.81
+  scap-security-guide: disable ptest
+
+jason.lau (1):
+  aide: fix pkg_postinst_ontarget shell script
+
+ classes/aide-db-init.bbclass                  |   11 +-
+ .../sssd/files/CVE-2025-11561.patch           |   50 -
+ .../sssd/{sssd_2.9.7.bb => sssd_2.9.10.bb}    |    3 +-
+ .../0001-Update-picky-asn1-x509-version.patch |   47 +
+ .../parsec-tool/parsec-tool-crates.inc        |    4 +-
+ .../parsec-tool/parsec-tool_0.7.0.bb          |    1 +
+ ...ll-sysusers.d-and-tmpfiles.d-configs.patch |   89 +
+ ...2-swtpm-sync-sysuser.d-with-tpm2-tss.patch |   29 +
+ .../swtpm/{swtpm_0.8.1.bb => swtpm_0.8.2.bb}  |   13 +-
+ .../lynis/{lynis_3.1.6.bb => lynis_3.1.7.bb}  |    2 +-
+ ...ix-installation-directory-for-system.patch |   29 +
+ .../{openscap_1.3.9.bb => openscap_1.3.16.bb} |   19 +-
+ .../scap-security-guide/files/run-ptest       |    7 -
+ .../scap-security-guide_0.1.71.bb             |   92 -
+ .../scap-security-guide_0.1.81.bb             |   48 +
+ .../images/dm-verity-image-initramfs.bb       |    2 +-
+ .../aide/aide/0001-Fixes-build-issues.patch   |   37 +
+ .../aide/{aide_0.17.4.bb => aide_0.19.5.bb}   |   34 +-
+ ...kefile-from-using-its-own-rust-steps.patch |   36 +-
+ recipes-ids/suricata/files/suricata.service   |    1 +
+ recipes-ids/suricata/libhtp_0.5.52.bb         |   27 -
+ recipes-ids/suricata/suricata-crates.inc      | 2960 ++++++++++++++---
+ .../{suricata_7.0.13.bb => suricata_8.0.8.bb} |   79 +-
+ recipes-security/ding-libs/ding-libs_0.6.1.bb |   12 +
+ recipes-security/glome/glome_git.bb           |    2 +-
+ recipes-security/libdhash/ding-libs_0.6.1.bb  |   12 -
+ 26 files changed, 2892 insertions(+), 754 deletions(-)
+ delete mode 100644 dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
+ rename dynamic-layers/networking-layer/recipes-security/sssd/{sssd_2.9.7.bb => sssd_2.9.10.bb} (98%)
+ create mode 100644 meta-parsec/recipes-parsec/parsec-tool/files/0001-Update-picky-asn1-x509-version.patch
+ create mode 100644 meta-tpm/recipes-tpm/swtpm/swtpm/0001-swtpm-install-sysusers.d-and-tmpfiles.d-configs.patch
+ create mode 100644 meta-tpm/recipes-tpm/swtpm/swtpm/0002-swtpm-sync-sysuser.d-with-tpm2-tss.patch
+ rename meta-tpm/recipes-tpm/swtpm/{swtpm_0.8.1.bb => swtpm_0.8.2.bb} (82%)
+ rename recipes-compliance/lynis/{lynis_3.1.6.bb => lynis_3.1.7.bb} (96%)
+ create mode 100644 recipes-compliance/openscap/files/0001-CMakeLists.txt-fix-installation-directory-for-system.patch
+ rename recipes-compliance/openscap/{openscap_1.3.9.bb => openscap_1.3.16.bb} (84%)
+ delete mode 100644 recipes-compliance/scap-security-guide/files/run-ptest
+ delete mode 100644 recipes-compliance/scap-security-guide/scap-security-guide_0.1.71.bb
+ create mode 100644 recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
+ create mode 100644 recipes-ids/aide/aide/0001-Fixes-build-issues.patch
+ rename recipes-ids/aide/{aide_0.17.4.bb => aide_0.19.5.bb} (66%)
+ delete mode 100644 recipes-ids/suricata/libhtp_0.5.52.bb
+ rename recipes-ids/suricata/{suricata_7.0.13.bb => suricata_8.0.8.bb} (64%)
+ create mode 100644 recipes-security/ding-libs/ding-libs_0.6.1.bb
+ delete mode 100644 recipes-security/libdhash/ding-libs_0.6.1.bb
+
 -- 
-2.43.0
+2.47.3
 
