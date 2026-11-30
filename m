@@ -1,174 +1,111 @@
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.23417.1795999965409287833
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.23236.1795999969345138265
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 16:52:45 -0800
+ Sun, 29 Nov 2026 16:52:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=mOeGlJxt;
- spf=pass (domain: konsulko.com, ip: 209.85.219.53, mailfrom: scott.murray@konsulko.com)
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-91c847584b8so105662446d6.0
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:45 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=nh6zLiey;
+ spf=pass (domain: konsulko.com, ip: 209.85.160.170, mailfrom: scott.murray@konsulko.com)
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55d03bfd477so112398081cf.1
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795999964; x=1796604764; darn=lists.yoctoproject.org;
+        d=konsulko.com; s=google; t=1795999968; x=1796604768; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=nFLDCZWxxqpGR70qElHFKsQCTr4qr98l1shdU7xxw6k=;
-        b=mOeGlJxtxE0N6jtzZrdqhnlTdF0IOrG2NYsDbCWRCHdhFQKl3lkuwoJX8+Rohpqmy9
-         BOYpbHnQy3edp9ItFkoygcGnW1hSnEEcVpdMTWSlcczesRkU64WbmD+Knlgk7kCdzstl
-         k2cR4hL3g9012E5Z9xp23jBWTrtScM23l73QQ=
+        bh=GDC6k3i9BmW5UKUsV3R+VUoZFHhlGEnxzfpT5nWiUkc=;
+        b=nh6zLieyrX5FHvH/6E/s/jdHqGgsvsea3SO3dMPgejizSpGxjQxutFiA+SdxIt4/bf
+         tdcGJLJgk27NksubdvjEXKyYAkO59rRoHDufmDXkGv89fO0F3USk3W0zy7zvX+F4XWli
+         3aD+i4ppKOn0VubRNFnvMKnwsd6vdBrSVZuvU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795999964; x=1796604764;
+        d=1e100.net; s=20260707; t=1795999968; x=1796604768;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=nFLDCZWxxqpGR70qElHFKsQCTr4qr98l1shdU7xxw6k=;
-        b=22E11UwWJLVWg5Lfhe2W9n0OWT77N93m93o11FUNuvxHUZhsxhllsqXx3zIUmO2p7l
-         V1mAQkav6Ds1XMlkDxUwqCLTTs7lH5gpmGWP8qnrpwe+TKHy7JQLi0czbxCVbbHlMeID
-         tcnCMeNXrhh2cozlFhUGM+PL0rzYTcqI7yDpq+MJZk3+AiodOcWl9TV+FdqFslvIO2Rz
-         FlIE688HR0R/k6zJlnFbxbiu3VIBsOqT6Qs5q87MgSVwNwbVcFZali3RZ0u2RmvjydLt
-         Wu9le9e01Kd++5Y56cF3ADNbSiy5sWfmlUoaFehbRRo6DqTj8MQzBM3loSOBo8AUSslj
-         nr2g==
-X-Gm-Message-State: APuU4Z/yNG972O53M9HYxbD1vHgfhtW5B8TkfLzdeN22nWVuKmRcu579
-	S80J6uoNxr5tsxMTMGQXseg77ssfsXDs9A5m//F2P4I9fayZ5esNQRvpU2fgumpOxkmCfr2n0fY
-	fsCjn
-X-Gm-Gg: AZFdTZf3S1rGjT6vLLywBixORKGrzMsTkhZhNtiSTz7fGbcSWC/eLCwpgSZlkdPbrd4
-	aaC2rg2L+Kw+RPtyVHH6Y3R6ETYW1WW3L6EniXAjmtQqphK+E6OAJrtcPU35Uqu5qPsB5IMyf4j
-	ImWzSWrxhNdQmYJUiBLwD9nJ3mywvBH2mGYjnHdeFLDeIPFVUhTldfJhJCdWoVxs+kifNEAvMgK
-	Y8qRkM9KSDq1ww90vziJ++eDxcUo6kdkpLnc3HM8QPUWo+qHr65G/2inOTAoCVOB8gtSdqhSTgd
-	lzud9LK5+JrVGiImT0qsVL6A0v3wlHRUGcXf+J2Y5uvNzuV4AFLU6G1D/MkuMVfX4ph5MpFTHnI
-	JTtC+PgV0/4MlJIgR3vk0jqkJ+7SFNIkQF2lMqWdiZA92okZ6f9am/EmvrOwKRNb4c7Fuf8WcvM
-	OYG0H7hOFUueL0EmEqLCXuCO46ZGBKtsZ3CrsWKkzH4QAVhBkpy/pSF9b7+g57aGiDh/atlU3G7
-	j/JRwjUdgXLPeTtEfrNSc6Uh/QuX6iB8ztElVY94tqNxYV95yhsIe6rHCgNiprLqlaq6Enl2woi
-	1kAo2NwyIOLIW7HvMzDSIrsIkxMgV6thqNmRIJVSs34FsBAb5bQAtZgmMmRmxnVMnhHjP5UflYZ
-	AhXRKERUwLPhGnaO70te15nENX6O0r9FgWNUhy0nazWWSevJ5SZUo9wFTDMWfnSgeUw==
-X-Received: by 2002:a05:6214:124e:b0:921:1542:c8a6 with SMTP id 6a1803df08f44-92134b7875amr580602216d6.21.1795999964134;
-        Sun, 29 Nov 2026 16:52:44 -0800 (PST)
+        bh=GDC6k3i9BmW5UKUsV3R+VUoZFHhlGEnxzfpT5nWiUkc=;
+        b=m/V0JRqYAXvI6/7tRiqb4Wch7f8o3A/3aNw3TYC/7FUO1Y7lexqGl6tSxy3quHB1/4
+         Jz0fgqlroWCPJBQe6Bi0F7qUl1d55jBSf4R2VfUGhdTYQdbfFA6R1GIgTjvme8ov+Hy4
+         Kp8IaVHfMFAax61/N3H78Iv8+07v6gTFVmPOn0D5wHl6hnJ07Vvpk3x1FNnWJ63eSU/q
+         wr35QBpCTTriTB124mpfeLf2Ti2THei/hlryKZTRuPj0SQ9YU3KzcGoCn7nR+1tlTi+7
+         OxKnq7CZS+0sI9F6BU0uxHlXottX77Kacyj77VmImBElzEsP55gnTwuQTcLIeyu1V5PN
+         uciQ==
+X-Gm-Message-State: APuU4Z8FArZJZIAwLcLxQ5EfTstZM1o7qB0gB0jEj2OGOQKxcRlv8Yr8
+	/edrxrfjd6Md0F6ckFbU2Q57as2IdzpIlLvcO9HMbB7SWgg6h1PqxJejcDiH/hFPmHCfJf1Ohzv
+	bCNJq
+X-Gm-Gg: AZFdTZfZi2PiDfFc4B5oALl3UQaf7QDKy1NyYuIQ0GYVugjRA5B9xxMzJQPta6g/Gh4
+	RE2Pt+SHg4nTogwXExPY37CmipmBe/xv/FDSral0S/2ZtfdOrERlmr2jV1cmqQP+ibA27xOhfc+
+	V6MMbeIUEFJsC7Yh4XGj7YQ75j6kT/LtIjZaVpl76CTEHzQbSPnHk3RrtAmbcM1gi/4IOAp3BLM
+	C85MN/RxLXK/HUG52Zt/XnkE+PCi1cT+B/YWwzY/MV4Wv0J+WynnGra+c1Wgcz76DLwKPe4/gEq
+	vbGmtfh0sksAthezGn5Aif0LsgDCSLGqpEQ8EeriQUbFtf1lxUitv2D1DafukrZ9DJX5PZWDmDn
+	G2AkqlHMF36DlT0C6SdatttR3bNRvaJoTQ+U4Uj09g/1lKW6MY+OEkG7JtMu0oIbS70e+fd6fMZ
+	KUrrx1Ph1CruemU497ZBg6iyTcAYLqsOcrT3Igy9tRh2gLg2/W7X30Si+EzyDm4dub4N7b+4YOP
+	yjbOQY5V35dKQX8ln0gzBMoSi0kvoL7ZdF+TO8vTWBGNV9gE8pEy9t+hpmau6FX1fgm3Dh4D5wZ
+	1hYs68fsVNC2lzoylhbAM8R3gdqChSemZ6DJN6M+b+CrD6bls77O3NsN2XwMbpRCL6pmZtn4LSu
+	w9nlFRk4NTuIbKEzcdRdw2d7tWExFrWgkyaov9gOdcyZvP1wsoXIuxebK+6CayzRspQ==
+X-Received: by 2002:ac8:6101:0:b0:55d:32ed:38be with SMTP id d75a77b69052e-55d76aad556mr612169841cf.56.1795999968184;
+        Sun, 29 Nov 2026 16:52:48 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from ghidorah.spiteful.org (107-179-213-3.cpe.teksavvy.com. [107.179.213.3])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.43
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.47
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:52:43 -0800 (PST)
+        Sun, 29 Nov 2026 16:52:47 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-lts-mixins][wrynose/rust][PATCH 03/10] rust: add rust-analyzer to the SDK behind a PACKAGECONFIG
-Date: Sun, 29 Nov 2026 19:52:21 -0500
-Message-ID: <e9f404fe137ab32bc8414bcf9c7342b3d920269a.1795997683.git.scott.murray@konsulko.com>
+Subject: [meta-lts-mixins][wrynose/rust][PATCH 09/10] librsvg: make ptest symlink creation idempotent
+Date: Sun, 29 Nov 2026 19:52:27 -0500
+Message-ID: <784732215a0ed33c322499df2446492e80a934ba.1795997683.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1795997683.git.scott.murray@konsulko.com>
 References: <cover.1795997683.git.scott.murray@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:52:51 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5590
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:52:52 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5596
 Content-Type: text/plain; charset="utf-8"
 
-From: Benhur Tessele <benhur.tessele@est.tech>
+From: Trevor Gamblin <tgamblin@baylibre.com>
 
-Add a rust-analyzer PACKAGECONFIG option which, when enabled, installs
-it for the nativesdk variant and packages it as rust-tools-analyzer. The
-option is disabled by default.
+do_install_ptest:append() for librsvg was creating a link for 'ptest'
+outside of PTEST_PATH, so it wasn't being removed during cleanup and
+would remain present on rebuild. This created a self-referencing link,
+leading to errors like:
 
-Two additional pieces are required for the tool to be usable:
+|     1509:             follow_symlinks=follow_symlinks)
+|     1510:
+|     1511:def get_terminal_size(fallback=(80, 24)):
+|     1512:    """Get the size of the terminal window.
+|Exception: OSError: [Errno 40] Too many levels of symbolic links: '/home/tgamblin/workspace/ypbuilds/riscv-maint/build/tmp/work/x86-64-v3-oe-linux/librsvg/2.63.4/image/usr/lib/librsvg/ptest/ptest'
+|
+|ERROR: Logfile of failure stored in: /home/tgamblin/workspace/ypbuilds/riscv-maint/build/tmp/work/x86-64-v3-oe-linux/librsvg/2.63.4/temp/log.do_install_ptest_base.2703564
+|ERROR: Task (/home/tgamblin/workspace/ypbuilds/riscv-maint/layers/openembedded-core/recipes-gnome/librsvg/librsvg_2.63.4.bb:do_install_ptest_base) failed with exit code '1'
 
- - The proc-macro server, rust-analyzer-proc-macro-srv, which
-   rust-analyzer looks up under <sysroot>/libexec. Install it into
-   ${libexecdir}; without it, analysis of any crate using a derive or
-   attribute macro fails with "cannot find proc-macro server in sysroot".
+Treat the link name as a normal file if it's a directory ('-n'; i.e.
+don't follow the link) and force-overwrite it ('-f') so that the link
+gets recreated on subsequent runs.
 
- - The standard library sources, which rust-analyzer analyses from source
-   rather than from the compiled rlibs. Add an RDEPENDS on ${PN}-src-lib
-   so that core/std items resolve.
-
-Both binaries link against librustc_driver from the main package, so the
-package also RDEPENDS on ${PN}.
-
-rust-analyzer is only installed for nativesdk, as a language server is
-used on the SDK host rather than on a target device.
-
-To get it into an SDK:
-
-  SDK_FEATURES:append = " rust"
-  PACKAGECONFIG:append:pn-nativesdk-rust = " rust-analyzer"
-  TOOLCHAIN_HOST_TASK:append = " nativesdk-rust-tools-analyzer"
-
-Tested by building an SDK with the option enabled and confirming
-rust-analyzer resolves the standard library and expands proc-macros, and
-by building with the option disabled to confirm the default configuration
-is unaffected.
-
-AI-Generated: Kiro with Claude Opus 5
-Signed-off-by: Benhur Tessele <benhur.tessele@est.tech>
+AI-Generated: Uses Claude Opus 5.5
+Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(adapted from oe-core commit bfeb93bd978c1f03947a90b137bb9237807cc842)
+(adapted from oe-core commit ae48606b96535839faa919765721b0de3a22a7d9)
 Signed-off-by: Scott Murray <scott.murray@konsulko.com>
 ---
- recipes-devtools/rust/rust_1.99.1.bb | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ recipes-gnome/librsvg/librsvg_2.63.4.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/recipes-devtools/rust/rust_1.99.1.bb b/recipes-devtools/rust/rust_1.99.1.bb
-index 4fa6f1a..5933578 100644
---- a/recipes-devtools/rust/rust_1.99.1.bb
-+++ b/recipes-devtools/rust/rust_1.99.1.bb
-@@ -24,6 +24,8 @@ RDEPENDS:${PN}:append:class-target = " gcc g++ binutils"
+diff --git a/recipes-gnome/librsvg/librsvg_2.63.4.bb b/recipes-gnome/librsvg/librsvg_2.63.4.bb
+index 6e88270..a6fd4ce 100644
+--- a/recipes-gnome/librsvg/librsvg_2.63.4.bb
++++ b/recipes-gnome/librsvg/librsvg_2.63.4.bb
+@@ -87,7 +87,7 @@ do_install_ptest:append() {
+ 	# the api tests look for the required files in rsvg folder, so simulate it
+ 	# with a symlink that points to the current folder
+ 	ln -s . ${D}${PTEST_PATH}/rsvg
+-	ln -s ptest ${D}${PTEST_PATH}/../rsvg
++	ln -snf ptest ${D}${PTEST_PATH}/../rsvg
+ }
  
- PACKAGECONFIG ??= "llvm-shared"
- PACKAGECONFIG[llvm-shared] = ",,,"
-+# Only used by the nativesdk variant; rust-analyzer runs on the SDK host
-+PACKAGECONFIG[rust-analyzer] = ",,,"
- 
- S = "${RUSTSRC}"
- # Separate build directory from the shared source tree so that multiple
-@@ -282,17 +284,21 @@ do_test_compile () {
- ALLOW_EMPTY:${PN} = "1"
- 
- PACKAGES =+ "${PN}-rustdoc ${PN}-tools-clippy ${PN}-tools-rustfmt ${PN}-src-lib"
-+PACKAGES:prepend:class-nativesdk = "${@bb.utils.contains('PACKAGECONFIG', 'rust-analyzer', '${PN}-tools-analyzer ', '', d)}"
- FILES:${PN}-rustdoc = "${bindir}/rustdoc"
- FILES:${PN}-tools-clippy = "${bindir}/cargo-clippy ${bindir}/clippy-driver"
- FILES:${PN}-tools-rustfmt = "${bindir}/rustfmt"
-+FILES:${PN}-tools-analyzer = "${bindir}/rust-analyzer ${libexecdir}/rust-analyzer-proc-macro-srv"
- FILES:${PN}-src-lib = "${libdir}/rustlib/src/rust"
- 
- RDEPENDS:${PN}-rustdoc = "${PN}"
- RDEPENDS:${PN}-tools-clippy = "${PN}"
- RDEPENDS:${PN}-tools-rustfmt = "${PN}"
-+RDEPENDS:${PN}-tools-analyzer = "${PN} ${PN}-src-lib"
- 
- SUMMARY:${PN}-tools-clippy = "A collection of lints to catch common mistakes and improve your Rust code"
- SUMMARY:${PN}-tools-rustfmt = "A tool for formatting Rust code according to style guidelines"
-+SUMMARY:${PN}-tools-analyzer = "A language server providing IDE features for Rust"
- 
- do_install () {
-     rust_do_install
-@@ -314,6 +320,10 @@ rust_do_install:class-nativesdk() {
-     rust_runx install
-     rust_runx install clippy
-     rust_runx install rustfmt
-+    if ${@bb.utils.contains('PACKAGECONFIG', 'rust-analyzer', 'true', 'false', d)}; then
-+        rust_runx install rust-analyzer
-+        rust_runx build rust-analyzer-proc-macro-srv
-+    fi
-     unset PSEUDO_UNLOAD
- 
-     install -d ${D}${bindir}
-@@ -322,6 +332,14 @@ rust_do_install:class-nativesdk() {
-         patchelf --set-rpath "\$ORIGIN/../lib" ${D}${bindir}/$i
-     done
- 
-+    if ${@bb.utils.contains('PACKAGECONFIG', 'rust-analyzer', 'true', 'false', d)}; then
-+        install -d ${D}${libexecdir}
-+        cp rust-build/${RUST_BUILD_SYS}/stage2-tools/${RUST_HOST_SYS}/release/rust-analyzer ${D}${bindir}
-+        patchelf --set-rpath "\$ORIGIN/../lib" ${D}${bindir}/rust-analyzer
-+        cp rust-build/${RUST_BUILD_SYS}/stage2-tools/${RUST_HOST_SYS}/release/rust-analyzer-proc-macro-srv ${D}${libexecdir}
-+        patchelf --set-rpath "\$ORIGIN/../lib" ${D}${libexecdir}/rust-analyzer-proc-macro-srv
-+    fi
-+
-     chown root:root ${D}/ -R
-     rm ${D}${libdir}/rustlib/uninstall.sh
-     rm ${D}${libdir}/rustlib/install.log
+ PACKAGES =+ "librsvg-gtk rsvg"
 -- 
 2.56.1
 
