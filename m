@@ -1,116 +1,93 @@
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.23232.1795999964325147682
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26549.1796016090883583744
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 16:52:44 -0800
+ Sun, 29 Nov 2026 21:21:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=Wn52hoMj;
- spf=pass (domain: konsulko.com, ip: 209.85.160.171, mailfrom: scott.murray@konsulko.com)
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d6deecef6so101210341cf.2
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795999963; x=1796604763; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=l/C2o+p4JGt0cE5yqEQz86s5h0RPf+BNDVP1Etnn+WQ=;
-        b=Wn52hoMjzRQLYaLpNCEXJeT46GsWKs8ofFigg8T4EQBqGlY54zrPseMxrBcXFVYObY
-         tBPXCQ/Mhl323+zbZ3YMnzvR9zJ1niSDv/y04LJFkle3J0hFpV/E9MMobupAlmw5I3G+
-         SD1e8bx0Ony+R0udirfps1ZUUTkWGsPle6dK8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795999963; x=1796604763;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=l/C2o+p4JGt0cE5yqEQz86s5h0RPf+BNDVP1Etnn+WQ=;
-        b=d2Pl+copaQz1PEoFJWtIPTPTDyCHUCPB0WnvCwCWz/YfQtfFJPME6LLksyNr4DkaY7
-         Ps1QiTgtWfzWF52vl6jBM/l9u72BvAE2r4izAdcv0eZYBEUHAm/RaFF2TkgSiRgFE91F
-         QytAsA9hARf9VSxxbj8Btr+rrobYnpqEfRSGMbyxgq8Cn7t+rZeRsX+dBUjcZX7QLWO7
-         YJzorBYBmMQ7jNBGggZlYOCddBpn4PfJxr9gsXuyEJrGbgCiCdtMjdMDlSjaY3y39t2z
-         yxq1/GnRg5es/gBkN3tB/WzBR7K9JFMX9KBV7M+7W07ER5hu6wL09hXd4Zrba1Q3nvLX
-         hkEg==
-X-Gm-Message-State: APuU4Z9YubK7uQqIY4VPmmO4pbyeu9WTBUKF2ANtmf/gekwdb+V6LykS
-	WH5bqHIWFt95pPDC68jAmOwfx59nVowDQw54Y8E55qUX44DvQbk70ps3qLORzPciM/TH8+mt4zL
-	p1Hvc
-X-Gm-Gg: AZFdTZdfVEDaW8OO+q9TL5n6hnzDk9voXwHAhX4+cFo0boySxSU/ZGwT2LZmCE+B/Sb
-	8N6M8bKcFhA1BQy3ziY+CBxxEmO/C4s4BzKU4VTcz5O/hoBVa+YVhToVtRmAoyjOpa2bIrk0rI5
-	ro7aAX/xeewwOmoDn1t4YVwPXXfYmIk6cyV1i57rFFn7kCUDZsu+WSLoW5Q40wCrtba4qXHGjT6
-	c2W09SrNrMs9xM6qL/TejkEx2PorKGWaE1N1iIldAgfBxTP8aq5cOv7qQTGTftQwkXFWNbFsiMC
-	J9ZF5jjalVf1NlBfjr4RsAd5lsGCY8SuNoQ/3sqfKb36VzcU86998dcEJ0vnywT4HENuHk9Y4kw
-	qXJlqkCEKkNydSyW1Yx2YcS0Xx8D1gpDw2fgBbtX/4rlffkhbrEJL5VlUmw9Y4vh96JnpyjK2Lz
-	uhL3fmKc0Una1HXS4a4nHvH0oAQ37XBp4O72qM8Wmw/2piPC9/ZgnVHiDTe+XQY/Yt6Tm+J5Fxl
-	eRFiMR1EL7j6vIdKyketZpT27ji7XqeD4RROIOt+tN4b6OBM0MguT5lMDBSjSy6G8ChEYWiEwf6
-	VytWQ22OKA9YO09dbDDA/NELHZwfLRwOZxjxFDWQJ6SqVVsiclv+9pdtl4Nkn/tifmysJLydDMA
-	vZudRTInAXjw2b6IVGJa1xlu0qzdn5Yo8WhyBJ5tiLtTbsY0vIq3JJkLfVks45xK4YQ==
-X-Received: by 2002:a05:620a:199b:b0:949:7502:69c with SMTP id af79cd13be357-949bab7ee59mr5898092185a.73.1795999963071;
-        Sun, 29 Nov 2026 16:52:43 -0800 (PST)
-Return-Path: <scott.murray@konsulko.com>
-Received: from ghidorah.spiteful.org (107-179-213-3.cpe.teksavvy.com. [107.179.213.3])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.42
-        for <yocto-patches@lists.yoctoproject.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:52:42 -0800 (PST)
-From: Scott Murray <scott.murray@konsulko.com>
-To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-lts-mixins][wrynose/rust][PATCH 01/10]  rust-target-config.bbclass: Add i128:128 to mips64 data layouts
-Date: Sun, 29 Nov 2026 19:52:19 -0500
-Message-ID: <cbc92e943b10031b7392a737941b73bc9f9f65e6.1795997683.git.scott.murray@konsulko.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1795997683.git.scott.murray@konsulko.com>
-References: <cover.1795997683.git.scott.murray@konsulko.com>
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=WIDMOmpE;
+ spf=none, err=permanent DNS error (domain: oak-lpgbuild14.wrs.com, ip: 205.220.166.238, mailfrom: prvs=67947575ab=sshivaji@oak-lpgbuild14.wrs.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5HHau3200274;
+	Sun, 29 Nov 2026 21:21:18 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=8DX0Tzk/W
+	0hO7AJIU4UL1jkzLnh1AyllKv2S/iOj1co=; b=WIDMOmpEbASSGOhZVckvwcBTW
+	rgqArqXHZPvaYI8Z/VC//yV7EwnCqdeQoujEOZiS4APuVGuWbGzt6hoy6+33VafK
+	uyFNmN0acqsktCMtgITXOdY0AZmZwV4gSkMDAT8RWXDi2nx/qQDBqckx66564/GS
+	ZecP6DTEYUBZbG3TIA6UpfoVefcNMh1DK1KGwugX4HZLAvsq3Ge6uMM4aV5F9Ust
+	/Rymj05crMCaWCmICF+YqKwUd0NK/ifgwgf7tj5FFwdi1TogfWFQgAz2AXKOnXmc
+	k+sx7Jys/9m54KBhEoUIw1ykjW7VV1q4hjkDVo8YJxKkfxwgwKrXJzsS5x/8A==
+Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u451pp3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 21:21:17 -0800 (PST)
+Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
+ ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.1.2507.61; Sun, 29 Nov 2026 21:21:17 -0800
+Received: from oak-lpgbuild14.wrs.com (10.11.232.110) by
+ ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
+ 15.1.2507.61 via Frontend Transport; Sun, 29 Nov 2026 21:21:17 -0800
+Received: by oak-lpgbuild14.wrs.com (Postfix, from userid 1762445472)
+	id 1758C6D003C6; Mon, 30 Nov 2026 05:21:17 +0000 (UTC)
+From: Swati Koli <Swati.ShivajiKoli@windriver.com>
+To: <yocto-patches@lists.yoctoproject.org>
+CC: Hongxu Jia <jiahongxujia@163.com>
+Subject: [meta-tensorflow][PATCH 0/1] openjdk-21-native: use non-deprecated SPDX license ID
+Date: Mon, 30 Nov 2026 05:21:15 +0000
+Message-ID: <20261130052117.386296-1-Swati.ShivajiKoli@windriver.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: h6ZlZOzcATUKbeMbppAnu6oheQFq2c6A
+X-Proofpoint-ORIG-GUID: h6ZlZOzcATUKbeMbppAnu6oheQFq2c6A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyMSBTYWx0ZWRfX6nNX+ickr34q
+ LSm0zEXKZBTgTSjS9F7Nl4qo1CxoJyIqlLK7t1Ze3/SUkymk0QgyTqEKPk3FjqPP00Ymh/AIlgN
+ CN9woS+tH9fXUfXXY6jBbabiDgM+3OCgrNNpt47X8uCnu7tW5+2c
+X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b0d07cd cx=c_pps
+ a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
+ a=HK-ge7EqtdluswH-FwHe:22 a=ZvJWs6UaV-09EtvSDtUA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyMSBTYWx0ZWRfX53bQ9zfWSTRp
+ xQpsVUKMxMfVTz8B5sfCLdmx3xHUVVzN4AkRoiOU06z2ehzgSNGphn1QWc3e/VA+DCklrpP73Ih
+ nme0TMA9CGptgmM4PcXd8tVi0xvSnzV7+WIvfAK75vK1DVzLBv1TFgBdtJFiOXWdEgdW2u3FGwi
+ ccBGq5ONhWzClBfzBtZBTgYkcnNHooBh5V+Jtu9OyGE0io3A7D/odCnhP67EykR4SwTnlNTRyQx
+ 4e+//+TRcePwxzQ9W8ZRgatw/D0BnoZJc7yj9vG11SB//OmytFUfjOvvhe+rrCG41KHuex6qXil
+ I7TY0R2nbs9M1kt2GpDxQn3CWO7mDHM31AihD1U/oKUsvW5jZTp+fgEumaYJQ1H+kw2mLopMGBy
+ ohX4MiGoBvGqoejHUeGtUaBFcPB7LsdL6McITi1ePWKUnjCYYBp0a1l6jVukrDK3rkwnPefKjiS
+ op3uXbDxS0BuSUwQshQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1011 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300021
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:52:52 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5588
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 05:21:35 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5598
 Content-Type: text/plain; charset="utf-8"
 
-From: Michal Sieron <michalwsieron@gmail.com>
+Current oe-core warns while parsing openjdk-21-native:
 
-LLVM 22 added i128:128 to the default MIPS64 data layout. rustc rejects
-a target spec whose data-layout differs from the one LLVM reports, so
-building libstd for mips64 fails:
+  openjdk-21-native: LICENSE contains deprecated licenses
+  GPL-2.0-with-classpath-exception
 
-  error: data-layout for target `mips64-octeon2-linux-gnu`,
-  `E-m:e-i8:8:32-i16:16:32-i64:64-n32:64-S128`, differs from LLVM
-  target's `mips64-octeon2-linux-gnu` default layout,
-  `E-m:e-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128`
+This patch replaces the deprecated ID with the SPDX expression
+"GPL-2.0-only WITH Classpath-exception-2.0". LIC_FILES_CHKSUM is
+unchanged.
 
-Add i128:128 to the mips64 and mips64el entries to match, as already
-done for the other 64-bit architectures. mips64-n32 is left alone.
+Tested with current oe-core (DISTRO=wrlinux, MACHINE=qemux86-64):
+- bitbake -p: no license warnings
+- bitbake openjdk-21-native: builds
 
-AI-Generated: Uses Cursor
+Swati Koli (1):
+  openjdk-21-native: use non-deprecated SPDX license ID
 
-Signed-off-by: Michal Sieron <michal.sieron@nokia.com>
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(adapted from oe-core commit 781e3a54a8cf13c092fd68c46cd87d80ca8679f0)
-Signed-off-by: Scott Murray <scott.murray@konsulko.com>
----
- classes-recipe/rust-target-config.bbclass | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/classes-recipe/rust-target-config.bbclass b/classes-recipe/rust-target-config.bbclass
-index fee19a1..1faaaef 100644
---- a/classes-recipe/rust-target-config.bbclass
-+++ b/classes-recipe/rust-target-config.bbclass
-@@ -225,7 +225,7 @@ TARGET_C_INT_WIDTH[mipsel] = "32"
- MAX_ATOMIC_WIDTH[mipsel] = "32"
- 
- ## mips64-unknown-linux-{gnu, musl}
--DATA_LAYOUT[mips64] = "E-m:e-i8:8:32-i16:16:32-i64:64-n32:64-S128"
-+DATA_LAYOUT[mips64] = "E-m:e-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128"
- TARGET_ENDIAN[mips64] = "big"
- TARGET_POINTER_WIDTH[mips64] = "64"
- TARGET_C_INT_WIDTH[mips64] = "32"
-@@ -239,7 +239,7 @@ TARGET_C_INT_WIDTH[mips64-n32] = "32"
- MAX_ATOMIC_WIDTH[mips64-n32] = "64"
- 
- ## mips64el-unknown-linux-{gnu, musl}
--DATA_LAYOUT[mips64el] = "e-m:e-i8:8:32-i16:16:32-i64:64-n32:64-S128"
-+DATA_LAYOUT[mips64el] = "e-m:e-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128"
- TARGET_ENDIAN[mips64el] = "little"
- TARGET_POINTER_WIDTH[mips64el] = "64"
- TARGET_C_INT_WIDTH[mips64el] = "32"
 -- 
-2.56.1
+2.43.0
 
