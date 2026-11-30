@@ -1,156 +1,170 @@
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.27383.1796021018927770234
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.27394.1796021029338416772
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 22:43:39 -0800
+ Sun, 29 Nov 2026 22:43:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=fHdnQeED;
- spf=pass (domain: konsulko.com, ip: 209.85.221.49, mailfrom: scott.murray@konsulko.com)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so9136001f8f.0
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:38 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=fAY7KJ38;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.54, mailfrom: scott.murray@konsulko.com)
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so8460625f8f.0
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796021017; x=1796625817; darn=lists.yoctoproject.org;
+        d=konsulko.com; s=google; t=1796021027; x=1796625827; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=BjY3UGxZPt5kwuy0h3YzEBQethiTaa85k7MoEXiANYk=;
-        b=fHdnQeEDnBGEkc7D7kUpbwCSkGwGCeBwbmp5AhrkTD5Xnyiu3GyT1/a5b4c+uru/mp
-         KogI0d0xCrGTkTMoyVmshm0UZAUoaKksJ9YDb+QlEt64aRfFjg1TcQW2SN9luyhciydw
-         HkzMmenBCKJLzE+y0cKAeo38ZDCwXpOIR0Zrk=
+        bh=C7xeUvCE1ZjXOOS9u4bRR+pHl6HwRfCeoe8q3Pl6a7c=;
+        b=fAY7KJ381aWwBuI4t666st0cLqBUvfZ/FhjZNTuAczGdnfFCfr9OdSOplF8Yb/nbb7
+         QVn4Mk52Z0/69U5btmFayPQwPgEgv2JggH+UXiK5xZuM7iKO6eY3tXvAwjJ5hG2OK+BS
+         XF+vGzT6b3cCL8zgvJSEEaNWoQCI9MMKxuznM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796021017; x=1796625817;
+        d=1e100.net; s=20260707; t=1796021027; x=1796625827;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=BjY3UGxZPt5kwuy0h3YzEBQethiTaa85k7MoEXiANYk=;
-        b=03QaE4RzpVK84XE42FLjPbdfQ9Ib6SCPf/OL8DHeMaE6/Vc7U0iKlt3VnhsxqAr63r
-         4yALvYeXWftIC945/t528D7wy5I3o3vaJj8ATM7pE1iaaq2Jp8JC+wF1/wkGMlACCQqs
-         koIVtYUCp+lxP4pzkLSlGN1eXpDA0U5puXnbhTE9aIRE867Sytylxrt9FWIbzTuc6WWk
-         fDtF9zMXlOQqSCP3/1FJgjXO2SnhrqmOFAO6jtotMwpJ3LOl7yHAs04tFzRMDVTJMhyR
-         Y44uFTxvILL09GvIX6ooVLO/bK5JLlOqks909kHmSWtbdhx81Z85cNwlJLrnAwNGN83D
-         rIEw==
-X-Gm-Message-State: APuU4Z80ht08Ivhz5HsS336ec+kYyhjIySK8eQ/8nxUxxFTuT/YaAPpi
-	4Aqswl1mHm2T0auf87WM36nzAyg9CmSVorPeTjJSGQr0aSo6ACneKEA/Octs3YYjlvGm0y5cBTp
-	Pd+iDUXA=
-X-Gm-Gg: AZFdTZcGMQ5MlmX2bN62bagUI+sMxegenDSMghF6qRaZNx4W4SJovulQDTAsQ4pxpU1
-	dnhGqA7B0K9OhmZzqhd4rupKn8uaNV+pxLORMRNTBCiH0pjYM0CyPfJtWotvrbUexECld457yes
-	AjvmYu1GxwfTihsF+gZ0sREpL69hyeUdUtCWWIApljtSUUEFhpRECRboum/xR7rIAU3MLVuFXda
-	ByU0L5/QJo8EYEFDPUzE1KLZLkF6O+IUBkWi4iL0WmYrwKWQC+tJGhCosvF/wmaAy8G5QsAemgW
-	ma7NYJJCdfk48tCiy9x1zE2+G82VG80KIZDLlscE6gD2NTRLARlpeK0L2dhAFA2GCyhep2I1Qnr
-	2EWjHKdneh+/Sfxl4Uj1Cx6ygzl+BT8obVchtu4XBiv9qGLQo3ahIxYXYDC3SqIwn61ofXJQ+41
-	vUC6AoMT7fol00u0Ve+y1udxqFC2SBpnFXCQE4OVP697dK9+7g8grjA3GIvJZ+77Ihd2Rpxs3Jm
-	EwocTZC93iBiyQb/2lCtcvVJ4Py+eSXv3ms+Me45QamYZviG8vNWRnjOgNCB6f6PMzBA2FM03oY
-	S0VMWBy3nErGSMgJ/AKCtRvsBnOWyJvgl/HAz4hNeJeKz8yApRFVgkOl4gL4CS38XJ8rVh8gV9N
-	imJA+5QddMVNOkcwRAzj8YvfzK2+erA==
-X-Received: by 2002:a05:6000:4a1b:b0:48d:f996:1814 with SMTP id ffacd0b85a97d-4abba0cd3c7mr59291527f8f.57.1796021017091;
-        Sun, 29 Nov 2026 22:43:37 -0800 (PST)
+        bh=C7xeUvCE1ZjXOOS9u4bRR+pHl6HwRfCeoe8q3Pl6a7c=;
+        b=r8RIuogvwpwJjO/3kdnl0+D5+UjWxtQrZJ7qnRDBmXIZot5ZuFLfcstzaWJ3BSTcLN
+         9hun3ixu0JOwibZGayX/bqdrQrEOdu3vFYbtU3c2qJSuEcnl6JdOc71KAELeryMIZzLI
+         YHMcvMGmrxospswgeayYE1mgIlFfZRjefm9NUCdiiDlts4wNYrJDG7R620z6dT6ZYBQ6
+         lkG5369ZYabmPNCduMWVA/p/GqLHvF6nERAtPTil3v8EDBc6Q5LPLroIdfkvJ7Ex0bZB
+         Q7N7+lWjqIwwPNQkNU44C6xpXoDqVrAIlw/exfW/08UcgNKH9BOvqpeEK7hmtYuO7Ums
+         Dmgg==
+X-Gm-Message-State: APuU4Z/q+e5QofUgLSSkixY+jZyRDaA/EFixUU9UBKfBhMxl+mimwFox
+	+16Ufjd6v2K/mdsIevvVa5ASNX7K9F6cIuC7h666sBZtyMWGsHitUW1aDlanD8SO0TRVENwqolv
+	nUhifLkA=
+X-Gm-Gg: AZFdTZdezppaF5QbyK8g6jddpzUdyy0cu7EG9gyxnMcmv929QoD6CPqDDDTJuTrtxOs
+	KmXIAOdFNj28So+4v4bUXeMcrXxdGfs+vEvNH12az/BMkXdnULKhSO9BGNJoDT+grtbN98TVK2T
+	cDUXEOQ40UOCr7x2QfVVl2fGvPLLx/+oML41ugHFRpPQFXNV2pAhXNideI6u9wHnrCZF3tyxFu+
+	OF13NOhA1f9mYguJlLbZDzfRgsyaXRpcXJbjMnd6qbGsAWUTPnrdlaXD4aNN3LibI/395plTx81
+	179jLG9M+j5X/QK4r9GngjS8i43+YYk7wOLOfneH5aqPH73ZzBK8g+1wPfJMA+r5tI489eUr0GR
+	uix+V1p3gdbzZAurwHx2GdIeEM4Bm2W5i/hKOWTrUAuTT0feSUGzTxnyLVWASA1cRwU9ZweIxYX
+	rFBo/bd/+yQfYNU/u7ceumiVeD8Yo5CewS8nPzPKG4RJ7ymLkXCGyBzrY/CDwc/NRtl4+IKbHJe
+	CQdMyayG+v7xLjxP5rq5aShaM4pVCbRFq1cfeNerVIgRVhGQg3VUVpGhKBltugJDGcS2WNqJOMl
+	GWblNmh7mQprk0tXmtJgAe90ptRqdTrwBxHE4l0Pf/deNO9bRC0kPTIBoIuCaJ5b/6iGo4EBNtu
+	JyvgCYiktv4NoPmieO3sGTj4lDyLSYQ==
+X-Received: by 2002:a05:6000:990:b0:493:ec0:861c with SMTP id ffacd0b85a97d-4abb0c5d53fmr60246652f8f.16.1796021027480;
+        Sun, 29 Nov 2026 22:43:47 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.46
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:43:36 -0800 (PST)
+        Sun, 29 Nov 2026 22:43:47 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-security][scarthgap][PATCH 10/27] suricata: add PACKAGECONFIG[seccomp] - MemoryDenyWriteExecute
-Date: Mon, 30 Nov 2026 08:42:55 +0200
-Message-ID: <27f1264b32e1191874187c378b608be744ae539c.1796019369.git.scott.murray@konsulko.com>
+Subject: [meta-security][scarthgap][PATCH 23/27] aide: update to latest stable.
+Date: Mon, 30 Nov 2026 08:43:08 +0200
+Message-ID: <e6b20fa1519f2a5d326ac8b0caddc0b7cb73ba07.1796019369.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796019369.git.scott.murray@konsulko.com>
 References: <cover.1796019369.git.scott.murray@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:43:39 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5610
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:43:49 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5623
 Content-Type: text/plain; charset="utf-8"
 
-From: Clayton Casciato <majortomtosourcecontrol@gmail.com>
+From: Armin Kuster <akuster808@gmail.com>
 
-Add option to prevent memory mappings that are both writable and
-executable.
+address new configure error.
+Enable pthread always
+mhash is being dropped in the next release so switch to gcrypt for now.
 
-https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html#MemoryDenyWriteExecute=
-
-Core Suricata developer:
-https://github.com/jasonish/suricata-rpms/blob/a606a810325dd0a4f3ee45b2756b96bda28e590b/7.0/suricata-4.1.1-service.patch#L23
-
-Fedora:
-https://src.fedoraproject.org/rpms/suricata/c/cfb3b996f54d28018cd01f9c6b9ecb77e59f344d
-
-Resolve SELinux AVC denial:
-type=PROCTITLE proctitle=/usr/bin/suricata
--c /etc/suricata/suricata.yaml -i eth0
-
-type=SYSCALL arch=aarch64 syscall=mprotect success=no
-exit=EACCES(Permission denied) a0=0x7fffa7d04000 a1=0x4000
-a2=PROT_READ|PROT_WRITE|PROT_EXEC a3=0x21 items=0 ppid=1 pid=283
-auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root
-sgid=root fsgid=root tty=(none) ses=unset comm=Suricata-Main
-exe=/usr/bin/suricata subj=system_u:system_r:initrc_t:s0 key=(null)
-
-type=AVC avc:  denied  { execmem } for  pid=283 comm=Suricata-Main
-scontext=system_u:system_r:initrc_t:s0
-tcontext=system_u:system_r:initrc_t:s0 tclass=process
-
-Signed-off-by: Clayton Casciato <majortomtosourcecontrol@gmail.com>
-Signed-off-by: Scott Murray <scott.murray@konsulko.com>
+Signed-off-by: Armin Kuster <akuster808@gmail.com>
 ---
- recipes-ids/suricata/files/suricata.service |  1 +
- recipes-ids/suricata/suricata_7.0.13.bb     | 15 ++++++++++++++-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ recipes-ids/aide/aide/m4_allow.patch          | 40 +++++++++++++++++++
+ .../aide/{aide_0.17.4.bb => aide_0.18.8.bb}   | 12 +++---
+ 2 files changed, 47 insertions(+), 5 deletions(-)
+ create mode 100644 recipes-ids/aide/aide/m4_allow.patch
+ rename recipes-ids/aide/{aide_0.17.4.bb => aide_0.18.8.bb} (88%)
 
-diff --git a/recipes-ids/suricata/files/suricata.service b/recipes-ids/suricata/files/suricata.service
-index bd7010d..4b774f4 100644
---- a/recipes-ids/suricata/files/suricata.service
-+++ b/recipes-ids/suricata/files/suricata.service
-@@ -14,6 +14,7 @@ ExecReload=/bin/kill -HUP $MAINPID
- PrivateTmp=yes
- ProtectHome=yes
- ProtectSystem=yes
-+MemoryDenyWriteExecute=no
- 
- [Install]
- WantedBy=multi-user.target
-diff --git a/recipes-ids/suricata/suricata_7.0.13.bb b/recipes-ids/suricata/suricata_7.0.13.bb
-index adee0c7..cbcd88b 100644
---- a/recipes-ids/suricata/suricata_7.0.13.bb
-+++ b/recipes-ids/suricata/suricata_7.0.13.bb
-@@ -38,7 +38,15 @@ CARGO_BUILD_FLAGS:append = " --offline"
- B = "${S}"
- 
- # nfnetlink has a dependancy to meta-networking
--PACKAGECONFIG ??= "file pcre2 yaml python pcap cap-ng net"
-+PACKAGECONFIG ??= "file \
-+                   pcre2 \
-+                   yaml \
-+                   python \
-+                   pcap \
-+                   cap-ng \
-+                   net \
-+                   ${@bb.utils.filter('DISTRO_FEATURES', 'seccomp', d)} \
-+                   "
- PACKAGECONFIG:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'ptest', 'unittests', '', d)}"
- 
- PACKAGECONFIG[pcre2] = "--with-libpcre2-includes=${STAGING_INCDIR} --with-libpcre2-libraries=${STAGING_LIBDIR}, ,libpcre2 ,"
-@@ -51,6 +59,7 @@ PACKAGECONFIG[nfq] = "--enable-nfqueue, --disable-nfqueue,libnetfilter-queue,"
- 
- PACKAGECONFIG[file] = ",,file, file"
- PACKAGECONFIG[python] = "--enable-python, --disable-python, python3, python3-core"
-+PACKAGECONFIG[seccomp] = ""
- PACKAGECONFIG[unittests] = "--enable-unittests, --disable-unittests,"
- 
- export logdir = "${localstatedir}/log"
-@@ -115,6 +124,10 @@ do_install () {
-              -e s:/bin/kill:${base_bindir}/kill:g \
-              -e s:/usr/lib:${libdir}:g \
-              ${WORKDIR}/suricata.service > ${D}${systemd_unitdir}/system/suricata.service
+diff --git a/recipes-ids/aide/aide/m4_allow.patch b/recipes-ids/aide/aide/m4_allow.patch
+new file mode 100644
+index 0000000..6f0b97b
+--- /dev/null
++++ b/recipes-ids/aide/aide/m4_allow.patch
+@@ -0,0 +1,40 @@
++Fixes build issues
 +
-+        if ${@bb.utils.contains('PACKAGECONFIG', 'seccomp', 'true', 'false', d)}; then
-+            sed -i -e 's/^MemoryDenyWriteExecute=no$/MemoryDenyWriteExecute=yes/' ${D}${systemd_unitdir}/system/suricata.service
-+        fi
-     fi
++Upstream-Status: Inappropriate [next version has many changes to configure.ac]
++Signed-off-by: Armin Kuster <akuster@mvista.com>
++
++Index: aide-0.18.8/configure.ac
++===================================================================
++--- aide-0.18.8.orig/configure.ac
+++++ aide-0.18.8/configure.ac
++@@ -14,6 +14,7 @@ dnl The name of the configure h-file.
++ AC_CONFIG_HEADERS(include/config.h)
++ 
++ dnl Checks for programs.
+++m4_pattern_allow([AC_MSG_ERROR])
++ AC_PROG_CC
++ if test "x$ac_cv_prog_cc_c99" = xno; then
++     AC_MSG_ERROR([AIDE needs a C99 compatible compiler])
++@@ -246,6 +247,7 @@ if test "$aide_static_choice" != "yes";
++ fi
++ 
++ dnl This macro is new in autoconf-2.13
+++m4_pattern_allow([AC_DEFINE])
++ AC_SEARCH_LIBS(syslog, bsd socket inet, [AC_DEFINE(HAVE_SYSLOG,1,[syslog available?])])
++ AC_CHECK_FUNCS(vsyslog)
++ 
++@@ -320,14 +322,10 @@ fi
++ AC_CHECK_HEADERS(syslog.h inttypes.h fcntl.h ctype.h)
++ 
++ AIDE_PKG_CHECK_MANDATORY(pcre2, PCRE2, libpcre2-8)
++-
++ AC_MSG_CHECKING(for pthread for multithreading)
++ AC_ARG_WITH([pthread], AS_HELP_STRING([--with-pthread], [use pthread for multithreading (default: yes)]), [with_pthread=$withval], [with_pthread=yes])
++ AC_MSG_RESULT([$with_pthread])
++ compoptionstring="${compoptionstring}use pthread: $with_pthread\\n"
++-AS_IF([test x"$with_pthread" = xyes], [
++-    AX_PTHREAD([AC_DEFINE(WITH_PTHREAD,1,[use pthread])], [AC_MSG_ERROR([AIDE requires pthread])])
++-])
++ 
++ AIDE_PKG_CHECK(zlib, zlib compression, yes, ZLIB, zlib)
++ 
+diff --git a/recipes-ids/aide/aide_0.17.4.bb b/recipes-ids/aide/aide_0.18.8.bb
+similarity index 88%
+rename from recipes-ids/aide/aide_0.17.4.bb
+rename to recipes-ids/aide/aide_0.18.8.bb
+index 52ddc43..a420955 100644
+--- a/recipes-ids/aide/aide_0.17.4.bb
++++ b/recipes-ids/aide/aide_0.18.8.bb
+@@ -3,18 +3,20 @@ HOMEPAGE = "https://aide.github.io"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
+ LICENSE = "GPL-2.0-only"
  
-     # Remove /var/run as it is created on startup
+-DEPENDS = "bison-native libpcre"
++DEPENDS = "bison-native libpcre2"
+ 
+ SRC_URI = "https://github.com/aide/aide/releases/download/v${PV}/${BPN}-${PV}.tar.gz \
+-           file://aide.conf"
++           file://aide.conf \
++           file://m4_allow.patch \
++           "
+ 
+-SRC_URI[sha256sum] = "c81505246f3ffc2e76036d43a77212ae82895b5881d9b9e25c1361b1a9b7a846"
++SRC_URI[sha256sum] = "16662dc632d17e2c5630b801752f97912a8e22697c065ebde175f1cc37b83a60"
+ 
+ UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
+ 
+ inherit autotools pkgconfig aide-base
+ 
+-PACKAGECONFIG ??=" mhash zlib e2fsattrs posix capabilities curl \
++PACKAGECONFIG ??=" gcrypt zlib e2fsattrs posix capabilities curl pthread \
+                  ${@bb.utils.contains('DISTRO_FEATURES', 'selinux', 'selinux audit', '', d)} \
+                  ${@bb.utils.contains('DISTRO_FEATURES', 'xattr', 'xattr', '', d)} \
+                  "
+@@ -28,7 +30,7 @@ PACKAGECONFIG[mhash] = "--with-mhash, --without-mhash, libmhash, libmhash"
+ PACKAGECONFIG[e2fsattrs] = "--with-e2fsattrs, --without-e2fsattrs, e2fsprogs, e2fsprogs"
+ PACKAGECONFIG[capabilities] = "--with-capabilities, --without-capabilities, libcap, libcap"
+ PACKAGECONFIG[posix] = "--with-posix-acl, --without-posix-acl, acl, acl"
+-
++PACKAGECONFIG[pthread] = "--with-pthread,"
+ 
+ do_install[nostamp] = "1"
+ 
 -- 
 2.47.3
 
