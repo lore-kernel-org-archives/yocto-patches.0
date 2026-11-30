@@ -1,59 +1,59 @@
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.23233.1795999964790338755
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.23234.1795999967044210636
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 16:52:44 -0800
+ Sun, 29 Nov 2026 16:52:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=MTobgHbi;
- spf=pass (domain: konsulko.com, ip: 209.85.219.53, mailfrom: scott.murray@konsulko.com)
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9213922de73so81296756d6.1
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:44 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=IEYdyZ/4;
+ spf=pass (domain: konsulko.com, ip: 209.85.222.173, mailfrom: scott.murray@konsulko.com)
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94958650b09so954330185a.1
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 16:52:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795999964; x=1796604764; darn=lists.yoctoproject.org;
+        d=konsulko.com; s=google; t=1795999966; x=1796604766; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=WG7v3+Z5MqSzAcv4v0+T7AXYeIRRvvlJEH//7+zsA5o=;
-        b=MTobgHbi8wZNrank5qndq61vi6QfWvWA922P7Xi6T2ljQGzt+3VpJqbkaCRNyQxdfM
-         ICfC+FrPbKYGNPkiu0FFHqqQttEIMo/l5c1lc/wbdePg3cElsbiUAcTl39V8DXYsRBB3
-         updylGHVEFRaTIdCANQcLu0ZMMfrrrPWf4wzU=
+        bh=ZR36cT2WtrfrO1hj5VhVHL109gge+XefjHpbQygSt5s=;
+        b=IEYdyZ/4K47wVDU1u/r2qeX0+PIIXBO0jZJmRffkisPEegr6UBGiZjTkbl8A8ghUbS
+         wUV132a9Hc4Qn9KEFJDLueB3uyAJysZjnLHDBMAve1B0V1hiFaTtPUhcsZ52rtOV7LEi
+         ZSiCCdJJ/FI2NuChhsNMfTaE6MfUvIQr+ayCw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795999964; x=1796604764;
+        d=1e100.net; s=20260707; t=1795999966; x=1796604766;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=WG7v3+Z5MqSzAcv4v0+T7AXYeIRRvvlJEH//7+zsA5o=;
-        b=rs2kstUUtvufFjjrU7DysDzJaxwbODGg1WTpqUku8uqn5BCvla4+iQNRgljB11yAKS
-         7WnfmXyhtpFdLNp5/+wBZByrSlbkQtI5n99+yi8QJUmRDRAE0KrFpqLLVhyJ5ip5XpPZ
-         kxJEy6YSoq/gnQagPJtkesX4zVM/2jD/jIEWpbyJiDUuqdzgAJnvekK+pdr6NshS4K00
-         DMDz+FDcUQnA9x6oh2zE9dZAVnufqq39AC+nBJhMqaytfCVeZ/FBVFBdL27J7XlYUyNU
-         53m9yZocR+7/AzZIwZDlbrJG2RumfbUUTVw9mXkypHiv6rxbS5STikuNoT0zoH2Xk1n7
-         CAwA==
-X-Gm-Message-State: APuU4Z/z+QDGes2vNTNg5gzoC3bkVR8XPpfmwFkqHOBLnj8I0FLhNNNR
-	KExBIgvE1+jw0pdoas5+4OqVF5fyFRqZGPP6E4JUUuwPqAHLI2SVDX+MwAgp4gkRnFn8K6PoTPP
-	TwY7r
-X-Gm-Gg: AZFdTZd3z4NtPZNjJH0crbKGgtx8+Y6sdhr6C/uIpieHoj47d32h2ivgCZvyjIQrHKZ
-	H633zl3zizmdi3aanx3hradOx8lUsHfaGeVhz7mRaiXKwKS/zcsUxt+56VMVTyNJHDn8qt6uNqJ
-	WsMa+jsK2wIHoauEkeRpa/sJ/zpww1AnK2IlHVDGsaSsjR/S2ZSVNPa/T3qoGt9TgfBfkkyltrE
-	2OVlVoT4ODB0IMjKbzHcG7uPcfxjxK5wyJcCBC0tY2mmd0WEITROIzDmKM6lDIZED8kFLe9PDIa
-	18Q3aeHvPL2/xWCLyOOS6HyFo7lsy1J5xxvsgS/Z+GDGoT60TY5f2kFsZFVu755n5sbligiXKmf
-	ArPcAYFIaW+YaIXEmdyVgVaqQy9uzjR1y+nGzlaimDbd1Cl1oZIjXHejqTH9cfpH6WlfHWSBu6T
-	mOswSqGlBtYHv/FETxjbP4v0P/9bRNXhC4ZoF1nwH702hSusNoxLX26LBnrao2zu5sf2UrzLc53
-	9jIuzs1k7yY41X3zXTigDLtSJKpWr7N0L/0Ytrpo0NrNLssDiD9y4dIgqRKPboEE4F67RnVoC4v
-	5D9MdhOKEsmEG7vJ81HasWdGv/4Au0KeVoJWwBV594DShYS+DUTlvTyR/wIpuOOv9DG9kaDRA16
-	+cQe6lQu1bI2LiD47IqO7BLaG9JgbNMSh8GksXwQRx18Y642yt5Glpcjc2APOUfuYag==
-X-Received: by 2002:a05:6214:2389:b0:921:57c6:57d4 with SMTP id 6a1803df08f44-92157c65bb2mr427138516d6.26.1795999963612;
-        Sun, 29 Nov 2026 16:52:43 -0800 (PST)
+        bh=ZR36cT2WtrfrO1hj5VhVHL109gge+XefjHpbQygSt5s=;
+        b=g6T6Zbz/nHtWxV+EYGQq9vfb1eZN3/vYU/iwagAZ4BVrWQOTN2eKrrx8bnVyXZoUVr
+         iLeDpmK9+hg1ZXIh1y0fa5Ypjkcn4PefRUSTlG9j2BRkVUG3rBWZU18fpMJntUWOil0C
+         hUtVTOIbuZqU8yBeVS5oiiTus8mfb/XRpkT/9X5x2S2yajrt8SOG7R5vaY4ID7C8Hq65
+         4juO20AJeZYXPwjb3B/wsYwLRC+l2I2hYhdlcZf5H28P7/018/4fNEtahRjPTzDw8XoY
+         uhjuMKn96CPfpp8fZp4ib5MT6IAr/eqaTUN4PogDAgZlblv83zzsY5yTkmZtvcxI++b5
+         uiYA==
+X-Gm-Message-State: APuU4Z9sgx/mjS726/K3e4PKa8wurzbT1rmjadhl5JYiH2FoL5vvFRb3
+	C4SrSh8vRWJL7NG4MCREwxS2iNUI8liqc3SQsUs4S39F4CuYpn3kUdPZnnSLLpzcoKuWd1DPyg0
+	cbiPD
+X-Gm-Gg: AZFdTZcv2jCCbTCJx4rnz14LIXxJENm/l9zyAQH4ctc6ag0AQD3hlXRhQHrpkfou57S
+	rqSjMjBtNdM+ANEFhrdELPou9RyWcK6RQQ4WsRV9C2WOcydakxzAMdTaiN2lMQZu9TeK/KjT7Nt
+	d30vJ3Jd7qzAPfY9DG8fl5xhLxk49fmEhNCNTwGxOzeddBrefJ9Pt9+Y9QXQhfrMDETx+vpvCvc
+	GgsjfC7IknqgRGWbzrY/fHsj0j5i6G7s8cbn/IShDGyLX8nICAyKe3RcuEyw06+xb5SfxVrlChh
+	JuCbIoHpX6KmBI4InUvZlyjZRPjL8KTkGREywG1vEw/sdXu2oDU1evTcMryX+nU0BUkj4Lzg7IY
+	3QczNvbUjff6eyckAIsjAcb7vRx1Qds29pvVrLbtiFgxe+v2HakmkwByUQr9/pfCROkD7hi+WVK
+	8HS+JsD3T8Yqx4bAFQkF0yCdqtYffOtzd+f+XZN09hCNhPFLyb5TMWbbipKFIcDEMmwzuzB4ktW
+	GS29ncAtAUpEQ1QwPb3wugZFTd2aGt2eYGSXtqngiAp5d7st6uulhapGay2d/fzXg3e0MXK1D9N
+	pVasWVTiOP17pFtcfcUXMwCypW9lC8BLCXDtfbqK0SWJOgXmvaETOBKzn2J0PvLBr/JufAzj3UK
+	gxj8Dn8l4mMtva+TNpJxio6W8kCOngs/soXEzWx/gMvlwA9HHP9uZIr+zVPO1bqUyVw==
+X-Received: by 2002:a05:620a:1713:b0:948:e2fc:177a with SMTP id af79cd13be357-949baa0d7a2mr5750017985a.60.1795999965675;
+        Sun, 29 Nov 2026 16:52:45 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from ghidorah.spiteful.org (107-179-213-3.cpe.teksavvy.com. [107.179.213.3])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.43
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921787fd72asm141946796d6.12.2026.11.29.16.52.45
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:52:43 -0800 (PST)
+        Sun, 29 Nov 2026 16:52:45 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-lts-mixins][wrynose/rust][PATCH 02/10]  rust-target-config.bbclass: Set llvm-abiname for mips64 targets
-Date: Sun, 29 Nov 2026 19:52:20 -0500
-Message-ID: <c9f446574aeeeaa741cd74ce1c8b890e3936a89e.1795997683.git.scott.murray@konsulko.com>
+Subject: [meta-lts-mixins][wrynose/rust][PATCH 05/10] rust: drop native libLLVM path for non-host architectures
+Date: Sun, 29 Nov 2026 19:52:23 -0500
+Message-ID: <d0423a5c50594764a063e0271211f7a60e706e47.1795997683.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1795997683.git.scott.murray@konsulko.com>
 References: <cover.1795997683.git.scott.murray@konsulko.com>
@@ -61,45 +61,112 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:52:52 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5589
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5592
 Content-Type: text/plain; charset="utf-8"
 
-From: Michal Sieron <michalwsieron@gmail.com>
+From: Hemanth Kumar M D <Hemanth.KumarMD@windriver.com>
 
-Recent rustc requires 64-bit MIPS target specs to name the LLVM ABI and
-fails the build of libstd otherwise:
+With the recent refactoring of the LLVM handling in rust bootstrap [1],
+the library search path of the native LLVM
+(recipe-sysroot-native/usr/lib) is added to the link of the target
+rustc_llvm when rustc is cross-built.
 
-  error: LLVM ABI must be specified for 64-bit MIPS targets
+rustc_llvm/build.rs only adjusts these -L paths by replacing the host
+triple with the target triple. In OE the native and target sysroot
+paths do not contain a triple, so the native path is kept and the
+linker finds the native libLLVM before the target one. A linker that
+cannot read the native library fails with:
 
-Set llvm-abiname to n64 for mips64 and mips64el, and to n32 for the
-mips64-n32 variant, matching the ABIs the data layouts already describe.
+  libLLVM-23.so: file not recognized: file format not recognized
 
-AI-Generated: Uses Cursor
+Add a patch to drop -L paths that point into recipe-sysroot-native when
+cross-building. The target libLLVM is still found through the target
+--sysroot.
 
-Signed-off-by: Michal Sieron <michal.sieron@nokia.com>
+This is a workaround. The issue has been reported upstream [2] and the
+patch can be dropped once it is fixed there.
+
+[1] https://github.com/rust-lang/rust/pull/161247
+[2] https://github.com/rust-lang/rust/issues/165385
+
+Signed-off-by: Hemanth Kumar M D <Hemanth.KumarMD@windriver.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(adapted from oe-core commit 9518ce9aa2a6cbce678895ef9a95cd27939dae2a)
+(adapted from oe-core commit 49c30208e9fc84bd8bf054ee7ffc853126fdd0bd)
 Signed-off-by: Scott Murray <scott.murray@konsulko.com>
 ---
- classes-recipe/rust-target-config.bbclass | 4 ++++
- 1 file changed, 4 insertions(+)
+ ...native-sysroot-L-when-cross-building.patch | 49 +++++++++++++++++++
+ recipes-devtools/rust/rust-source.inc         |  1 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 recipes-devtools/rust/files/0005-rustc_llvm-drop-native-sysroot-L-when-cross-building.patch
 
-diff --git a/classes-recipe/rust-target-config.bbclass b/classes-recipe/rust-target-config.bbclass
-index 1faaaef..2faecd5 100644
---- a/classes-recipe/rust-target-config.bbclass
-+++ b/classes-recipe/rust-target-config.bbclass
-@@ -418,6 +418,10 @@ def rust_gen_target(d, thing, wd, arch):
-         tspec['llvm-abiname'] = d.getVar('TUNE_RISCV_ABI')
-     if "loongarch64" in tspec['llvm-target']:
-         tspec['llvm-abiname'] = "lp64d"
-+    if arch_abi == "mips64-n32":
-+        tspec['llvm-abiname'] = "n32"
-+    elif rust_arch in ("mips64", "mips64el"):
-+        tspec['llvm-abiname'] = "n64"
-     if "powerpc64le" in tspec['llvm-target']:
-         tspec['llvm-abiname'] = "elfv2"
-     elif "powerpc64" in tspec['llvm-target']:
+diff --git a/recipes-devtools/rust/files/0005-rustc_llvm-drop-native-sysroot-L-when-cross-building.patch b/recipes-devtools/rust/files/0005-rustc_llvm-drop-native-sysroot-L-when-cross-building.patch
+new file mode 100644
+index 0000000..8fd17c1
+--- /dev/null
++++ b/recipes-devtools/rust/files/0005-rustc_llvm-drop-native-sysroot-L-when-cross-building.patch
+@@ -0,0 +1,49 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Hemanth Kumar M D <Hemanth.KumarMD@windriver.com>
++Date: Mon, 16 Nov 2026 03:14:17 -0800
++Subject: [PATCH] rustc_llvm: drop native sysroot -L when cross-building
++
++With the recent refactoring of the LLVM handling in rust bootstrap [1],
++the library search path of the native LLVM
++(recipe-sysroot-native/usr/lib) is added to the link of the target
++rustc_llvm when rustc is cross-built.
++
++rustc_llvm/build.rs only adjusts these -L paths by replacing the host
++triple with the target triple. In OE the native and target sysroot
++paths do not contain a triple, so the native path is kept and the
++linker finds the native libLLVM before the target one. A linker that
++cannot read the native library fails with:
++
++  libLLVM-23.so: file not recognized: file format not recognized
++
++Drop -L paths that point into recipe-sysroot-native when
++cross-building. The target libLLVM is still found through the target
++--sysroot.
++
++Upstream-Status: Inappropriate [https://github.com/rust-lang/rust/issues/165385]
++
++[1] https://github.com/rust-lang/rust/pull/161247
++
++Signed-off-by: Hemanth Kumar M D <Hemanth.KumarMD@windriver.com>
++---
++ compiler/rustc_llvm/build.rs | 7 ++++++-
++ 1 file changed, 6 insertions(+), 1 deletion(-)
++
++diff --git a/compiler/rustc_llvm/build.rs b/compiler/rustc_llvm/build.rs
++index 450b98f..05ff9dc 100644
++--- a/compiler/rustc_llvm/build.rs
+++++ b/compiler/rustc_llvm/build.rs
++@@ -452,7 +452,12 @@ fn main() {
++             if let Some(stripped) = lib.strip_prefix("-LIBPATH:") {
++                 println!("cargo:rustc-link-search=native={}", stripped.replace(&host, &target));
++             } else if let Some(stripped) = lib.strip_prefix("-L") {
++-                println!("cargo:rustc-link-search=native={}", stripped.replace(&host, &target));
+++                // OE: the build-machine llvm-config reports a libdir in the
+++                // native sysroot, which holds a wrong-arch libLLVM.
+++                let rewritten = stripped.replace(&host, &target);
+++                if !rewritten.contains("recipe-sysroot-native") {
+++                    println!("cargo:rustc-link-search=native={rewritten}");
+++                }
++             }
++         } else if let Some(stripped) = lib.strip_prefix("-LIBPATH:") {
++             println!("cargo:rustc-link-search=native={stripped}");
+diff --git a/recipes-devtools/rust/rust-source.inc b/recipes-devtools/rust/rust-source.inc
+index 8b5b59b..ed779f3 100644
+--- a/recipes-devtools/rust/rust-source.inc
++++ b/recipes-devtools/rust/rust-source.inc
+@@ -7,6 +7,7 @@ SRC_URI += "https://static.rust-lang.org/dist/rustc-${RUST_VERSION}-src.tar.xz;n
+             file://0002-Fix-rust-build-failure-with-unstable-options.patch;patchdir=${RUSTSRC} \
+             file://0003-cargo-omit-host-triple-from-unit-metadata-hash.patch;patchdir=${RUSTSRC} \
+             file://0004-Re-bless-tests-adjust-for-new-Cargo-lints.patch;patchdir=${RUSTSRC} \
++            file://0005-rustc_llvm-drop-native-sysroot-L-when-cross-building.patch;patchdir=${RUSTSRC} \
+ "
+ SRC_URI[rust.sha256sum] = "90dab90b8084eb57c35ae2b1d0b70c8e5138ace6023b22c60a5a400f586f63b2"
+ 
 -- 
 2.56.1
 
