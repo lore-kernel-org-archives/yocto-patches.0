@@ -1,118 +1,159 @@
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.27392.1796021027870549468
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.27176.1796021024125031606
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 29 Nov 2026 22:43:48 -0800
+ Sun, 29 Nov 2026 22:43:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=CtEqDPVS;
- spf=pass (domain: konsulko.com, ip: 209.85.221.48, mailfrom: scott.murray@konsulko.com)
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5954416f8f.3
-        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:47 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=K4zbrGNn;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.47, mailfrom: scott.murray@konsulko.com)
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so7807679f8f.0
+        for <yocto-patches@lists.yoctoproject.org>; Sun, 29 Nov 2026 22:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796021026; x=1796625826; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=i0sF4xUb1UNcRrWNMcOOUMKrCithifVUo7wgqMqYVB0=;
-        b=CtEqDPVSMazvFXzAexF+YI6fXYx2S1UQjPI8nafPNmjsMRQHVgZNVs8bRXNKC9wY4A
-         Rzch/Kf/xCKlrpxfEuPdwgU9TQXPMFOm0jPqTONZinjhE4TWkpD2JTZjQR6wnOQreszY
-         WbNZBosw5Xyo9odX/fUs64xo6LFPN1zg7ouUo=
+        d=konsulko.com; s=google; t=1796021022; x=1796625822; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P+GuNDVOXiyVhnGL+t0FCm1qHxxe/9Wo23JIbcrg/Pg=;
+        b=K4zbrGNnKvSA3RUHd9UTrD1fR2GhfiZczPo6qR+hL4MqgobUZ/b/UqaenewLNp7kv9
+         N0cp7HRnxDC5Ibw/RIgYmq4pymbpeLQJg5I/2cTrPrUHLXBh1A8SkwxiwAxeT0wz0386
+         lfr1IdlOsueL0Q3qGnrGqnOgUsKX671g6Tb4Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796021026; x=1796625826;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=i0sF4xUb1UNcRrWNMcOOUMKrCithifVUo7wgqMqYVB0=;
-        b=YxVoiZjkSTDlNi35i+8NKRiwd7j/BVSoZS+KqFM4VfbMAP8Sljo6Ja02rHcuSUtVYX
-         Y41UTxwTksmW5zMWDlTwZnXAftbeTFtG7dnGWdwp1s9+/JPbNJPjD9iK1U6YEqk39UCW
-         H0W8ZM2O6SrOvimX09qpbJIZZ2U1qOarN4kf9HyHbhJs3JKh7J6U4UfdUY9NDguSyVr6
-         0nEmegqPvIMuDsBnEcrNZAD+LsWUQI2XAjOXxnzR8MaZqZNhigwYYMn6cNehdaYmBX1L
-         31shks+DDZ/FG/hbkm/vRHfWJmLbxIaW7mP9knwWaCx3xKQMcVHOOEUgK63Xzgrq1Z+p
-         7WSw==
-X-Gm-Message-State: APuU4Z95CUNpkEInmGZi8zSo114nmRBwenOCPqgKQLZW//6Z7n4sRTy/
-	BJyec825Pp8Qrij8yDla1jwdxqahapnhbP245X19NOTC4FDgRaWKbL4A5XwrqShDx2XpSROEKbx
-	MKdFCozg=
-X-Gm-Gg: AZFdTZfhyEO7jIP0wLEjnXsiu7NEylZBhUl8a9Mlg7R6W+qpurpIxS9YmEFOKbImyai
-	zC+gjX/DymmKaYWEB4RoSgIZKTAWV1aGTQhv1yOVEDAqDtcJipjMnuBp5g7TYeRx7wTGQU1PzqG
-	3+6PUHOHEAi6q2ynx/L3TxaFERhKbqvb0Y3Ha90fd9wZD15kMTozKPKBTJobOCttKSSh+3b2YAr
-	Z/JxMKOC5Ttwid6KmGWiwYvZDX8Wlg17xopuRinFLNPCG1vqH6YFqK33CNK5ecz2aNRzNxNaUpw
-	8RV7i4jHGl/47RwsF/ei6NYY9N7rARUA33TYLF7Kr0YS4HvX8e05mC//ulDAg/aSHYpQFItvcSs
-	t6eRQVS5s/eq8kZe4oExu9FDCWQLnYFHEdEPlnBreJ/1QbsbEUeQv4jyAO3Gx4jHuVD+t/QEBbx
-	Ktl3YYKq5MAU83G5Q5u980kIh91lc5A+L3zYNF9oER3niMedri5SiuBct62OIGgSs5dWjtZZlh2
-	3FJQ//n4iFqQRJc7nU2B1xiEN+3DJKw+dDqmAYvrWN2kVdOSwtQftNf3h5d2qkamN40dVDKojzd
-	qt1DwVAiVhN3dYlZakCTscKsnnLw26j9czGFTkG/XK2B7V/iayzKFxcrK/1YwdE88HdXWdaqdQH
-	OUKqHrRJmngd5N1idAWAPWnbeJu7eiA==
-X-Received: by 2002:a05:6000:4617:b0:4a9:760f:1824 with SMTP id ffacd0b85a97d-4abb19c153bmr61587217f8f.21.1796021026075;
-        Sun, 29 Nov 2026 22:43:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796021022; x=1796625822;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P+GuNDVOXiyVhnGL+t0FCm1qHxxe/9Wo23JIbcrg/Pg=;
+        b=J7KNOTQieWnyc+l8ryd30MBgPu0QhFy9Ih3QpZpjIQ7Mq+5czB7NakD/h6mX1XlSzp
+         mhxFMySwPeOcmZaO8QF+Hvgyg4I+MHRF8xugu/j5VGcEe9Cpiil3NjuvrxqvgA3nX+Ft
+         enb8Lqf4TpcLmcbCgYkqcGPQzl5c6uLzXABmztz32/m3z+vaF8PHh1p1ciVq+s1O8HJa
+         cI5FldoNyOrmnq6DWJPWmEyWmX82JXAA2xSEMjuqmYQ/819OxSLoofVlbD6NnZ3NBmDU
+         V6IkdYrQLG3hxp7hhWxZZx4f/mYvLvJpNLEyOoxCpn4MpX0FWtUMFAXbbYEGByEF6N3p
+         jxog==
+X-Gm-Message-State: APuU4Z/6pCt1RaydqaHN4km/tIXu+jVB+pC1Z7K2RqeNXzQobjVUuV1e
+	DjjolQYC/DloztLFbRZ68hTu9XUqF8XHuGhCvNCvCDBd07ZtmIjfnlztMOSzgG/Clzb2f+RLs4W
+	xtpRVeU0=
+X-Gm-Gg: AZFdTZeRNfqXbDjZjwnmTM7kfKAtk2WpvWLeVrs4Ut8Ejynt4/HJvzCRkFvfp3WQ+xC
+	sYP1byuFLnbSnLJ+BzyU0fBl79NItgB/isxzU3wJtTXe+wx3XiZ/jNcB2rIT6i2DF+fjwx3M97N
+	rFRpoFBG8VkH4z575BoJ3t4LYflsl2w9vjvTerCuSrrpqijFtvFb4/OR/3Vy/a7Jzqg6eWwos93
+	Vl2n+FlrObDJKivoRZE0F4UQtstcSxxD1U8DqERgHRtkA329TAfv8Vo0Kwy3UNOKPMTCiFsnU+l
+	mpSenXq/oWdCS209zz9PKkQL1diLUWAhogo5uYbQY7ONp8q+CvxWfzeqLNHof1JPR1CGIl7neS6
+	p7PyNc40DJCEJXcElVktwWiH5AaG9ES52F7HTfz5yjFJa5Ez1v/TdJN/8QJn/lC0MITaKPQYTpf
+	LG11iloELopcDBdkCeRDYEZeBWMv1x5tF+AhCC0Sn0mxj+AAbiIZRTsAviNpOaK/mqhKjXyT7Ry
+	RQgc7gFK2vSTMX7bZ+KwLPm+t5VF/dPG1laGsGs0Cck906lbqF0Tnu+xMGzDcywOp7fnCTKRK/c
+	KWkKe1/3zDtQsQ5IZCXA7FVhYWD64BwTaM+L876VyuKOHuX7qJYy+Sx8LwXMs0J32zsJaCsFR0+
+	AeGXp/dEoVbz1NRstrVeJTiWqunUAPg==
+X-Received: by 2002:a05:6000:4616:b0:4a8:cf12:6f34 with SMTP id ffacd0b85a97d-4abaab6318fmr62336950f8f.4.1796021022269;
+        Sun, 29 Nov 2026 22:43:42 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm60434756f8f.7.2026.11.29.22.43.41
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:43:45 -0800 (PST)
+        Sun, 29 Nov 2026 22:43:41 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-security][scarthgap][PATCH 21/27] scap-security-guide: Upgrade 0.1.71 -> 0.1.81
-Date: Mon, 30 Nov 2026 08:43:06 +0200
-Message-ID: <a027416d5df015d1bb040611eb255fb9f9055a6f.1796019369.git.scott.murray@konsulko.com>
+Subject: [meta-security][scarthgap][PATCH 16/27] sssd: Upgrade 2.9.7 -> 2.9.10
+Date: Mon, 30 Nov 2026 08:43:01 +0200
+Message-ID: <46ada1b42c383790654a4485ad70a01d5f765c34.1796019369.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796019369.git.scott.murray@konsulko.com>
 References: <cover.1796019369.git.scott.murray@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:43:50 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5621
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 06:43:51 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5615
 Content-Type: text/plain; charset="utf-8"
 
-From: Yi Zhao <yi.zhao@eng.windriver.com>
-
-Also backport HOMEPAGE and UPSTREAM_CHECK_GITTAGREGEX fixes.
+The patch for CVE-2025-11561 has been dropped as it was a backport
+from 2.9.8.
 
 Release notes:
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.72
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.73
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.74
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.75
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.76
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.77
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.78
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.79
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.80
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.81
+https://sssd.io/release-notes/sssd-2.9.8.html
+https://sssd.io/release-notes/sssd-2.9.9.html
+https://sssd.io/release-notes/sssd-2.9.10.html
 
 Signed-off-by: Scott Murray <scott.murray@konsulko.com>
 ---
- ...urity-guide_0.1.71.bb => scap-security-guide_0.1.81.bb} | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
- rename recipes-compliance/scap-security-guide/{scap-security-guide_0.1.71.bb => scap-security-guide_0.1.81.bb} (91%)
+ .../sssd/files/CVE-2025-11561.patch           | 50 -------------------
+ .../sssd/{sssd_2.9.7.bb => sssd_2.9.10.bb}    |  3 +-
+ 2 files changed, 1 insertion(+), 52 deletions(-)
+ delete mode 100644 dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
+ rename dynamic-layers/networking-layer/recipes-security/sssd/{sssd_2.9.7.bb => sssd_2.9.10.bb} (98%)
 
-diff --git a/recipes-compliance/scap-security-guide/scap-security-guide_0.1.71.bb b/recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
-similarity index 91%
-rename from recipes-compliance/scap-security-guide/scap-security-guide_0.1.71.bb
-rename to recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
-index 5e45332..d91a671 100644
---- a/recipes-compliance/scap-security-guide/scap-security-guide_0.1.71.bb
-+++ b/recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
-@@ -2,16 +2,17 @@
- # Released under the MIT license (see COPYING.MIT for the terms)
- 
- SUMARRY = "SCAP content for various platforms, upstream version"
--HOME_URL = "https://www.open-scap.org/security-policies/scap-security-guide/"
-+HOMEPAGE = "https://www.open-scap.org/security-policies/scap-security-guide/"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=9bfa86579213cb4c6adaffface6b2820"
- LICENSE = "BSD-3-Clause"
- 
--SRCREV = "459f0abf2ac08d36e5fc4a2619bc75cff7000da9"
--SRC_URI = "git://github.com/ComplianceAsCode/content.git;branch=stable;protocol=https \
-+SRCREV = "a1b32362394c7739a7a94426c61c7cb24449d9a0"
-+SRC_URI = "git://github.com/ComplianceAsCode/content.git;protocol=https;branch=stable \
-            file://run_eval.sh \
-            file://run-ptest \
+diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch b/dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
+deleted file mode 100644
+index 110444a..0000000
+--- a/dynamic-layers/networking-layer/recipes-security/sssd/files/CVE-2025-11561.patch
++++ /dev/null
+@@ -1,50 +0,0 @@
+-From 9fdc7f2b4ed50a5ce788a86f2a5be448668381f5 Mon Sep 17 00:00:00 2001
+-From: Sumit Bose <sbose@redhat.com>
+-Date: Fri, 10 Oct 2025 12:57:40 +0200
+-Subject: [PATCH] krb5: disable Kerberos localauth an2ln plugin for AD/IPA
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-If a client is joined to AD or IPA SSSD's localauth plugin can handle
+-the mapping of Kerberos principals to local accounts. In case it cannot
+-map the Kerberos principals libkrb5 is currently configured to fall back
+-to the default localauth plugins 'default', 'rule', 'names',
+-'auth_to_local', 'k5login' and 'an2ln' (see man krb5.conf for details).
+-All plugins except 'an2ln' require some explicit configuration by either
+-the administrator or the local user. To avoid some unexpected mapping is
+-done by the 'an2ln' plugin this patch disables it in the configuration
+-snippets for SSSD's localauth plugin.
+-
+-Resolves: https://github.com/SSSD/sssd/issues/8021
+-
+-:relnote: After startup SSSD already creates a Kerberos configuration
+- snippet typically in /var/lib/sss/pubconf/krb5.include.d/localauth_plugin
+- if the AD or IPA providers are used. This enables SSSD's localauth plugin.
+- Starting with this release the an2ln plugin is disabled in the
+- configuration snippet as well. If this file or its content are included in
+- the Kerberos configuration it will fix CVE-2025-11561.
+-
+-Reviewed-by: Alexey Tikhonov <atikhono@redhat.com>
+-Reviewed-by: Pavel Březina <pbrezina@redhat.com>
+-(cherry picked from commit 9939c39d1949fad48af2f0b43c788bad0809e310)
+-
+-Upstream-Status: Backport [https://github.com/SSSD/sssd/commit/e5224f0cb684e61203d2cd8045266f7248696204]
+-CVE: CVE-2025-11561
+-Signed-off-by: Vijay Anusuri <vanusuri@mvista.com>
+----
+- src/util/domain_info_utils.c | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/src/util/domain_info_utils.c b/src/util/domain_info_utils.c
+-index edaf967..5c1f050 100644
+---- a/src/util/domain_info_utils.c
+-+++ b/src/util/domain_info_utils.c
+-@@ -751,6 +751,7 @@ done:
+- #define LOCALAUTH_PLUGIN_CONFIG \
+- "[plugins]\n" \
+- " localauth = {\n" \
+-+"  disable = an2ln\n" \
+- "  module = sssd:"APP_MODULES_PATH"/sssd_krb5_localauth_plugin.so\n" \
+- " }\n"
+- 
+diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.7.bb b/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.10.bb
+similarity index 98%
+rename from dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.7.bb
+rename to dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.10.bb
+index f92fe65..2a37da0 100644
+--- a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.7.bb
++++ b/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.9.10.bb
+@@ -25,9 +25,8 @@ SRC_URI = "https://github.com/SSSD/sssd/releases/download/${PV}/${BP}.tar.gz \
+            file://fix-ldblibdir.patch \
+            file://musl_fixup.patch \
+            file://0001-sssctl-add-error-analyzer.patch \
+-           file://CVE-2025-11561.patch \
             "
+-SRC_URI[sha256sum] = "6b5284a4d72b67c0897699794360d79e0f67461957e20273c2649f025e76c248"
++SRC_URI[sha256sum] = "e05bdedfcbcecf5e989599bb3ba6c84c45b3150a9f80e19fc7b481aa89562114"
  
-+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)$"
- 
- DEPENDS = "openscap-native python3-pyyaml-native python3-jinja2-native libxml2-native expat-native coreutils-native"
+ UPSTREAM_CHECK_URI = "https://github.com/SSSD/${BPN}/releases"
  
 -- 
 2.47.3
