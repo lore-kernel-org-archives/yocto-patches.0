@@ -1,109 +1,187 @@
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28658.1796028841543362181
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28820.1796028847051182744
  for <yocto-patches@lists.yoctoproject.org>;
- Mon, 30 Nov 2026 00:54:01 -0800
+ Mon, 30 Nov 2026 00:54:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=qQd7lU2a;
- spf=pass (domain: gmail.com, ip: 209.85.221.49, mailfrom: rybczynska@gmail.com)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so9873826f8f.2
-        for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:54:01 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=R2xCxSwy;
+ spf=pass (domain: gmail.com, ip: 209.85.221.48, mailfrom: rybczynska@gmail.com)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492690dd5daso7885671f8f.1
+        for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 00:54:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028840; x=1796633640; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LJZK/1HS5kXTzoqwImCL5ZTAuuiULqbJiQJoCGXrDfo=;
-        b=qQd7lU2aC6yvx5uSpmd9EfkPeVFBw3PXyITDP/roytj9ZgOMy9OgEe9tn8ZWXKsILG
-         5tnZPEccP+iQpTJDEdIZHDHWm5rmfLWt18XT1QGIcfeFZr4VG88JCN055949dO5XWSfd
-         Bb+dqiw8WWwzKUXqPLxQpgmuuDQv2WbkvgXlYFAK4QYRBZXAfd8CC6bQrQlOimOf9jf6
-         wF4eMLxmoY0ADrAOQz5mPuyoFY7WtZzI+HDxV2iZss78bgPHjfQO4E5Q/qz+jZ0+vJtx
-         H0xIX9YeTAW+myddgMNz3U4EByBcOpUYE8QtNwY1xYYpfousDz7xgMMQ2wI81W9MJj39
-         MiOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028840; x=1796633640;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796028845; x=1796633645; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LJZK/1HS5kXTzoqwImCL5ZTAuuiULqbJiQJoCGXrDfo=;
-        b=krW8n8bH/vYPdMRuoRJLsn5lXFlR7XQsC/FY9BRGirSO8alsBvNDIHsmARn8bF4G0Z
-         c9nWxUG0J2oUi6APEfK28RzJB/Pip8sx249q3hEdiHvd4mPi9qeJ3QxNnyEBJPHYAwqE
-         WAOGEIStl5tNMmmqLIHJgKKdTCukO8dVVMx29codtbiCDK14eDknO3Ku1R5rpPxOyW1W
-         NlYmllsniyaiUiZkZOEz7r6AnCZdUjBNrXT+Gxu3CCbFdNE6g7BHtwoI9j4r8GJRDjon
-         ZaIupiHG2HLcunN7jx4+eraNSpHOqaWUAkP8MAdcS6+l7Mt8O7WiOAdnlvgTtduKH4EI
-         86NA==
-X-Gm-Message-State: APuU4Z/YwK0iDDIGY5BXKccbRnOqR6tDMrZAqOMIXFB59JhYQEHkwm+X
-	JYGwWci+pfzCvRfhjyIeHbnXEzhLD4YxMjOF8ygfMyI6RUu7Wl3ixPw7ohsRKw==
-X-Gm-Gg: AZFdTZcrA4w/xWPqhrOp/6z6XPjLP+39Z+VUcrogPUW2Ff+Yr1FGC8LiI+rkhte9yz0
-	D8cjWuVNZECGIsXrHzzbyN5Bnt3c868OlqW/KV8RjxZz5JIilwUDkF9s3+z81jkJ7GnRfailNHG
-	NOqzQ7MT92R1ytxqTCKNAiOT2JRNgaDD+7VdEyL8oa/VMeF0uLVWiAhSBHq5DK6I+Jt1sXQJwj/
-	bzOGRF3GwzVbSfEMoVfVa+futhx6OE83WwGcAkE8RnOiiJ4M2cVc1F4tWUMqVJb1ecpwXox4MCV
-	jFHumERg067CEl4fCPKifTrVkidGIrOKbD6FzhImngXzilVYfbi0i8ewJ7JPCE6NCAKBnaUQSFj
-	kHGWNicFaw4K2mvdIcS2n9JU4vT3KXmYFllBLwYUhLGYTmCfKv59mGnM921KeYKUnD4IOR079u5
-	I2Davocx96Fn7Z3yWy6WNLyugfpeTgOchfn66yJoqzUzMBQWZpV1HLar/OaqfxnZ/fI4nAcjoHE
-	V9uyf0TeMCjjQwgrxjVUIvlzdUJWOF+ic/VWaNYmVwpDYPdzoGdbLGSZ04ASc6CKb4LK/n5QTfb
-	im/O0qGwn6u97oAasF7cnuffaTglVdSm74KhOOurbZ5Sel0ZgayPKQAY4xqk+dxJnWEdVFvPBcg
-	qVRjGfs0O9PqJCjF8MU16u2eYGzrZPyW8mMidFCpegIlBEVlOE7X/c2KUcDzeHiHam1fombT5zT
-	KBDUGTuhDNBA==
-X-Received: by 2002:a05:6000:4a15:b0:49f:eb4b:faa3 with SMTP id ffacd0b85a97d-4abb2168f46mr63689469f8f.9.1796028839523;
-        Mon, 30 Nov 2026 00:53:59 -0800 (PST)
+        bh=AdrtYqk4wNoj7WH9wyObYMXH0Yhnb6VsH2U4btfpnCk=;
+        b=R2xCxSwyGaPTbXs16iSZFwXJl/BXTt6ENuzfL9eiBWTeDJfuHyQU35V3ZNKmIITUcu
+         gn6UAmwWuWRhkoU6QXlQQ081crVmbW8mwp3Ti1zrqugaSE28LtpYDgqxkZ4BXN5UTbJp
+         /5RIHzflQiukO5SfEDExCX506mhy0x3SnEcZDLoai3V5pv7Q4JRhYaPsoLfyls3B5FaE
+         FwJ6KL3TYoO2iGT7LXSw3r+GlENk8+znBPezfv612QuO3KCtvRUqYmfIZmkun7pnkDs7
+         LyBG5VTNkq0HKYKB1xYnYNmkpLJ5lDIcE+aL8eTb8ZSUxxvk0eYG29Gioyj7vk5m7bZv
+         8SDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028845; x=1796633645;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AdrtYqk4wNoj7WH9wyObYMXH0Yhnb6VsH2U4btfpnCk=;
+        b=WS83oizLhrbj1Mr9bKpfGHmm/DoB6BbI88Ej/LyXKOCoLeZMxRTjAhCujeC2T2nZ42
+         1cH4ExGr3wYQc+pXEGZxMl+1Cco8Q0BDqMtvLxNAYi5CpYawz1m5YE5/cI7lFoHCOqHT
+         VNmt7lIm5LESwhFaiImGbTNw0zV6/SFQrYqbxJirUtXX1dWzfAd+sk7HToojnpAYawfA
+         EChuXYv0H01AUEfQDb++tHa2/XiyUb8Ci8oqob45H07ajJpDIp5GLxfmhuJyTkDAUhb4
+         CoQjgS8N3KSXO+cux136q7DWmagpqJgLuaciXq9jiBxuZlXLM8uY1oh1AU8DgeHHXi/0
+         L8mQ==
+X-Gm-Message-State: APuU4Z8tK7eRN43I3prXsne3CjrytmW3o5TXf1ZsYVEf77JmSivdgYvE
+	Z8EXl4voE8Om8H42lDJVnA5ZRnIWCLMmCLQkdcOE3ndfKrDKGipJEGllhOCjBA==
+X-Gm-Gg: AZFdTZfhJzjS3IMbfCHIU2qGSFwoxHBrGX3ODLCg+dBKiONbJ70fCo9NApplttPsLed
+	Sgx0obtA1FgSIWKzGGybzrIyEGGqIHsFxqNe0RRuPISPQuVJC6YOwjyS63oB2ZjNqSY6wTtw62o
+	tbvDw7WtrG6fXsigJlqPCQ+n1TGDH1PVGtn4XGcE6SsBz+FsEkDAeV7NJrIQkkDQg+L+3IV5atZ
+	AcBM/Q75H5ItuuuGbAn+Rql/0zdOz3MAoFH+LHrr0IESRcW8TwaU2RoIN9uktePpLlwWvyD2tvO
+	e7tasPzdIqxCUHOJb5+VloXywNUwTOSQbcE7CN/UVIXGeTe7uNeMGb5FdxvTASdD05VTXemGgFy
+	SDfIX25u1dkOlPnxPeCSarwXkJMa6R1qa6rocf72vZRGMb//qg/JZbKgLilq3oKyoSigv3VmwxN
+	nAB2p6udcHY8PAwNxqvAOnyOWmd6iuqA+ihR7EDnT2omUhp9820bl/Kn6uAQ5b4anpag+Qus2S7
+	4iQnU6vLRiPjKZplLgiei/dPRSVnaPIWHWBYBr5z4iW8wazyE2ImskJStSJQLH5clmnS4BSUPkm
+	iufoyTNoq537s1zLz9gn5I7cvpysp9CDx7udHvFvhhn0ThkHih6UJHkCcsqGlEQSbPPwUr5HhSN
+	eA+sOBFOGakDLnXZ1RuBHdniYb2cS1xl7cM9GFpsOFwGELz2tCltfP4oddXqbxkA3BviNhU18I5
+	trDj0bH18Ti0Msn51ueGb2iWwG7I5ePQI=
+X-Received: by 2002:a05:6000:2c13:b0:4a7:9630:7b57 with SMTP id ffacd0b85a97d-4abb43dece6mr64451072f8f.44.1796028844967;
+        Mon, 30 Nov 2026 00:54:04 -0800 (PST)
 Return-Path: <rybczynska@gmail.com>
 Received: from host2.home (88-170-249-143.subs.proxad.net. [88.170.249.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm62236592f8f.37.2026.11.30.00.53.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm62236592f8f.37.2026.11.30.00.54.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:53:59 -0800 (PST)
+        Mon, 30 Nov 2026 00:54:04 -0800 (PST)
 From: Marta Rybczynska <rybczynska@gmail.com>
 X-Google-Original-From: Marta Rybczynska <marta.rybczynska@ygreky.com>
 To: yocto-patches@lists.yoctoproject.org
 Cc: Marta Rybczynska <marta.rybczynska@ygreky.com>
-Subject: [meta-security][PATCH 1/2] README.md: update links
-Date: Mon, 30 Nov 2026 09:53:49 +0100
-Message-ID: <20261130085350.20519-1-marta.rybczynska@ygreky.com>
+Subject: [meta-security][PATCH 2/2] README.md: add markdown formatting
+Date: Mon, 30 Nov 2026 09:53:50 +0100
+Message-ID: <20261130085350.20519-2-marta.rybczynska@ygreky.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130085350.20519-1-marta.rybczynska@ygreky.com>
+References: <20261130085350.20519-1-marta.rybczynska@ygreky.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 08:54:05 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5628
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 30 Nov 2026 08:54:15 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5629
 Content-Type: text/plain; charset="utf-8"
 
-git: links are no longer supported, we should use https: now.
+Update the README formatting to support markdown, so that it shows well
+in a web preview.
 
 Signed-off-by: Marta Rybczynska <marta.rybczynska@ygreky.com>
 ---
- README.md | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ README.md | 37 ++++++++++++++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
 
 diff --git a/README.md b/README.md
-index c92d3f2..cacc4fd 100644
+index cacc4fd..774a179 100644
 --- a/README.md
 +++ b/README.md
-@@ -30,10 +30,10 @@ Dependencies
+@@ -8,8 +8,10 @@ The bbappend files for some recipes (e.g. linux-yocto) in this layer need
+ to have 'security' in DISTRO_FEATURES to have effect.
+ To enable them, add in configuration file the following line.
+ 
++```
+   DISTRO_FEATURES:append = " security"
+-
++```
++  
+ If meta-security is included, but security  is not enabled as a
+ distro feature a warning is printed at parse time:
+ 
+@@ -20,8 +22,10 @@ distro feature a warning is printed at parse time:
+ If you know what you are doing, this warning can be disabled by setting the following
+ variable in your configuration:
+ 
++```
+   SKIP_META_SECURITY_SANITY_CHECK = 1
+-
++```
++  
+ This layer provides security tools, hardening tools for Linux kernels
+ and libraries for implementing security mechanisms.
+ 
+@@ -30,11 +34,9 @@ Dependencies
  
  This layer depends on:
  
--  URI: git://git.openembedded.org/openembedded-core
-+  URI: https://git.openembedded.org/openembedded-core
-   branch: [same one as checked out for this layer]
+-  URI: https://git.openembedded.org/openembedded-core
+-  branch: [same one as checked out for this layer]
++- URI: https://git.openembedded.org/openembedded-core - branch: [same one as checked out for this layer]
  
--  URI: git://git.openembedded.org/meta-openembedded/meta-oe
-+  URI: https://git.openembedded.org/meta-openembedded
-   branch: [same one as checked out for this layer]
+-  URI: https://git.openembedded.org/meta-openembedded
+-  branch: [same one as checked out for this layer]
++- URI: https://git.openembedded.org/meta-openembedded - branch: [same one as checked out for this layer]
  
  Adding the security layer to your build
-@@ -55,11 +55,11 @@ other layers needed. e.g.:
+ ========================================
+@@ -47,24 +49,32 @@ yocto build tree, you can add it to the build system by adding the
+ location of the security layer to bblayers.conf, along with any
+ other layers needed. e.g.:
+ 
++```
+   BBLAYERS ?= " \
+     /path/to/oe-core/meta \
+     /path/to/meta-openembedded/meta-oe \
+     /path/to/layer/meta-security "
+-
++```
++    
  Optional Dynamic layer dependancy
  ======================================
  
--  URI: git://git.openembedded.org/meta-openembedded/meta-oe
-+  URI: https://git.openembedded.org/meta-openembedded/meta-oe
++Download layers using the following links:
++
+   URI: https://git.openembedded.org/meta-openembedded/meta-oe
  
--  URI: git://git.openembedded.org/meta-openembedded/meta-perl
-+  URI: https://git.openembedded.org/meta-openembedded/meta-perl
+   URI: https://git.openembedded.org/meta-openembedded/meta-perl
  
--  URI: git://git.openembedded.org/meta-openembedded/meta-python
-+  URI: https://git.openembedded.org/meta-openembedded/meta-python
+   URI: https://git.openembedded.org/meta-openembedded/meta-python
  
++Then add layers to your configuration:
++
++```
    BBLAYERS += "/path/to/layer/meta-openembedded/meta-oe"
    BBLAYERS += "/path/to/layer/meta-openembedded/meta-perl"
+   BBLAYERS += "/path/to/layer/meta-openembedded/meta-python"
+-
++```
++  
+ This will activate the dynamic-layer mechanism.
+ 
+ 
+@@ -75,20 +85,25 @@ Maintenance
+ Send pull requests, patches, comments or questions to yocto-patches@lists.yoctoproject.org  
+ 
+ When sending single patches, please using something like:
+-'git send-email -1 --to yocto-patches@lists.yoctoproject.org --subject-prefix=meta-security][PATCH'
++```
++git send-email -1 --to yocto-patches@lists.yoctoproject.org --subject-prefix=meta-security][PATCH
++```
+ 
+ These values can be set as defaults for this repository:
+ 
++```
+ $ git config sendemail.to yocto-patches@lists.yoctoproject.org
+ $ git config format.subjectPrefix meta-security][PATCH
++```
+ 
+ Now you can just do 'git send-email origin/master' to send all local patches.
+ 
+ For pull requests, please use create-pull-request and send-pull-request. 
+ 
+ Maintainers:
+-Scott Murray <scott.murray@konsulko.com>
+-Marta Rybczynska <rybczynska@gmail.com>
++
++- Scott Murray <scott.murray@konsulko.com>
++- Marta Rybczynska <rybczynska@gmail.com>
+ 
+ 
+ License
 -- 
 2.53.0
 
