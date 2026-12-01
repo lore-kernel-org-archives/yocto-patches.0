@@ -1,101 +1,163 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7114.1796115641450089128
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9090.1796125648581162408
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 01 Dec 2026 01:00:42 -0800
+ Tue, 01 Dec 2026 03:47:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=km6j+0JQ;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id F20771A188F
-	for <yocto-patches@lists.yoctoproject.org>; Tue,  1 Dec 2026 09:00:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BEDBE603CB
-	for <yocto-patches@lists.yoctoproject.org>; Tue,  1 Dec 2026 09:00:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D415A11EA08CA;
-	Tue, 01 Dec 2026 10:00:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796115638; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=/DrcRWyjXstS2CsF3uh4d0sfQX18LXFvttr8QwkxZNc=;
-	b=km6j+0JQ0dgPj6pyZBPnmb1t/k8UFffhe3dPOvs+7rC/oH2N5Va8hsyYsQMm8G6riyLMSf
-	OqEiZxElU/JGWZSM+fkkWuOlS2rT+OQH8KUR7Jaob2ZRJ+qtVaT1dyjNTTVu9GdzpRW/e2
-	BnuHFbD1IBSTz5Z6azUQ9eN53evqpz7QidgHyyY3bu8TKrE6lU2vAB+xUgk7XN/1Ppm4V0
-	WldbTgkFz/AciDVMmaUHNEm1gLXyvLmJ/ov0z/xAIJoC/vB7E+2uckL9CaLr9MJgtiivwf
-	lKG2300YKM8oeiwqGUeI885ffLINlt+FI7Hq/UyFCi9HrpAPd3Rhqkmt5B1VZA==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Tue, 01 Dec 2026 10:00:29 +0100
-Subject: [yocto-autobuilder2][PATCH] schedulers.py: add missing oecore repo
- to docs AnyBranchScheduler
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-fix-docs-scheduler-v1-1-f5a3f5c29fe9@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBCF4auQWTsJrUTFqxAWpR1lDGFMpyUSw
- t2puvyS9/4NlCKTwr3aINLCyjIXmFMFfnTzk5BDMdjaXoytDT74g0G8ovqRQp4oYnNur9TeGue
- sgXJ8RyqrX7Tr/9Y8vMinb6lbxSdBl5MMmadA0faw7weLIuGRigAAAA==
-X-Change-ID: 20261201-fix-docs-scheduler-4397e984aa21
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=aegPvTy/;
+ spf=pass (domain: gmail.com, ip: 209.85.222.170, mailfrom: twoerner@gmail.com)
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949589c1495so1055518185a.3
+        for <yocto-patches@lists.yoctoproject.org>; Tue, 01 Dec 2026 03:47:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796125647; x=1796730447; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VcZbNRnpW2KNIDN5lX/z7SZ6XU2g1HefMs7TG3d40C0=;
+        b=aegPvTy/Zo50kgHJNArEKoklRneBkHbp3dg+UXoEE3jrHp9CM1h2prvoYs8pnriouW
+         T9IdtBlxAlzj4O12ygho4+Y5HNLER6TD+hGjpGtWF7H3PV0jPFFH2eUmdlkpSbgXiGx2
+         63B7gGufcLx6mIjWexnIgfw4erRd5GnpwGITwnGY5bA9l57TJH9LX+j4AxyMdNJwo6Je
+         s8cFCXUnDmCvl1cG+sX/LTowfdQ8ENJBIkq0O2MaAGwDGKUEXvtZdRUtrdgS5QUrMqbT
+         5Y7ENVls4IsECsXHdts2xAP6YcZtABcXpdf3zmgOBE08PhJc+Inbk3iGlXr7nz3qPJaI
+         tURQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796125647; x=1796730447;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VcZbNRnpW2KNIDN5lX/z7SZ6XU2g1HefMs7TG3d40C0=;
+        b=2G9hfTba+UtMnSCKhXVBvqKJwOu5571H08/JpSnWbWXoK4gerpE2NSVsaGy53pkyvC
+         Tssk2Cd/rx5y3ktLOyv00ECK7LbpUa5+6Lxz9CKzdrZMuhI3HdIv1nbMgQCXl/RdLTwH
+         W5KHBZzRs1H6WKEhCE47bH6zwecX67MZtbXuwyDwrKwUnPoc2GZg2ecTYh9SwXZT+Opd
+         GwryIu1hnpA7LDS19FKEphTS8h9n8mcewoE4X+haLQAE5dEoggKql6qpRoc46sgIghOf
+         x0JdTsTPaRdugHKW1d3hfGTKPsbxm60icc/x3JfIK1MpCFqsmF2Qud+QyfJeaGAtNmgN
+         5SQA==
+X-Gm-Message-State: APuU4Z8FiCsOPFugXpdXr91ZuIs25Gw/BUE8hYEn56URtM9mJ8vQD7ZF
+	TT6QRzYwWqj3o3wLHyHi7Qxitj24HuvyYDF2P0LllOcCP9uZXTlbkzXoMNhlFQ==
+X-Gm-Gg: AZFdTZccg7FAQW1vN2fYKCc3RQdHIvAaUdjpsMvSLAUNRxfsV0HlWjMsdcdK4orf1Y4
+	guA6wW8S4easTQs5BdjmQayp45nZAZycO/pqtSXHkV5OaQ+dN5DXJNs62w4ju2fJahppcDIjq7x
+	AELUdCUIpCSC/dQvOYYtJURXvDe+17FPOx50NyQiVAdeKYtAXIDqjnqbRPmiqMvUbcVfPDjGGuv
+	IRko5rdt0AbMLexG72R4obK+XbGksxJeAQFYaOiJp7VhWQrfxnQpLqoe9J8KE8BYGDiIGRH9Nib
+	tTXspDXTMKkZ7E8z3UNj5lx1z20epPr7a2he+V26VY/KEHOJz1kWT9lQw9tyGp4EOWhNlUx5qF7
+	e94lKyNm7zrnOejWlVCfuGFTH5Z4Od+DemgkvQmx4aTtZ9ECd5tBbe9AvfVUQYf3WcDZVm+827k
+	YMXQVXE80wJ55OXeW1pLf9hWGwMJdiVmicohKz0iZS9SsxHwzJ8cPoOvwNh+t8TgT6TwqHyFVea
+	h1eEw3+/j3aMNQKS2fwuC4HBTrdyfpiEbwnSZ2/seaeuVDyQ0JN+UU/OFjKIGxA5Av8Uxi/iUDi
+	KKdYYXW+8oVtfAxIF8pO5oSxFXQWcz52L5qe8vSO3p+4U6HSCvAeZNL5/bNqB8QKmrKLkPyR+Xv
+	/qxhJUVEcObgIEBK2c/IEWv6EuAVp0xA=
+X-Received: by 2002:a05:620a:460d:b0:93f:4d4e:ff6b with SMTP id af79cd13be357-949ba81a543mr6580543885a.12.1796125647423;
+        Tue, 01 Dec 2026 03:47:27 -0800 (PST)
+Return-Path: <twoerner@gmail.com>
+Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb427388sm2791510885a.42.2026.12.01.03.47.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:47:26 -0800 (PST)
+From: Trevor Woerner <twoerner@gmail.com>
 To: yocto-patches@lists.yoctoproject.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=3Kl9dCx5fGq6REYHsOzaodwFcA1uJaIozYNtbkgO1Fg=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrDoyuD07DcLXgNOp0ciXLqTNlYgR+hhZgH+RYF
- 7y9YIsk3oqJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaw6MrgAKCRDRgEFAKaOo
- Nv8OEACNCYYT4t7XqGjqaV4q4kCqXtW+mTI9a+yXtGPT3s8EsZhMGW/byi5mutuVDe83U5qjB6I
- UDY5k6vYsbt9ty3My4Ha77yd6kGMlr3MQuRNGvqbwmKFgmzCvHh8Ox0DKEICPCAf4B25/8wSKKS
- jTBLICAozvYsEp63qEmhlzTgx6vORQQmiok3sgQrcxlIpVL2U0nm14tsv0KQkHecZFqBCwYdplO
- 2nTsqZ/HmDUopMR8fF74BvSSJt3usAHjwBloJBP9aGeMNwTzEz1eFCH6GnRsU02qVC5nn0HhQZS
- vczPXK/inf+dMM712OQA04hPH8b5fMEfax2I0cdo3kmHzPxfbSR/AX351uvLPlvDGi3hJGCgz+3
- Hg+koqFtldLhhcjQmZrQWZ8Q7qoo3n/cFqB6WWLn6dHFXWTKv9obKs3cnUmXBS0+WXeAUti/uq2
- 5e/o/B8jD447rV+n5VNr95/dpPrQZGwvBuECDtz610qa84IG2tLHPwrdC3QpXhAaFzi/OZxRT/j
- WCFcHZ2byM5QSCfToOq5N7J06m76h9yNtNlT/aC29Q2wheZMvCzilIAWvfOzCbkJy/Yq1W29uon
- 6G9aLj7dyuzFkkCN9Ob2eCjpc1A1foPqgywv4Ba3o4EJdsacbBOztKWG8gtkSdt5GWN4iuZ2KX7
- HIXiCejPUcRqiVA==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+Cc: Quentin Schulz <quentin.schulz@cherry.de>
+Subject: [meta-rockchip][PATCH v2] rknpu: gate the NPU support on a machine feature
+Date: Tue,  1 Dec 2026 06:47:24 -0500
+Message-ID: <20261201114724.2719940-1-twoerner@gmail.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261127114049.3566943-1-twoerner@gmail.com>
+References: <20261127114049.3566943-1-twoerner@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 01 Dec 2026 09:00:49 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5641
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 01 Dec 2026 11:47:35 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5642
+Content-Type: text/plain; charset="utf-8"
 
-The docs build was currently working when forced to start, but not when
-the build was triggered from the AnyBranchSchedulers, which prompted the
-following error:
+ENABLE_UPSTREAM_RKNPU added the NPU kernel fragment on every rockchip
+machine, so setting it for a multi-machine build made the kernel config
+audit warn on all those whose NPU the driver does not support.
 
- No sourcestamp found in build for codebase 'oecore'
+The RK3588(S) include now declares an "rknpu" machine feature, which
+becomes a machine override under which the kernel and mesa additions
+apply. The knob is then safe to set in local.conf, a board can opt out
+with MACHINE_FEATURES:remove, and supporting another SoC only needs the
+feature added to its include.
 
-Add the oecore codebase to these schedulers too.
-
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Cc: Quentin Schulz <quentin.schulz@cherry.de>
+AI-Generated: codex/claude-opus 5.5 (xhigh)
+Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
- schedulers.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/schedulers.py b/schedulers.py
-index 0022393..e16c74d 100644
---- a/schedulers.py
-+++ b/schedulers.py
-@@ -763,7 +763,7 @@ schedulers.append(sched.Nightly(name='sschduler-indexing', branch='master', prop
- # If any of our sphinx docs branches change, trigger a build
- schedulers.append(sched.AnyBranchScheduler(name="yocto-docs-changed",
-             change_filter=util.ChangeFilter(project=["yocto-docs"], branch=[None, "master", "master-next", "blacksail", "wrynose", "whinlatter", "walnascar", "styhead", "scarthgap", "mickledore", "langdale", "kirkstone", "honister", "hardknott", "gatesgarth", "dunfell", "transition"]),
--            codebases = ['yab-helper', 'yocto-docs', 'bitbake'],
-+            codebases = ['yab-helper', 'yocto-docs', 'bitbake', 'oecore'],
-             treeStableTimer=60,
-             properties=repos_dict_for_scheduler("docs"),
-             builderNames=["docs"]))
-@@ -776,7 +776,7 @@ def isbitbakeDocFile(change):
-     return False
- schedulers.append(sched.AnyBranchScheduler(name="bitbake-docs-changed",
-             change_filter=util.ChangeFilter(project=["bitbake"], branch=["master", "2.18", "2.16", "2.10", "2.8", "2.0"]),
--            codebases = ['yab-helper', 'yocto-docs', 'bitbake'],
-+            codebases = ['yab-helper', 'yocto-docs', 'bitbake', 'oecore'],
-             fileIsImportant=isbitbakeDocFile,
-             onlyImportant=True,
-             treeStableTimer=60,
-
+changes in v2:
+- replace the rk3588s override with an "rknpu" machine feature, so
+  neither the kernel nor the mesa line names an SoC; v1 was "kernel:
+  only add the rocket NPU fragment on rk3588s"
+- document in the README that the knob may go in local.conf
 ---
-base-commit: d12c1310649124e81c383ca641bce88608e8ab46
-change-id: 20261201-fix-docs-scheduler-4397e984aa21
+ README                                     | 7 +++++++
+ conf/machine/include/rk3588s.inc           | 3 +++
+ conf/machine/include/rockchip-defaults.inc | 2 ++
+ recipes-graphics/mesa/mesa.bbappend        | 2 +-
+ recipes-kernel/linux/linux-rockchip.inc    | 2 +-
+ 5 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/README b/README
+index 6d9db9b31e6e..3e4c94044235 100644
+--- a/README
++++ b/README
+@@ -234,6 +234,13 @@ Notes:
+ 
+ 		ENABLE_UPSTREAM_RKNPU = "1"
+ 
++	in the configuration (e.g. conf/local.conf). It only takes effect on
++	machines whose MACHINE_FEATURES contain "rknpu", which the RK3588(S)
++	include sets, so it is safe to set for a multi-machine build. A board
++	whose Device Tree does not declare the NPU can opt out with:
++
++		MACHINE_FEATURES:remove = "rknpu"
++
+ 	This requires a kernel driver (CONFIG_DRM_ACCEL_ROCKET, v6.18+) and
+ 	RKNN Device Tree nodes
+ 	(e.g. https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=640366d644b1e282771a09c72be37162b6eda438).
+diff --git a/conf/machine/include/rk3588s.inc b/conf/machine/include/rk3588s.inc
+index 18c2fb2ecef8..a972cd61247e 100644
+--- a/conf/machine/include/rk3588s.inc
++++ b/conf/machine/include/rk3588s.inc
+@@ -20,3 +20,6 @@ TFA_PLATFORM = "rk3588"
+ TFA_BUILD_TARGET = "bl31"
+ 
+ ENABLE_STATELESS_VPU_GST ?= "1"
++
++# NPU supported by the upstream Rocket driver (see ENABLE_UPSTREAM_RKNPU)
++MACHINE_FEATURES += "rknpu"
+diff --git a/conf/machine/include/rockchip-defaults.inc b/conf/machine/include/rockchip-defaults.inc
+index 9a5cf3a4cdc7..59773ec2360c 100644
+--- a/conf/machine/include/rockchip-defaults.inc
++++ b/conf/machine/include/rockchip-defaults.inc
+@@ -1,6 +1,8 @@
+ # meta-rockchip default settings
+ MACHINEOVERRIDES =. "${@bb.utils.contains('ROCKCHIP_CLOSED_TPL', '1', 'closed-tpl:', '', d)}"
+ MACHINEOVERRIDES =. "rockchip:"
++# 'rknpu' marks an NPU supported by the upstream Rocket driver
++MACHINEOVERRIDES .= "${@bb.utils.contains('MACHINE_FEATURES', 'rknpu', ':rknpu', '', d)}"
+ 
+ # kernel
+ # RK_KERNEL_FITIMAGE needs to be set before the next "require ..."
+diff --git a/recipes-graphics/mesa/mesa.bbappend b/recipes-graphics/mesa/mesa.bbappend
+index 362eced535f9..3c1134b57539 100644
+--- a/recipes-graphics/mesa/mesa.bbappend
++++ b/recipes-graphics/mesa/mesa.bbappend
+@@ -12,7 +12,7 @@ PACKAGECONFIG:append:rockchip = "${@bb.utils.contains('MALI_DRIVER', 'panfrost',
+ 
+ # Enable teflon for upstream RKNPU/rocket support
+ # Requires CONFIG_DRM_ACCEL_ROCKET in Linux kernel to actually work
+-PACKAGECONFIG:append:rk3588s = "${@' teflon rocket' if bb.utils.to_boolean(d.getVar('ENABLE_UPSTREAM_RKNPU'), False) else ''}"
++PACKAGECONFIG:append:rknpu = "${@' teflon rocket' if bb.utils.to_boolean(d.getVar('ENABLE_UPSTREAM_RKNPU'), False) else ''}"
+ 
+ # Mali Gen10 (Valhall, supported by Panthor) requires a firmware blob
+ RRECOMMENDS:mesa-megadriver:append:rk3588s = " linux-firmware-mali-csffw-arch108"
+diff --git a/recipes-kernel/linux/linux-rockchip.inc b/recipes-kernel/linux/linux-rockchip.inc
+index f91492ee7968..cba82aa1c886 100644
+--- a/recipes-kernel/linux/linux-rockchip.inc
++++ b/recipes-kernel/linux/linux-rockchip.inc
+@@ -37,4 +37,4 @@ SRC_URI:append:nanopi-r4s = " file://realtek-r8169.cfg"
+ KERNEL_FEATURES:append:rockchip = " bsp/rockchip/lttng.scc"
+ KERNEL_FEATURES:append:rockchip:arm = " bsp/rockchip/remove-non-rockchip-arch-arm.scc"
+ KERNEL_FEATURES:append:rockchip:aarch64 = " bsp/rockchip/remove-non-rockchip-arch-arm64.scc"
+-KERNEL_FEATURES:append:rockchip = "${@' bsp/rockchip/rocket-npu.scc' if bb.utils.to_boolean(d.getVar('ENABLE_UPSTREAM_RKNPU'), False) else ''}"
++KERNEL_FEATURES:append:rknpu = "${@' bsp/rockchip/rocket-npu.scc' if bb.utils.to_boolean(d.getVar('ENABLE_UPSTREAM_RKNPU'), False) else ''}"
+-- 
+2.50.0.173.g8b6f19ccfc3a
 
