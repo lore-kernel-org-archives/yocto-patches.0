@@ -1,146 +1,138 @@
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.26508.1796173045401379767
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.26588.1796173334954048851
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 01 Dec 2026 16:57:25 -0800
+ Tue, 01 Dec 2026 17:02:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=qSQ/mjaN;
- spf=pass (domain: konsulko.com, ip: 209.85.219.52, mailfrom: scott.murray@konsulko.com)
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9217fbf97fbso65996106d6.2
-        for <yocto-patches@lists.yoctoproject.org>; Tue, 01 Dec 2026 16:57:25 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=NUa+GSn7;
+ spf=pass (domain: konsulko.com, ip: 209.85.160.171, mailfrom: scott.murray@konsulko.com)
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5366ae57896so125647481cf.3
+        for <yocto-patches@lists.yoctoproject.org>; Tue, 01 Dec 2026 17:02:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796173044; x=1796777844; darn=lists.yoctoproject.org;
+        d=konsulko.com; s=google; t=1796173334; x=1796778134; darn=lists.yoctoproject.org;
         h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tBlYPV+MCyyDBGgsUZq9XrgeBCoJa2nOU6QAEYZZVuc=;
-        b=qSQ/mjaN0xyw4714QECm1I0jPH8VthLCt5uvXv6CeqOyykZIlXuwoj+WsRtPWkMDME
-         EcAVS2ftKVOsku7bSetLkvbIj1DWYsvsUwRieHHvWP+jJL7+/IxlGA49TW4gRHQIIBe/
-         L3OlsBCVmJpCYwiXzU4B/h/X6n33CyMSAJXxc=
+        bh=corSgBsuUT0D/osBhdIT5rNv6jDUrtNSKsPMQecpF0s=;
+        b=NUa+GSn7867OqzoNocRf+bHrFF3U8hO53ewW1H74Kfa/SWmKU9fkB6veKXLyORVTtP
+         k7BlJFt3P3S+XbnQfN1P0F+ojXK/qU/fXHt6stl9LkQpo0cJPl3tsUGY444HRNzg7eOp
+         X0KI0MwPZ74NOvhjzG6LQXFEcGvH6h+X4EyGo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796173044; x=1796777844;
+        d=1e100.net; s=20260707; t=1796173334; x=1796778134;
         h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tBlYPV+MCyyDBGgsUZq9XrgeBCoJa2nOU6QAEYZZVuc=;
-        b=V/+1HQ6Lc7SyiBh7LVTU2WR8wwRh0HMun8E9jJtinQhw5F2aKxkaFS6A1i0y0tcpHI
-         533n3HLvADY170XucfgZhOxxECXjrEMkHbgNjzt61NrLVVPEXXGmmSkrzFcVFQGDdeGr
-         6DT83h39E0iXAJ5rpJYhpOqE9v3us46oqzOc9SPcGtWI7/NW+bD6/cPM+ZJq5q8o1cDb
-         7LyX8fJEn4B036xte3BxJsBfTlCYT+hx4yXP58tJDdOYLUj5lQjdK4Fw94xQS9BFcs1g
-         YiQ2mi/DV/9zeyUk2Ows/AELaKFPMF3p7ZJti7PdDFIP6b50PUW/okJd+mqGt2N/RCgo
-         bRDA==
-X-Gm-Message-State: APuU4Z8IPK2zC8dDNmSn4tSUruoYYEmjw2CLi/kEtja1PGgIH505qxBV
-	6d9wH1jMH1iD4b4awFBIGRqZbsNhSGQMECdXrqy8c+M3YVgWPFHlNuB2fvBNjU8dsDnj/5nOXYV
-	UZXNL
-X-Gm-Gg: AZFdTZcRfPk4/fo5GhzeY8VM0OPRIIiyPPgF5KyxfXLroDRZdcH6haqly0DNKDeiTiN
-	ySB8NSZDXlWCaikeEBoCr5dLpdZWbkR8wbAhxPNRFVBzU4Mq2iCDU8Kezzux9cb8UYoa7uhTzdu
-	gcbMZc63Emi1qiJmNu0pLtZF3R9Q4sTd+8OPeDB/sxWnl9qoEB5eQrVo8QbazlJ+ge5Zkn9haXX
-	APOCzufzqeYg4peNvPSR8OV4Uf61dGnGwOxFemYUwY1v1iALspYCJ0kc+OEmlHZxLmcwUnXigTf
-	JRiPzng1eInJyRxhJUFEgkrWNwUwKUrPtltTw39xfVaBAsef0pZcVkMSG+nn0oJkI9qX1UrrRQf
-	qui5B/uZJocGNz3ktMrptgWxhhqjTLpefWjO5aJQefEZKi2iSSGsLp7kd9maKrNsExGYv4I+P/t
-	Ythhz217un3/mwGUXiXLEr25uBygD2z/ZsNU0eXuqjyNNh6Y1m33TOKpceYHovtsXuCNHvSkC8x
-	U46HLztlMfT6Zqqv4LIZDeb2HAEY2bXod0GGk7SSWb0zuOYscrK3R4u9iT5va+0a9Rx/T/NMCAB
-	0sOngpttHRamdCEdRF95RU01xPzmUnHIwOSFDdvefcam3seZViK8GkBmz9zItsaH69B8qFn1Xv0
-	jxJy+HI3znhEz9OT9F61eAWnstkNgSLtlhH4R4+VZG6vqVlebTc9quR4=
-X-Received: by 2002:ad4:5767:0:b0:91e:7d3b:4dc7 with SMTP id 6a1803df08f44-92134b59de6mr700653046d6.58.1796173044247;
-        Tue, 01 Dec 2026 16:57:24 -0800 (PST)
+        bh=corSgBsuUT0D/osBhdIT5rNv6jDUrtNSKsPMQecpF0s=;
+        b=qG1HoUQWg2fU2uCz6i9ZsR+bffe1/D6PU5QKp+OrySeFd/yvH4BVwj4EWLcjjAbHlA
+         A+i8Aus9DIr5aO1+F7YX+fxsU6Mxa7Prt3Cv15G3xRw0sfsQhtAFdXqWbIBGSDDVeyL3
+         uFx1b92FQwhdngMBb0etvo/XU2MyO40GCV67INeESmzPGglP88fvjulR1m5R8kSuNSqh
+         OOREhdEbVbFeTfYFU2Ejwxr5ZD8qqGMa5YPInOYnhUCQTBEUnoqwlq14edlmz65SmwJt
+         E/JCp4rhQoUlMmTQwdWuOKLhCgNWPYY5/Gml8SA9A0yRpLaIflTUTb2lQJzr0xQy/7n6
+         uFHQ==
+X-Gm-Message-State: APuU4Z/5/T/iAWEGhFbYcCVtzatN6D+5zNCl58orcvpe0JKFvWYLkZMw
+	hNsN1On9X8suU3y1ZrG6+W7hbZbNtExzWXL3F11PXrdoXjJKQC0UM4Tt9h4xnkV4Q+rGiVmmRW0
+	j8iHl
+X-Gm-Gg: AZFdTZc3eIHLMaqJ5U9LtZI+HRUxXE8N+kJ7XnI8dq+kgO+9w8AEzTqPkxfEIyxkahU
+	NAJiI9NpMXKeNeZivcalzJS8VR2kRTn35L4nBM7rtkjwUnKQRKNBgEjZlvIHQbXNw6UC/JmuDe6
+	xvTgih4cD+EEu7zJ+7WLHCnAandeSS9I2zBIUBSIVVwBiMm1CpIJdVLbw90x7Qm00EgK7dK9xbV
+	FUzdjpHFVDYH8k8l7E+WWmnxMWNYxNj+46v2uA2NsQq68oYa2jiXS//ReZdwIwpCzyyzyj4IjWD
+	vB6baIE9Eb7e+rX4R+g7HLS/WC+5oFYz1H4gN5GsVyNOYm/Zj7XeuzMEB9uKAjAZSRAo1Jm3Uuc
+	SA4098drP6tKyB7EmZmusvjK7mx1UBIEWZIyGj2PkeVtz4jdOoj1G2sE/nampoLimnHTHrnR5U3
+	m/Hfr0vsWawHg7khCu2R8j6nYAiFXjT7y4/Ry56URxzNcJcyxpkcGwiI4Igbf4UnFF54NgEmxmi
+	o/e+gJ3xxhEEfEneGOqtSTTmpK0JezQv8mgBHL8SzvfTxRmCI2IfCq0quDqQCq7sVG+4+XrYEGN
+	SyrH3Y+axDYa/U/3yqBlWGDIa4ysc7lZmxS+tgraSvJyVKcPMmRN1d3/ZM5hhsjdqm1ieh54rVK
+	/HynD0Xi57KhYptF04MvB7+XPnu2QkmXPYAuHyeihDpDodFPy8JpMTcQ=
+X-Received: by 2002:a05:622a:5a19:b0:536:5e62:4647 with SMTP id d75a77b69052e-55d76a27b59mr788606261cf.16.1796173333779;
+        Tue, 01 Dec 2026 17:02:13 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from godzilla (107-179-213-3.cpe.teksavvy.com. [107.179.213.3])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d0e35sm336575696d6.20.2026.12.01.16.57.23
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d788ae02fsm318691771cf.29.2026.12.01.17.02.13
+        for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 16:57:23 -0800 (PST)
-Date: Tue, 1 Dec 2026 19:57:23 -0500 (EST)
+        Tue, 01 Dec 2026 17:02:13 -0800 (PST)
+Date: Tue, 1 Dec 2026 20:02:12 -0500 (EST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-cc: rybczynska@gmail.com
-Subject: Re: [yocto-patches] [meta-security][wrynose][PATCH 00/14] Assorted
- updates 11/28
-In-Reply-To: <18EC43CAB7B63E65.2026940@lists.yoctoproject.org>
-Message-ID: <8e32735d-c478-9e41-4634-4f72cc07e127@konsulko.com>
-References: <18EC43CAB7B63E65.2026940@lists.yoctoproject.org>
+Subject: Re: [yocto-patches] [meta-lts-mixins][wrynose/rust][PATCH 00/10]
+ Update to 1.100.0
+In-Reply-To: <18ECAC73AD520653.2105781@lists.yoctoproject.org>
+Message-ID: <36cbddd4-0c24-095b-96d5-6377fc835681@konsulko.com>
+References: <18ECAC73AD520653.2105781@lists.yoctoproject.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 02 Dec 2026 00:57:34 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5645
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 02 Dec 2026 01:02:24 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5646
 
-On Sat, 28 Nov 2026, Scott Murray via yocto-patches wrote:
+On Sun, 29 Nov 2026, Scott Murray via yocto-patches wrote:
 
-> This series backports recent contributions along with a handful of
-> package updates and build fixes from myself.  I have pushed them
-> to wrynose-next, and plan to merge them sometime on Tuesday, Dec. 1,
-> if there are no objections.
+> This patch series for the wrynose/rust mixin layer backports the
+> recent Rust toolchain changes in oe-core master branch to pull in
+> the 1.99.1 -> 1.100.0 update and other fixes.
+>
+> I intend to merge this series to wrynose/rust by end of day Tuesday,
+> Dec. 1 (EST), unless an issue is pointed out.
 
-These changes have now been merged to wrynose branch.
+These changes have now been merged to wrynose/rust.  I have started
+on the scarthgap/rust update, but some work is needed to handle the
+changes to rustc bootstrapping that I did not have time to get into
+before traveling this week.  I hope to get something out next week.
 
 Scott
 
 
-> Some notes:
-> - The upgrade of python3-tpm2-pytss to work with tpm2-tss 4.2.0 is
->   not feasible in wrynose due to latest python-tpm2-pytss needing
->   a newer python3-cryptography.  I have upgraded tpm2-tss to the
->   latest 4.1.x release, 4.1.6, instead.
-> - Some modules in the dependencies of crowdsec 1.8.2 need Go 1.27.x,
->   ruling it out for wrynose without using the Go mixin layer.
-> - The oe_cargo_build removal in the suricata recipe has been tested
->   with both wrynose's default Rust, 1.94.1, and 1.99.1 from the
->   Rust mixin.
-> - The parsec-tool fix for Rust 1.100 has been backported to cover
->   the Rust mixin upgrading to that version in the near future.
->
-> Scott
->
->
 > Changes:
 >
-> Francesco Dolcini (1):
->   systemd: do not enable efi for tpm2
+> Benhur Tessele (1):
+>   rust: add rust-analyzer to the SDK behind a PACKAGECONFIG
 >
-> Niranjan Reddy Mekala (2):
->   swtpm: upgrade 0.10.0 -> 0.10.2
->   swtpm: backport sysusers and tmpfiles support
+> Deepesh Varatharajan (1):
+>   rust: Fix intermittent test failure
 >
-> Scott Murray (11):
->   glome: update branch name
->   ding-libs: update to 0.7.0
->   swtpm: Add missing useradd inherit
->   dm-verity-image-initramfs: Fix IMAGE_PREPROCESS_COMMAND
->   parsec-tool: Fix building with Rust 1.100
->   suricata: drop oe_cargo_build usage
->   suricata: Upgrade 8.0.6 -> 8.0.8
->   python3-suricata-update: Upgrade 1.3.6 -> 1.3.8
->   tpm2-tss: Upgrade 4.1.3 -> 4.1.6
->   aide: Upgrade 0.19.4 -> 0.19.5
->   sssd: Upgrade 2.13.1 -> 2.13.2
+> Hemanth Kumar M D (2):
+>   rust: Upgrade 1.99.1 -> 1.100.0
+>   rust: drop native libLLVM path for non-host architectures
 >
->  .../sssd/{sssd_2.13.1.bb => sssd_2.13.2.bb}   |   2 +-
->  .../0001-Update-picky-asn1-x509-version.patch |  47 ++++++++
->  .../parsec-tool/parsec-tool-crates.inc        |   4 +-
->  .../parsec-tool/parsec-tool_0.7.0.bb          |   1 +
->  .../recipes-core/systemd/systemd_%.bbappend   |   2 +-
->  ...ll-sysusers.d-and-tmpfiles.d-configs.patch |  86 +++++++++++++++
->  ...2-swtpm-sync-sysuser.d-with-tpm2-tss.patch |  29 +++++
->  .../{swtpm_0.10.0.bb => swtpm_0.10.2.bb}      |  13 ++-
->  .../{tpm2-tss_4.1.3.bb => tpm2-tss_4.1.6.bb}  |   2 +-
->  .../images/dm-verity-image-initramfs.bb       |   2 +-
->  .../aide/{aide_0.19.4.bb => aide_0.19.5.bb}   |   2 +-
->  ....6.bb => python3-suricata-update_1.3.8.bb} |   2 +-
->  recipes-ids/suricata/suricata-crates.inc      | 101 +++++++++---------
->  .../{suricata_8.0.6.bb => suricata_8.0.8.bb}  |  13 ++-
->  recipes-security/ding-libs/ding-libs_0.7.0.bb |  12 +++
->  recipes-security/glome/glome_git.bb           |   2 +-
->  recipes-security/libdhash/ding-libs_0.6.1.bb  |  12 ---
->  17 files changed, 253 insertions(+), 79 deletions(-)
->  rename dynamic-layers/networking-layer/recipes-security/sssd/{sssd_2.13.1.bb => sssd_2.13.2.bb} (98%)
->  create mode 100644 meta-parsec/recipes-parsec/parsec-tool/files/0001-Update-picky-asn1-x509-version.patch
->  create mode 100644 meta-tpm/recipes-tpm/swtpm/swtpm/0001-swtpm-install-sysusers.d-and-tmpfiles.d-configs.patch
->  create mode 100644 meta-tpm/recipes-tpm/swtpm/swtpm/0002-swtpm-sync-sysuser.d-with-tpm2-tss.patch
->  rename meta-tpm/recipes-tpm/swtpm/{swtpm_0.10.0.bb => swtpm_0.10.2.bb} (82%)
->  rename meta-tpm/recipes-tpm2/tpm2-tss/{tpm2-tss_4.1.3.bb => tpm2-tss_4.1.6.bb} (97%)
->  rename recipes-ids/aide/{aide_0.19.4.bb => aide_0.19.5.bb} (96%)
->  rename recipes-ids/suricata/{python3-suricata-update_1.3.6.bb => python3-suricata-update_1.3.8.bb} (90%)
->  rename recipes-ids/suricata/{suricata_8.0.6.bb => suricata_8.0.8.bb} (92%)
->  create mode 100644 recipes-security/ding-libs/ding-libs_0.7.0.bb
->  delete mode 100644 recipes-security/libdhash/ding-libs_0.6.1.bb
+> Michal Sieron (2):
+>   rust-target-config.bbclass: Add i128:128 to mips64 data layouts
+>   rust-target-config.bbclass: Set llvm-abiname for mips64 targets
+>
+> Trevor Gamblin (4):
+>   rust-target-config.bbclass: pass on all RISC-V extensions to LLVM
+>   ptest-cargo.bbclass: run do_install_ptest_cargo as a postfunc
+>   librsvg: make ptest symlink creation idempotent
+>   ptest-cargo.bbclass: don't follow symlinks when chowning
+>
+>  classes-recipe/ptest-cargo.bbclass            |  25 +-
+>  classes-recipe/rust-target-config.bbclass     |  42 +--
+>  conf/layer.conf                               |   4 +-
+>  lib/oeqa/selftest/cases/rust_mixin.py         |   1 +
+>  .../{cargo_1.99.1.bb => cargo_1.100.0.bb}     |   0
+>  ...teps-tool.rs-switch-off-lto-for-rust.patch |  27 +-
+>  ...ip-StdarchVerify-when-remote-testing.patch |  30 --
+>  ...host-triple-from-unit-metadata-hash.patch} |   0
+>  ...ess-tests-adjust-for-new-Cargo-lints.patch | 287 ++++++++++++++++++
+>  ...hygiene-encoding-order-deterministic.patch |  59 ----
+>  ...native-sysroot-L-when-cross-building.patch |  49 +++
+>  ...se-thread-local-in-c_str_alloc_error.patch |  64 ++++
+>  ...bject-names-relative-to-source-roots.patch |  40 ++-
+>  ...bstd-rs_1.99.1.bb => libstd-rs_1.100.0.bb} |  10 +-
+>  ...99.1.bb => rust-cross-canadian_1.100.0.bb} |   0
+>  recipes-devtools/rust/rust-snapshot.inc       | 104 +++----
+>  recipes-devtools/rust/rust-source.inc         |   9 +-
+>  ...ource_1.99.1.bb => rust-source_1.100.0.bb} |   0
+>  .../rust/{rust_1.99.1.bb => rust_1.100.0.bb}  |  18 ++
+>  recipes-gnome/librsvg/librsvg_2.63.4.bb       |   2 +-
+>  20 files changed, 544 insertions(+), 227 deletions(-)
+>  rename recipes-devtools/rust/{cargo_1.99.1.bb => cargo_1.100.0.bb} (100%)
+>  delete mode 100644 recipes-devtools/rust/files/0003-bootstrap-skip-StdarchVerify-when-remote-testing.patch
+>  rename recipes-devtools/rust/files/{0004-cargo-omit-host-triple-from-unit-metadata-hash.patch => 0003-cargo-omit-host-triple-from-unit-metadata-hash.patch} (100%)
+>  create mode 100644 recipes-devtools/rust/files/0004-Re-bless-tests-adjust-for-new-Cargo-lints.patch
+>  delete mode 100644 recipes-devtools/rust/files/0005-rustc-span-make-hygiene-encoding-order-deterministic.patch
+>  create mode 100644 recipes-devtools/rust/files/0005-rustc_llvm-drop-native-sysroot-L-when-cross-building.patch
+>  create mode 100644 recipes-devtools/rust/files/0006-alloctests-use-thread-local-in-c_str_alloc_error.patch
+>  rename recipes-devtools/rust/{libstd-rs_1.99.1.bb => libstd-rs_1.100.0.bb} (77%)
+>  rename recipes-devtools/rust/{rust-cross-canadian_1.99.1.bb => rust-cross-canadian_1.100.0.bb} (100%)
+>  rename recipes-devtools/rust/{rust-source_1.99.1.bb => rust-source_1.100.0.bb} (100%)
+>  rename recipes-devtools/rust/{rust_1.99.1.bb => rust_1.100.0.bb} (92%)
 >
 >
