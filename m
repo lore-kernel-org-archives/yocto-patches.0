@@ -1,136 +1,138 @@
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5102.1796379895663849717
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.9])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5244.1796380554259185178
  for <yocto-patches@lists.yoctoproject.org>;
- Fri, 04 Dec 2026 02:24:55 -0800
+ Fri, 04 Dec 2026 02:35:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Ev9WkRkf;
- spf=pass (domain: gmail.com, ip: 209.85.219.43, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-91c1f548f87so10243196d6.2
-        for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 02:24:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796379895; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y24SwwcUlCRfs74d3099a8d2e1504stonmqmintgt2g6IrFQisOQclZZWnpOJ5gVbu
-         BLiFNKfG5jbtzdkXaVqDF/JtxMMzvvHgL7dpBj+2UjcGvVWgv+TRDkS+Y/OcaASXPhpQ
-         owtCCwyc0lAdWbifA/eqxWlDtJuDlWa0acFFeKLg5KkpNJEnULB89XT5a4GJflRCmmAn
-         xwEjTxIyd9MXvM/hTtla8uWCCUw40BZWlsNudbFSqV4sRfnMzhLgir5hsaiBA5Y4GHwP
-         36tePubRuQjWZUvAZ5gTXn6lZGOR8A3duhn0DkV0UWA0gMthVWFzpyp80HukLxhpZY6e
-         6GTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=enUni47eol/EJW3tOy8D/6v3V6XOJw585eedx8JKbbU=;
-        fh=fqWLgHDnh1Oqi/HIvHzBtVtLeSxgKpi/cfp3JtlvnFg=;
-        b=MY/k7hlwlyinBfHSuXa5U4ItIebWy4CKbyBqxWD3yUU6K6JWvhTHl00XurL0xc+hc8
-         3jQHWoysUFP7uP0UvY7XjwkiGgIeaCTUKm6ygDXNZSg5AXUk0Z+o9mDAsaX4t3v35fTh
-         3ML5HvR4rXSa3/4JKFB3KjVBD9qXbiyPTZwWJ7wH9yr8L9pDRZj+gDF6GGDVU8T9SJFk
-         AWWHQ9PW2xr3Vv5Hr2bl7VlUq5dLm4XXuDOguSX0TKJDxV0CuLGqYT37Eg5sKlrn/KS/
-         QABNa9bTMFDJU/wwYL1xM2q7m70MbjyAnSvd6PLl61aFI8kuRzj8EFET6FUsZcoUD9w+
-         DIXg==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796379895; x=1796984695; darn=lists.yoctoproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=enUni47eol/EJW3tOy8D/6v3V6XOJw585eedx8JKbbU=;
-        b=Ev9WkRkf2jlAyc1NEObrd9D/0GPvRmVScjEsqdJrHaZisNSdc0qRtEAMq5J/jJYsRj
-         UrnxPhqhzpTUr8d1xAFTX7R+PFAdr3aVYKZ5azFPRod7/GNeQgNSjp4Zl7LSFsMq2I+w
-         UjbrEDT4IVRbq83t3vD+BcKim2e/l5C7f4uSm/69yeRQ7ftFQOgVJ5QOdblkrp4QQxYv
-         GkEvQ3YPUlRGz+CmRAaxlDNoW8WL9VVs0W6VwDCr420Xpp5Bl0hr2V+8DzZgKZrSCfoT
-         ShAN/1RNpucSOZwq6G9xePUFBdzTq3TTee8waGvxf2jckSyKbNFjPRyEsTVpBNNmDvUa
-         FXtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796379895; x=1796984695;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=enUni47eol/EJW3tOy8D/6v3V6XOJw585eedx8JKbbU=;
-        b=HpDDp3N66ntNtXrzwWV9g50paXp4DAzP8DslXrcxlmpijGQ2XXu5/fA1iHeIT4vdRL
-         vgOFlyoTmM1FUey1W4LjPM/isMj2z+htWqmHqrMIFyxHX9LpPhv2JJbKVBOOAtr+jCQs
-         g3m5I73NV4Xs374ZZJ2wI+HvKnd2LoIsFwPR1LxvMFzG9XhHnNq0qJ4n3LI1OB/ZLWbK
-         5gnYz3DUmefLoKJAfxVDn2ms/oG/BHMeF63XjC8wFzagWrIli5nAEE0YU5+p2/+9DyDk
-         9DGQTu6vKep8Sbq5ZxDL0Bt3PsSOdPdoFxdeFGh6q/UvM3xFMfYpZz3BB5OVgCmkXis+
-         IVOw==
-X-Gm-Message-State: APuU4Z+Qnai/VV37OOsyn30PumGxioB/40n7i5qdHvUMdLzDLusovdbl
-	benzXaQsNm2SfG0YRuw4CceJQL9/zI403Tg8TctD1Q4U1in2CyDiTPmGQYs5BAH9VDT2CVSosQj
-	WPKEfS1WYjlRGJfRi8LY79gCZxjKZdo0=
-X-Gm-Gg: AZFdTZcajZO/pGBNSqXAYDZYtde3H+7H2whRjlW9NxSosWoDWbAOr6ZN3JkTKkkWoBI
-	ktpewrLre4ZSyN4v12Sm3W5zr7fN6+bWqglyIwNzAzZrEST4Tr6Q3AD4+6VolhdS2gTy1rwgEYf
-	+7LAg7/yPCWzpD8H7ZDysWVUR/xVxN6vZv49kYAr40L+a+qATjMHyHrfdkhiwRCwaS6XB5ODUUn
-	KNtzHyBZv4LbBA7qynAVqXVAdFYr7yyGurcT+zB1tagoHqa8cwzLAbsBdRoA08YTSLDsRxEYMsE
-	mW5in/Za15ipuSoxqWbRO33V2INGIS04s8LW79/9MXpQo4lWGjI9nFn8Ypppf3oo1Aksd2P/VKK
-	XX6ZlZt63UA1mN6RUM/KSsaVHoqh1UsqMwJYcNwpIcW9DBvmqlu4tKfE6PjRRjdVSy/6PJuE=
-X-Received: by 2002:a05:6214:29c6:b0:921:37b3:1261 with SMTP id
- 6a1803df08f44-921e267e94emr20328276d6.11.1796379894639; Fri, 04 Dec 2026
- 02:24:54 -0800 (PST)
-MIME-Version: 1.0
-References: <20261203212050.799982-1-alex@linutronix.de> <20261203212050.799982-3-alex@linutronix.de>
- <399d8bde717012d06b02a68d62bec2a88bfe34d5.camel@ericsson.com>
-In-Reply-To: <399d8bde717012d06b02a68d62bec2a88bfe34d5.camel@ericsson.com>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Fri, 4 Dec 2026 11:24:43 +0100
-X-Gm-Features: Aa3M54qseSU8OgoquLA9atYnGKVg8Dw89Pv_4Ecute-3dDxIHfv_QOI3sbEo4AQ
-Message-ID: <CANNYZj-TEe01r8q8d5d4tk++BAzaj5C+M8CuAZtmUXnLUbcsCg@mail.gmail.com>
+ dkim=pass header.i=@ericsson.com header.s=selector2 header.b=ImsUS5jB;
+ spf=pass (domain: ericsson.com, ip: 52.101.65.9, mailfrom: daniel.turull@ericsson.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ld6mAPIbCPkyZIyQYXMw0fLBYLia4hRpM553T0IpfDRQPdJwBfbRDZrMxn/DBCrxGsZKFYii2FwuVmpFy6ajQPDzpp+VNAtUHrdAB0HEO3VgYdhe/LxY/DreSkadzDTYmJl8q6CEmo1jL6xxMy7AQaxpH0gBIihTV1zU6G6cH9g9ixJb0JFyFWsgZimN/DkDz6PnhN4oAFnNICjEYP6aZ9C/qbmPQ93BnfUMTWfrFZ88tyCor/2bZemUPg3FrnjUq/u3Q9kLDKFacDSAQ0fpPNlzFQAjkaqh9lXWQdcM8Vqgl1oDBSzNC313aU/wQaw90Q0SmjZ2zjV4QJoattCQQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ulg4kyKZQ9P5pJ6+6CBbmRyUXDBxlVWa7DNcF0BD/jQ=;
+ b=Kz5NHoFJvmYLuvroYcjJbfBL9SakHSv0c/Uy1sSUqYLhG9ERAkuT6IrQVlH+4AWyR1n2VaTV7GC6OUnSR3cLCQjDFtkH2lLg6MV8FbmotKjGJclbo8Rdvkffd2O47CoNWrIsj6E+WWwMQ2vmQiHlMReturnSyBf/jadR9pe0c55n+F75F3IBnwQ3orHjEPqSiS5FwGVimCDXTWJ/lDMOa0khfc/6djNbxaCluObQ/j0RVzn1V7hwYo0HWPazJKMrQ4U91+a9oYzRFk+lKo6MPcsWK44pRvFMgOgkHjS6A2uQScLORr6oH2MVVo7tqeNtvxiTowmpFYbeD8PiLcWlJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ericsson.com; dmarc=pass action=none header.from=ericsson.com;
+ dkim=pass header.d=ericsson.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ericsson.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ulg4kyKZQ9P5pJ6+6CBbmRyUXDBxlVWa7DNcF0BD/jQ=;
+ b=ImsUS5jBDVVf8bVDBPEhNxTbE39et/uq8apog8E/VjrIJ9tsSRQsDQWeed/rZ3u+c3UAxRLtDGO76id1a8yQV8UHnX0X3xw8NK/E3LYIUjO81SCtyHp7Y8peQ6jWCZhwbKiJOUwTXGAmoEnmuWy2BVzmTxc0vODkVGcP2Y1G1vDJv31BVLlheIl+PzPEIapZObJBWlA7+vDmp9P+zU4ViiwIvCLUVve2Fj30b7k4J2dBGL73AZSnrjEIzzqly/EXYSD5E9iA9xvGnmwsB5k7BWvHUJPwVT8joPc5gstwcY+JH1v+1f+i1qR3Na+RnGuBFPzEfv8P2CCFpY006kijWg==
+Received: from AM7PR07MB6437.eurprd07.prod.outlook.com (2603:10a6:20b:140::11)
+ by DB9PR07MB9222.eurprd07.prod.outlook.com with HTTP via P2P; Fri, 4 Dec 2026
+ 10:35:50 +0000
+Received: from AM7PR07MB6437.eurprd07.prod.outlook.com
+ ([fe80::fb9c:237c:ec12:2db0]) by AM7PR07MB6437.eurprd07.prod.outlook.com
+ ([fe80::fb9c:237c:ec12:2db0%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 10:35:50 +0000
+From: Daniel Turull <daniel.turull@ericsson.com>
+To: "alex.kanavin@gmail.com" <alex.kanavin@gmail.com>
+CC: "yocto-patches@lists.yoctoproject.org"
+	<yocto-patches@lists.yoctoproject.org>, "alex@linutronix.de"
+	<alex@linutronix.de>
 Subject: Re: [auh][PATCH v2 3/3] tests: add unit tests for modules/state.py
  and modules/statistics.py
-To: Daniel Turull <daniel.turull@ericsson.com>
-Cc: "yocto-patches@lists.yoctoproject.org" <yocto-patches@lists.yoctoproject.org>, 
-	"alex@linutronix.de" <alex@linutronix.de>
-Content-Type: multipart/alternative; boundary="000000000000806fd60661cc4951"
+Thread-Topic: [auh][PATCH v2 3/3] tests: add unit tests for modules/state.py
+ and modules/statistics.py
+Thread-Index: AQHdg2w3JtiZHrM7lkq9meamruGuxbdMnZAAgAAO8oCAAAMagA==
+Date: Fri, 4 Dec 2026 10:35:50 +0000
+Message-ID: <5b209b7f803ff924254ac3e9ff14e06321601ab2.camel@ericsson.com>
+References: <20261203212050.799982-1-alex@linutronix.de>
+	 <20261203212050.799982-3-alex@linutronix.de>
+	 <399d8bde717012d06b02a68d62bec2a88bfe34d5.camel@ericsson.com>
+	 <CANNYZj-TEe01r8q8d5d4tk++BAzaj5C+M8CuAZtmUXnLUbcsCg@mail.gmail.com>
+In-Reply-To: <CANNYZj-TEe01r8q8d5d4tk++BAzaj5C+M8CuAZtmUXnLUbcsCg@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ericsson.com;
+x-ms-traffictypediagnostic: AM7PR07MB6437:EE_|DB9PR07MB9222:EE_
+x-ms-publictraffictype: Email
+client-request-id: bc20dab5-cd01-4ee8-8395-38ce6ff6e682
+request-id: d34c5c6b-d977-40ab-4d15-08df51f25db8
+x-ms-office365-filtering-correlation-id: d34c5c6b-d977-40ab-4d15-08df51f25db8
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|376014|22082099003|18002099003|38070700021|261026121527099003|10067099003|56012099006|261022075727099003|261022105027099003|261028144727099003|261026140227099003|4143699003|11063799006;
+x-microsoft-antispam-message-info: Yt40h8UoOpL+7skMIxzhbfslem4QQ3+VgTAsNPms+iKKHBzoOmyRXLHDG9U8xcvL/H8h3Kc9byIFoITxBFWhheJYAwPCkKkA86kUWwOlRogX+OlFDaFfO1C0+2bOEj10WF/ZS5PV0nBkHdDaTdLYT8NlfbjQqKuDh1EaQTweVfeKuY3cSyd6Lvs3X+hVnd/TEg8zHxFvHxS6Kn72n85SDWpcSksYsW/0doMGqfVOVjEQZlmh2Mw8FP0NIrCZmHSMOmEsxoIiAcDTcu0kTzfN0Ry/696hQm1e+RVT3TYst1OZH6ijTGw31eeKcLighvM3Vt3SJKtJny9YJZFFmquGuvVQOyFgnF6P5VlVHp9YLwMWEHW0NK3p+ml5Kty1/PAm41OCfVMF4eSf73hSeZ1vpi3raPqriO2rYcuHv/wWEiiUFAtwpF4+tmocZ9QOsGQM8nNoLtlkBj0rH1qP5TuhfzG2Rllk1eMvgn6expGy9BKiz692Cuh/mgAm/gTvgoVPYHAy0x/vtUVacWNOC6w2C0iIWMKQFKI6ixwFY0YzEDDgN5rzJQVEeGk1eARJP53LBHtbUmefIK+M3SqtIQTleMtI3dvid15zSYqMTyPYEj2tww4vBuLLmYsYu5cVCvVxZOVpea394kPj7WI/H9olGyaZJ+aQJvppVY2xX+SQd8c=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(22082099003)(18002099003)(38070700021)(261026121527099003)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?U0hDM1NkVlVKRUxQYXZaTStNeldDVFRwa3VPdzdJaldEVEJxZDY4Y083RHVh?=
+ =?utf-8?B?V3NTaUlEWGMwbWdmREpzcVVwbE1ScElmOEc2RlZIbXYzcVVjNkp6T2s5ZXFC?=
+ =?utf-8?B?WVRldllPNTBaOWh6cDlENWNGdDk5cmxGVmpuSUhXZndWbG1aL2lOaGFYUnlx?=
+ =?utf-8?B?bk5nTDc1MjVTNTd2MkQwdzJyblFmYVRHYVpjb3Jrc3dyQ0VHN0VnZkltR2o4?=
+ =?utf-8?B?YS9XTXVSdEJyeGJqd0NmTGxzcmdYa3plNkRnd2RRQTR6alBMak4zUitlZG5t?=
+ =?utf-8?B?VnhqQnQzeVFnd3FocTdWd0RUNk1LUlU2bWRaMS8zN0l3N2JpWFZwWkExVTM1?=
+ =?utf-8?B?U284a2tyblZFdXBiNStZZ2d0STExbC9tZ05iTlRjeGxBblBGZjRRZCt2NmJY?=
+ =?utf-8?B?MVZ0RjZMWVJaSHNFYVFJQ3ZUYkJYVEtEODdYVFZlL1d0b2phK1A1a0NQdGNl?=
+ =?utf-8?B?d2UzN2ZjSUNERVJUY3VDcEhGV0hFT0ZrQ05UU0lNZENVRVdpS0tHNkJadVg4?=
+ =?utf-8?B?MlhsMkRrbDhoNUI1ZzVZd2hMUUthVTI5ZmR5THF3UWgvRjlVaU9mY2w0TmZu?=
+ =?utf-8?B?a2tYOE12YXZmZGdSMEVyOHRGZUxaeTB4anRsSlJxZDA1dGJCUk5QbDJWUWNM?=
+ =?utf-8?B?a0ErKzYxTytlU2lmY043dkc2ZlRIaEpEZ2Z1d1F4SjRiZytjRVJ0THU1djIv?=
+ =?utf-8?B?V0ZEYlVna3hRa0pBc3B5ZHJKRlE5VmduemVMR1pIZ1Y2VUFydlk1SFpDVE9J?=
+ =?utf-8?B?SWRWSlNPL2Z2RDg0dE9KeGMwT1E3RjZSN0MrdTVzVjNKYThERGVBZ1JHV3dy?=
+ =?utf-8?B?SzlUMEthUHpsM0hnTUl0OUV3cTBDRnVOT0N3TDA4MWRWdDBjV2U0eVR2NW1E?=
+ =?utf-8?B?MzhXZ3h2WWRJTEF2S09Qcm5kdU52emlXMGdTbUQwaCtLT3VuQUtGd0E0aVRU?=
+ =?utf-8?B?TWdQVkJEYi81cGtOSXZldVpKTHluWEF4SmNWR2pWbk11UnFKekxoTW1MT01G?=
+ =?utf-8?B?SVE4bDNXM05GSytEMURoUy9Xd25YTjJYamFaMFBubzdKcWMyWDJPMDU5Zkps?=
+ =?utf-8?B?T1NrY3V1UUJsYjhFMTcwYngyejFVdjVnb1U3ZHc1RjBDZUkwWnczK0xKUWtv?=
+ =?utf-8?B?VTI2OHRrZEhCQzZSa1ZUTzdBQUtYbzJEWmtLK0pZeWhzZDI3OTNsVVVjNXhQ?=
+ =?utf-8?B?UnhLS2hRNC9QWmNqTTFzYllNRnhYQ2xjQ3d3TW1rNUVWZlZKQ1JFMU5kMFRX?=
+ =?utf-8?B?dGI0azJHN3Q3Q1BPdXBKcmxoN2tlc1VBOE55L2RpNHZaVndwZFRGV2ZTVllm?=
+ =?utf-8?B?aXpxUktzY2x1THl3ZjFEUE5TdjYyWG9uSjZkZGR6ZE5NeFB0T0pzcTZCZ0sx?=
+ =?utf-8?B?RDVHUFVBaklnZ2Nmd1FSVUVkcXMxQzdDNnJYMDlSUHV2Uy9jTXV1OTcxUkRW?=
+ =?utf-8?B?aHNIZFFMVWRQVk9kWDJKZ0xkWFdyN1NKVUtZUUYvSXA3S21iOVNBNFArNHdN?=
+ =?utf-8?B?SFZ3K1pZbWRDRVQ4NDBpbWFIOWg1WXVPdHo4RGFnd1VCTTFaRUUwMlF3UDJX?=
+ =?utf-8?B?VmQ3bHZJamY1QUFsRHRDR1gxNmRGdE9BNnp4YmZvM3VmMjRpSDFmTmNFSi9w?=
+ =?utf-8?B?UEM1Rjc4NHJWQkFtWnFvM1R3b3JPVzNuYjkxUmxIRkthVGZLWURCZVdpQzly?=
+ =?utf-8?B?Tm8vTlFTQ2lUZkNTeHRwbWFrWGF3ZzdVWm5RMXlHN0pCV09ZWEdlVTR5ZnRu?=
+ =?utf-8?B?bTVnR3RyR2Z2TDVpazZHOGtwN3VPWXd0K3RndEtJSktoQ21id0ZNN1FSRFdG?=
+ =?utf-8?B?QVhKYUlMYW5oUG5vbGFGMSs5Z3dJcVplWStGVjh3cnQ5RURiOWtoLzlOYVAw?=
+ =?utf-8?B?LzREQkpvalo2aGtGSVdQT3d0MFU2YnQyM2FBMzN1Z3MycEo2RzZycW1Dcjg2?=
+ =?utf-8?B?VlkvM0ViSmhWWlJFNFM0R1JyZGlNM0hxWFpWS005MG80NlpGNDlFV0NYNG9W?=
+ =?utf-8?B?QkZtZS9oL0JieE5MZm5mTE9JYXlnWXZaWGhma2tZc0JIQ2lZS0VYd3Z0b1pk?=
+ =?utf-8?B?TkZLaWx2OUtOSFdRUGxXODV0SWFrWFpVaGlOYWlvTVVDeVVESXJGVFkyV3BU?=
+ =?utf-8?B?N0dMcDVFQzB0aWxqdWlMaEdvRGk2QjE5Um9uell2UGt0eFZUd2J3S3lzb2gw?=
+ =?utf-8?B?elN3d2pHTzU3SlZzRDBUeUl2ZUFZZWR4QnJiWVFzQkVBZS8weWxERHJ6SDNK?=
+ =?utf-8?B?NnVvNDB4Z3o3RlpYTktYTGluT2V3Q0tNRjFZeWpmekhyOTFpbUV2UWNqM1Zm?=
+ =?utf-8?B?akZNbmxyOFZjMEM0SEQyZHA2K3BReFhya256aWNub2ZFRWNGZWpCU1FyRjBl?=
+ =?utf-8?Q?znYzfTctCLvA86xJYA3tvMKqra8n+OjmNkldVc9OtEr0e?=
+x-ms-exchange-antispam-messagedata-1: d9GuzQ8Cs9BZvI+SSPweBi6AGIDNmpJiPgk=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <27AA059A3A94164098BC12C58EB704AA@eurprd07.prod.outlook.com>
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-OriginatorOrg: ericsson.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM7PR07MB6437.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d34c5c6b-d977-40ab-4d15-08df51f25db8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 10:35:50.6022
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 92e84ceb-fbfd-47ab-be52-080c6b87953f
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 4YobGIBAEHfyRl3i6JDayJOY/9/k07otE5TKpMnVkAJLD+ZEAGqAX6aVRxfDeLplTWMDfKxKnZ6+WgT+kUPME+IuhJ+OG+oP7euq2n3+rcE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR07MB9222
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 10:24:58 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5672
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 10:35:57 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5673
 
---000000000000806fd60661cc4951
-Content-Type: text/plain; charset="UTF-8"
-
-On Fri, 4 Dec 2026 at 10:31, Daniel Turull <daniel.turull@ericsson.com>
-wrote:
-
-> I have tested the whole series and it works well. Should we update the
-> README to
-> include the test section how to run the tests?
->
-> Also I don't know if it is an issue to have the commit messages with a
-> wrapping
-> of 100 characters.
->
-
-Thanks! I pushed these to master, so there can be a production-grade run to
-re-populate the state (there will be a patchbomb in oe-core list if
-everything goes well):
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/38/builds/246
-
-Can you update the README and do other tweaks if you have any in mind?
-
-Alex
-
---000000000000806fd60661cc4951
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Fri, 4 Dec 2026 at 10:31, Daniel Turul=
-l &lt;<a href=3D"mailto:daniel.turull@ericsson.com">daniel.turull@ericsson.=
-com</a>&gt; wrote:</div><div class=3D"gmail_quote gmail_quote_container"><b=
-lockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-le=
-ft:1px solid rgb(204,204,204);padding-left:1ex">
-I have tested the whole series and it works well. Should we update the READ=
-ME to<br>
-include the test section how to run the tests?<br>
-<br>
-Also I don&#39;t know if it is an issue to have the commit messages with a =
-wrapping<br>
-of 100 characters.<br></blockquote><br></div><div class=3D"gmail_quote gmai=
-l_quote_container">Thanks! I pushed these to master, so there can be a prod=
-uction-grade run to re-populate the state (there will be a patchbomb in oe-=
-core list if everything goes well):</div><div class=3D"gmail_quote gmail_qu=
-ote_container"><a href=3D"https://autobuilder.yoctoproject.org/valkyrie/#/b=
-uilders/38/builds/246">https://autobuilder.yoctoproject.org/valkyrie/#/buil=
-ders/38/builds/246</a></div><div class=3D"gmail_quote gmail_quote_container=
-"><br></div><div class=3D"gmail_quote gmail_quote_container">Can you update=
- the README and do other tweaks if you have any in mind?</div><div class=3D=
-"gmail_quote gmail_quote_container"><br></div><div class=3D"gmail_quote gma=
-il_quote_container">Alex</div></div>
-
---000000000000806fd60661cc4951--
+T24gRnJpLCAyMDI2LTEyLTA0IGF0IDExOjI0ICswMTAwLCBBbGV4YW5kZXIgS2FuYXZpbiB3cm90
+ZToNCj4gT24gRnJpLCA0IERlYyAyMDI2IGF0IDEwOjMxLCBEYW5pZWwgVHVydWxsIDxkYW5pZWwu
+dHVydWxsQGVyaWNzc29uLmNvbT4gd3JvdGU6DQo+ID4gSSBoYXZlIHRlc3RlZCB0aGUgd2hvbGUg
+c2VyaWVzIGFuZCBpdCB3b3JrcyB3ZWxsLiBTaG91bGQgd2UgdXBkYXRlIHRoZSBSRUFETUUgdG8N
+Cj4gPiBpbmNsdWRlIHRoZSB0ZXN0IHNlY3Rpb24gaG93IHRvIHJ1biB0aGUgdGVzdHM/DQo+ID4g
+DQo+ID4gQWxzbyBJIGRvbid0IGtub3cgaWYgaXQgaXMgYW4gaXNzdWUgdG8gaGF2ZSB0aGUgY29t
+bWl0IG1lc3NhZ2VzIHdpdGggYSB3cmFwcGluZw0KPiA+IG9mIDEwMCBjaGFyYWN0ZXJzLg0KPiA+
+IA0KPiANCj4gVGhhbmtzISBJIHB1c2hlZCB0aGVzZSB0byBtYXN0ZXIsIHNvIHRoZXJlIGNhbiBi
+ZSBhIHByb2R1Y3Rpb24tZ3JhZGUgcnVuIHRvIHJlLXBvcHVsYXRlIHRoZSBzdGF0ZSAodGhlcmUg
+d2lsbCBiZSBhIHBhdGNoYm9tYiBpbiBvZS1jb3JlIGxpc3QgaWYgZXZlcnl0aGluZyBnb2VzIHdl
+bGwpOg0KPiBodHRwczovL2F1dG9idWlsZGVyLnlvY3RvcHJvamVjdC5vcmcvdmFsa3lyaWUvIy9i
+dWlsZGVycy8zOC9idWlsZHMvMjQ2DQo+IA0KPiBDYW4geW91IHVwZGF0ZSB0aGUgUkVBRE1FIGFu
+ZCBkbyBvdGhlciB0d2Vha3MgaWYgeW91IGhhdmUgYW55IGluIG1pbmQ/DQo+IA0KU3VyZSwgSSds
+bCBzZW5kIGEgcGF0Y2ggZm9yIHRoZSBSRUFETUUNCg0KRGFuaWVsDQoNCj4gQWxleA0KDQo=
