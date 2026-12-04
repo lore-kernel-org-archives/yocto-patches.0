@@ -1,125 +1,167 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8341.1796392067035782930
+Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10292.1796396760368584397
  for <yocto-patches@lists.yoctoproject.org>;
- Fri, 04 Dec 2026 05:47:47 -0800
+ Fri, 04 Dec 2026 07:06:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=D1cd2pg0;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.168.131, mailfrom: wenwfu@qualcomm.com)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BI5In3691971;
-	Fri, 4 Dec 2026 13:47:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=LeCVlPJi9QKghLWCXuS4bTPcS8mxWMFi85B
-	WJQsleIU=; b=D1cd2pg05XDtJ4A5OlLZf6nQBm9B93WW9ARMg7qzouBWhZYGDmi
-	JqE5TQVNxrz/v4sSPYaNFEKZIGrhC9BlKB/L3T5eTra3XSdLUZBrRsCDD0MBhlV8
-	srLNCUX/bFKadlhYci6BI4xhpiLwXPmsI73359guWZ6A4NcTpJoXzFovd2G4ibac
-	Bd9EvomRXGg6iItdDoVsfvtzhp/JINjIylnlPBsxPVedQb+XAJGEXJIt8nNF1vFJ
-	sjjTKgBCOP8+wuD2g2axFP0NeDlxoGopZDz9AXVDfKIf3XYAqDsW3zrj90IzrHAs
-	jxvg/qVCPXqeuS4x/HbmXYNpeh38D0GnX6Q==
-Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qsgj1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 13:47:38 +0000 (GMT)
-Received: from pps.filterd (aptaippmta01.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4DlaFD1033470;
-	Fri, 4 Dec 2026 13:47:36 GMT
-Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B4DlaTQ1033463
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 13:47:36 +0000 (GMT)
-Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
-	id 1A85A3F2; Fri,  4 Dec 2026 21:47:36 +0800 (CST)
-From: Wenwen Fu <wenwfu@qti.qualcomm.com>
-To: yocto-patches@lists.yoctoproject.org
-Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>, Chen Qi <chenqi_hycx@cetc.com.cn>
-Subject: [meta-selinux] [wrynose] [PATCH] selinux-scripts: retain successful boot oneshots
-Date: Fri,  4 Dec 2026 21:47:34 +0800
-Message-ID: <20261204134734.1807361-1-wenwfu@qti.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=sPUZcjya;
+ spf=pass (domain: gmail.com, ip: 209.85.217.51, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d2d18f1bf5so667934137.0
+        for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 07:06:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796396759; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NHBHRT4sZzcFwdk76TjhbD4o7XIiSQgbwcSXgZVwHuTBXR1+TquqSm/Vr/BrWj4iYj
+         YKNtycc/WEzqqnut0/ZbA7b4qECeBdN9KV67Ze0oePpDOoPujc0ThVvWWL7fkGtvOIbP
+         ZUap2AFYoQFYHp1cnQAPUHp99FBay2yCc8FgOU7Nqt+MiC3QZbQR7r5AsssZAWtzvM0C
+         /FHTHMHLFrVmzcdSGcQ78ukJsAxv9TFeCDy5FpCeL/H1wE+s9Hx6q5CGCT0K9G481xR3
+         rtRsOQ4q+9WWmn7QZUr0vj349lK3ke77cxRRHgot+MORXVfLbkqb6N8aCNhUPb8GZdda
+         M4vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=fMBbXDNqL8/DNcODqu1lyg4vGgPQzBlcwzGV1HszSRI=;
+        fh=28JQhdK5h5mLF5DLv2fLR8YFHEF0yTvH5opUNnJ6Zzo=;
+        b=HpwAvpu8zvX3UQPAMoPqd0l5NMHFpEKEKuLJ5elYoAACXde65SEgIKmNqg074MrYjX
+         0ccMZkIkf2HFfT14IfKBBRRHWYvHeHnMAojo58A4VbSiNem77Bb8/WRR6mhet+sGD9Xf
+         VfnIZyPUVGxf2de0bvPD0WNCzyYhc4ja54Qt4Hye421OY+swP8ZJiBrPTtjs+TUBChbT
+         G2JEKyydVijuQvhzaL5nlr13JUZ5g22Ff0d7XPyVdJoB+nGBGsL3cCScUU2hdv3vdUuK
+         cPqcuKAM2+JGALBKwsigBAupbzc05FdCess0GF5r7bPwhedi+67kQbwl+Ig5iTLpSO4w
+         OSYA==;
+        darn=lists.yoctoproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796396759; x=1797001559; darn=lists.yoctoproject.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fMBbXDNqL8/DNcODqu1lyg4vGgPQzBlcwzGV1HszSRI=;
+        b=sPUZcjya53Ih3tuB+DhT42lEOcR8zfXjTh2TdqH/UE6eGGupUIFz1kCZWiIRIguvbd
+         PO/k0vfuBaxOWw/Gtj44KzKMxRJNkJKjxgPzd0TV5UCEDmR2KF8MDM9TRada63z+izg8
+         MxyDqQNrqaRyA9QvZfz9PKm7zxR6bSHzaqUy01B/jn1yvsCCcXslfBLEyVpo9CMVgPjJ
+         RnxaNX6RasALho8XIY437tOaLH9+7a+kwi/GuQmdIj4dGiaZ+FOc42fWpiLYQaLEWUKK
+         6emiUYDA7hdmn59vaSDy15EJS2qhUleoRHI16bgHnFh6ETq3ygBGM7hAZORKXNn7h+EZ
+         I/Qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796396759; x=1797001559;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fMBbXDNqL8/DNcODqu1lyg4vGgPQzBlcwzGV1HszSRI=;
+        b=AT709KHErUgmNJ0QAa3AG9msP48R3iTSoYlA5J57QDfirA3HxT4rB+MS8SfMHg9j/7
+         EsqNWwDobIFOFDiTJIXH+MKTSK4dW7MNpbTKQWNagFuaoLJ9meQ5dUEJkY0xpkY4QtDR
+         HLovdLvLtKhjfiCsV8Hn2rBk9AsmwOV27+xHWUuKLO+Jwlhi2y4VSVAgJkFjtBxImpnQ
+         IAAWnhj4ur1mMaA3d0iya84ilEJJckxRc+q+lNaRMM/ACc8a8+iG58PNwcku011rLr1o
+         CGEsLZ6iH8WlXJnxajpR70oj6LL3uWmnmWtZJaLwyt8NX3FAJGiXJqpc9e+yUFdeWwr/
+         wACQ==
+X-Gm-Message-State: APuU4Z8XS7TjWBNJRHU1sG947BHOv4zkAl9VrBRfcuF2eGUgucH04WNs
+	/PyHlYMOFijteUBvNSZvxvh28mx/dGJGkzCjyUC5eL1FAFhZrS28vK4gT+Vg9AsMs+Qmsp9dyLG
+	UsN30PKuN0I0C0R2dDdkT98q1pzUSzL8=
+X-Gm-Gg: AZFdTZePr9825XhwEgbULuchul1p7F4Om5V7z2tferompZjzeUfud/DLDwmDC7BzYBO
+	ghn8M9E96xns3g2SwghPkjk2GbBsfm5XuA5Pnt2Cww2vjyNs+QrBD0kVzjCwVTHVcVOk7537QqN
+	fT39ec9JkzasVrgx0WCxFUPaEBntfiDWwVYZJqHwUlsq0Wk8lN0xPseEBZ2wK667Qf822SUcVBX
+	WWKwyy81Xjc9m7tL7AHiOJruJd7wmcJwvKOeL9otJJNn9ZBrcDm1x8s3NRYKLoUDIvy6THWru4V
+	V3stagKPTf0svI69TunaMMJbOu2enk6awWYZ5ByiUztVNnVoTSqdWr92DSuKo1qKQIURgH0AUBa
+	Wmvx/Z30GJMjWRa5YMpzYM+yx5/F/U3uHb2603KGz3w059wCJioxpaXjNK0sFQF2gujF+a3Y=
+X-Received: by 2002:a05:6102:509f:b0:7d2:cbb5:71fe with SMTP id
+ ada2fe7eead31-7daec868eb9mr1847288137.29.1796396759334; Fri, 04 Dec 2026
+ 07:05:59 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=Ne9zRGD4 c=1 sm=1 tr=0 ts=6b12c47a cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8 a=l1Qx80aHAAAA:8
- a=vuWC69gRFTnaZK3v1c8A:9 a=WgdIQCTgsCNV9betECkp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX2gV6ooMoHaE0
- 2Vvfr2gnJzg2IikZbPLM71UNCNeLsy5KKAmDBLyPh/AObepQE1BulrzNAPgG3F8qQw8D7r5lUyN
- TNJGYtCARVK6jGg7DDgSpcJzjyB03gyEzqOyn+oLdVVKzLNptnU+Ys2kDnGqGtn4XIP9FHI3eOo
- eAojmIu90N7yq2yXU2Na+FWvIQXtjNQZTU6Ghntzz1VxLFuZ5VYV/t5ILf6yWMQWqBy17gAiSDC
- KMkniKv1Z/dDlBa6Qms97ZdjklN430VoJDCPd1w0jVdetNuiGoB30eRbtHA3x5A+K8m9Hy0jVRu
- WZP376w/uvreN1OXzQzKlQ0wy/h3gALkYksXXeuG8ZY0C5hkHxTXE5UlhtMjenl6XdpA+6n1q42
- V9esqfcYWHXQnirkTTTuoOYNhjMwcRy20WQcJ5nOqtsM0Oc+RnBj81eUVWseuiUtt/LAxFCJRn7
- X0HrXtcJsos7jYlLDKA==
-X-Proofpoint-ORIG-GUID: lXLqJe7stvHLWhaYRl-E2ivGnIHnhRVN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfXzK2PTsovnR0v
- ILSzW6X9x9oIq5ounSYvGMJig+GVHplt8HUaqA0Px7WXLv+eU82OqQNXcv/cd0qZCkTmTZOzNsW
- cR7gVHrquVpFZs5KAgojJoyY3B5JtA8=
-X-Proofpoint-GUID: lXLqJe7stvHLWhaYRl-E2ivGnIHnhRVN
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 phishscore=0 lowpriorityscore=0
- impostorscore=0 suspectscore=0 malwarescore=0 clxscore=1011 adultscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040054
+References: <20261204132936.2912116-1-daniel.turull@ericsson.com>
+In-Reply-To: <20261204132936.2912116-1-daniel.turull@ericsson.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Fri, 4 Dec 2026 16:05:48 +0100
+X-Gm-Features: Aa3M54pEHj1aS5h4Nj07g6Nc0EcBaQ6uCeT-GG7TDODF3F65wjqMMZwFn9k_McM
+Message-ID: <CANNYZj-1TrWqRHwxfTAY8eR6=xQC-UQ7MxLVzMMbWNQ3z1w1mQ@mail.gmail.com>
+Subject: Re: [AUH][PATCH] README: add testing section
+To: daniel.turull@ericsson.com
+Cc: yocto-patches@lists.yoctoproject.org
+Content-Type: multipart/alternative; boundary="000000000000b74c300661d0365c"
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 13:47:53 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5675
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 15:06:06 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5676
 
-The selinux-autorelabel and selinux-labeldev services are boot-time
-oneshots wanted by sysinit.target. Without RemainAfterExit, they return
-to inactive after a successful run. If sysinit.target is still pending,
-a later start transaction requiring it can enqueue these dependencies
-again, rerunning work already completed during the same boot. Repeated
-starts can hit the service start limit even when the scripts exit with
-zero.
+--000000000000b74c300661d0365c
+Content-Type: text/plain; charset="UTF-8"
 
-Set RemainAfterExit=yes for both services so successful completion is
-kept as active (exited), preventing later start requests from rerunning
-the scripts. Explicit restarts still run them again.
+Applied and pushed.
 
-Assisted-by: Codex:GPT-6
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
-Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
-(cherry picked from commit 2765bc2c79dd232a41b48eb42a3793a311e638a1)
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
----
- .../selinux-autorelabel/selinux-autorelabel.service              | 1 +
- .../selinux-scripts/selinux-labeldev/selinux-labeldev.service    | 1 +
- 2 files changed, 2 insertions(+)
+Alex
 
-diff --git a/recipes-security/selinux-scripts/selinux-autorelabel/selinux-autorelabel.service b/recipes-security/selinux-scripts/selinux-autorelabel/selinux-autorelabel.service
-index 3c2a576..54dd844 100644
---- a/recipes-security/selinux-scripts/selinux-autorelabel/selinux-autorelabel.service
-+++ b/recipes-security/selinux-scripts/selinux-autorelabel/selinux-autorelabel.service
-@@ -5,6 +5,7 @@ Before=sysinit.target
- 
- [Service]
- Type=oneshot
-+RemainAfterExit=yes
- ExecStart=/usr/bin/selinux-autorelabel.sh
- 
- [Install]
-diff --git a/recipes-security/selinux-scripts/selinux-labeldev/selinux-labeldev.service b/recipes-security/selinux-scripts/selinux-labeldev/selinux-labeldev.service
-index 96142a3..3f061ad 100644
---- a/recipes-security/selinux-scripts/selinux-labeldev/selinux-labeldev.service
-+++ b/recipes-security/selinux-scripts/selinux-labeldev/selinux-labeldev.service
-@@ -5,6 +5,7 @@ Before=sysinit.target
- 
- [Service]
- Type=oneshot
-+RemainAfterExit=yes
- ExecStart=/usr/bin/selinux-labeldev.sh
- 
- [Install]
--- 
-2.43.0
+On Fri, 4 Dec 2026 at 14:29, <daniel.turull@ericsson.com> wrote:
 
+> From: Daniel Turull <daniel.turull@ericsson.com>
+>
+> Add section with the command to show how to run test
+>
+> Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+> ---
+>  README | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/README b/README
+> index f94c733..c2a2554 100644
+> --- a/README
+> +++ b/README
+> @@ -100,6 +100,14 @@ job; the "weeklyjob.sh" file distributed with this
+> project is the basis
+>  of a script you can call from a cron job and also provides an example
+>  crontab line.
+>
+> +Testing
+> +-------
+> +
+> +Unit tests live in the tests/ directory. To run them from the top of the
+> +tree:
+> +
+> +  $ python3 -m unittest discover -s tests -v
+> +
+>  Maintenance
+>  -----------
+>
+>
+
+--000000000000b74c300661d0365c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Applied and pushed.</div><div><br></div><div>Alex</di=
+v></div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"lt=
+r" class=3D"gmail_attr">On Fri, 4 Dec 2026 at 14:29, &lt;<a href=3D"mailto:=
+daniel.turull@ericsson.com">daniel.turull@ericsson.com</a>&gt; wrote:<br></=
+div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bor=
+der-left:1px solid rgb(204,204,204);padding-left:1ex">From: Daniel Turull &=
+lt;<a href=3D"mailto:daniel.turull@ericsson.com" target=3D"_blank">daniel.t=
+urull@ericsson.com</a>&gt;<br>
+<br>
+Add section with the command to show how to run test<br>
+<br>
+Signed-off-by: Daniel Turull &lt;<a href=3D"mailto:daniel.turull@ericsson.c=
+om" target=3D"_blank">daniel.turull@ericsson.com</a>&gt;<br>
+---<br>
+=C2=A0README | 8 ++++++++<br>
+=C2=A01 file changed, 8 insertions(+)<br>
+<br>
+diff --git a/README b/README<br>
+index f94c733..c2a2554 100644<br>
+--- a/README<br>
++++ b/README<br>
+@@ -100,6 +100,14 @@ job; the &quot;weeklyjob.sh&quot; file distributed wit=
+h this project is the basis<br>
+=C2=A0of a script you can call from a cron job and also provides an example=
+<br>
+=C2=A0crontab line.<br>
+<br>
++Testing<br>
++-------<br>
++<br>
++Unit tests live in the tests/ directory. To run them from the top of the<b=
+r>
++tree:<br>
++<br>
++=C2=A0 $ python3 -m unittest discover -s tests -v<br>
++<br>
+=C2=A0Maintenance<br>
+=C2=A0-----------<br>
+<br>
+</blockquote></div>
+
+--000000000000b74c300661d0365c--
