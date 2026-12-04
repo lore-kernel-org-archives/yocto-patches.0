@@ -1,138 +1,118 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.9])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5244.1796380554259185178
+Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7984.1796390988947081181
  for <yocto-patches@lists.yoctoproject.org>;
- Fri, 04 Dec 2026 02:35:54 -0800
+ Fri, 04 Dec 2026 05:29:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@ericsson.com header.s=selector2 header.b=ImsUS5jB;
- spf=pass (domain: ericsson.com, ip: 52.101.65.9, mailfrom: daniel.turull@ericsson.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@ericsson.com header.s=selector2 header.b=Ll8ezGHH;
+ spf=pass (domain: ericsson.com, ip: 52.101.66.42, mailfrom: edaturu@ericsson.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ld6mAPIbCPkyZIyQYXMw0fLBYLia4hRpM553T0IpfDRQPdJwBfbRDZrMxn/DBCrxGsZKFYii2FwuVmpFy6ajQPDzpp+VNAtUHrdAB0HEO3VgYdhe/LxY/DreSkadzDTYmJl8q6CEmo1jL6xxMy7AQaxpH0gBIihTV1zU6G6cH9g9ixJb0JFyFWsgZimN/DkDz6PnhN4oAFnNICjEYP6aZ9C/qbmPQ93BnfUMTWfrFZ88tyCor/2bZemUPg3FrnjUq/u3Q9kLDKFacDSAQ0fpPNlzFQAjkaqh9lXWQdcM8Vqgl1oDBSzNC313aU/wQaw90Q0SmjZ2zjV4QJoattCQQw==
+ b=zLDFhj/Pi1Y1tSD3QmTE1ElkF627YXmBG4N4QiwvB7Z2uzy5lW7ck3hz5ubXnGsbxBTReNCh1UcuzLEx+K/m8WkzPuaMfkfQL365oNlSCJr9ct+extCn49x+5VE8DSclTalgwOMbejtBz/qXeZLGsw7WfP3ENNcO2cL9kd7TAwtzQSrrqoP6ZkTNLlvKcH4uKiieibWn9TjMtYKPb31sGY5pf0NT2NKY+6RGv5kvOvgK/jGMzu5zjj7kVSpHj2iJhznpk5GECEpquoPKt4CFcU/i4m5FEoSsMJIljZmAwGoaa2gL8Vk2xOzLrzAUMt/JKVXQ9poE9rzqQrRCk3D38w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ulg4kyKZQ9P5pJ6+6CBbmRyUXDBxlVWa7DNcF0BD/jQ=;
- b=Kz5NHoFJvmYLuvroYcjJbfBL9SakHSv0c/Uy1sSUqYLhG9ERAkuT6IrQVlH+4AWyR1n2VaTV7GC6OUnSR3cLCQjDFtkH2lLg6MV8FbmotKjGJclbo8Rdvkffd2O47CoNWrIsj6E+WWwMQ2vmQiHlMReturnSyBf/jadR9pe0c55n+F75F3IBnwQ3orHjEPqSiS5FwGVimCDXTWJ/lDMOa0khfc/6djNbxaCluObQ/j0RVzn1V7hwYo0HWPazJKMrQ4U91+a9oYzRFk+lKo6MPcsWK44pRvFMgOgkHjS6A2uQScLORr6oH2MVVo7tqeNtvxiTowmpFYbeD8PiLcWlJg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=ericsson.com; dmarc=pass action=none header.from=ericsson.com;
- dkim=pass header.d=ericsson.com; arc=none
+ bh=1D7vmr5GoTC2lKaEg+eYbVzoLMVuMUIg8UVrcbMSSQc=;
+ b=zL98w4GSKU8sH0diAulzvka94+e2ptn3sepX90d9kbKTLQJml8IJfvoVp1Vw5Ntx7Gmto9Ze6XNfGcqZ90B29L2HYdO0lF6U1OXGspxTZPN7hn/mnmPA+7f3cDl+UO7PfosaGPAucBnvAS7YpVnGbblqnoDE0DX2JA0Ee+apS+uzjpqI/MU0bhtt8Gbe2cGa71jvtYmhf0P4VqGRqm76lw5BhfrxS+Gr7B+uHjoKuempGX3X0vdXx520Menyu9tKDR7vmUE+0SerbsAWPCbaIld1G86X5Do9LwSOmDLZYdXGjLQ10fMWvVoiPIC2FhK3Rj90BMonUjpBQcgaQpbslA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 192.176.1.74) smtp.rcpttodomain=gmail.com smtp.mailfrom=ericsson.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=ericsson.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ericsson.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ulg4kyKZQ9P5pJ6+6CBbmRyUXDBxlVWa7DNcF0BD/jQ=;
- b=ImsUS5jBDVVf8bVDBPEhNxTbE39et/uq8apog8E/VjrIJ9tsSRQsDQWeed/rZ3u+c3UAxRLtDGO76id1a8yQV8UHnX0X3xw8NK/E3LYIUjO81SCtyHp7Y8peQ6jWCZhwbKiJOUwTXGAmoEnmuWy2BVzmTxc0vODkVGcP2Y1G1vDJv31BVLlheIl+PzPEIapZObJBWlA7+vDmp9P+zU4ViiwIvCLUVve2Fj30b7k4J2dBGL73AZSnrjEIzzqly/EXYSD5E9iA9xvGnmwsB5k7BWvHUJPwVT8joPc5gstwcY+JH1v+1f+i1qR3Na+RnGuBFPzEfv8P2CCFpY006kijWg==
-Received: from AM7PR07MB6437.eurprd07.prod.outlook.com (2603:10a6:20b:140::11)
- by DB9PR07MB9222.eurprd07.prod.outlook.com with HTTP via P2P; Fri, 4 Dec 2026
- 10:35:50 +0000
-Received: from AM7PR07MB6437.eurprd07.prod.outlook.com
- ([fe80::fb9c:237c:ec12:2db0]) by AM7PR07MB6437.eurprd07.prod.outlook.com
- ([fe80::fb9c:237c:ec12:2db0%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 10:35:50 +0000
-From: Daniel Turull <daniel.turull@ericsson.com>
-To: "alex.kanavin@gmail.com" <alex.kanavin@gmail.com>
-CC: "yocto-patches@lists.yoctoproject.org"
-	<yocto-patches@lists.yoctoproject.org>, "alex@linutronix.de"
-	<alex@linutronix.de>
-Subject: Re: [auh][PATCH v2 3/3] tests: add unit tests for modules/state.py
- and modules/statistics.py
-Thread-Topic: [auh][PATCH v2 3/3] tests: add unit tests for modules/state.py
- and modules/statistics.py
-Thread-Index: AQHdg2w3JtiZHrM7lkq9meamruGuxbdMnZAAgAAO8oCAAAMagA==
-Date: Fri, 4 Dec 2026 10:35:50 +0000
-Message-ID: <5b209b7f803ff924254ac3e9ff14e06321601ab2.camel@ericsson.com>
-References: <20261203212050.799982-1-alex@linutronix.de>
-	 <20261203212050.799982-3-alex@linutronix.de>
-	 <399d8bde717012d06b02a68d62bec2a88bfe34d5.camel@ericsson.com>
-	 <CANNYZj-TEe01r8q8d5d4tk++BAzaj5C+M8CuAZtmUXnLUbcsCg@mail.gmail.com>
-In-Reply-To: <CANNYZj-TEe01r8q8d5d4tk++BAzaj5C+M8CuAZtmUXnLUbcsCg@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=ericsson.com;
-x-ms-traffictypediagnostic: AM7PR07MB6437:EE_|DB9PR07MB9222:EE_
-x-ms-publictraffictype: Email
-client-request-id: bc20dab5-cd01-4ee8-8395-38ce6ff6e682
-request-id: d34c5c6b-d977-40ab-4d15-08df51f25db8
-x-ms-office365-filtering-correlation-id: d34c5c6b-d977-40ab-4d15-08df51f25db8
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|376014|22082099003|18002099003|38070700021|261026121527099003|10067099003|56012099006|261022075727099003|261022105027099003|261028144727099003|261026140227099003|4143699003|11063799006;
-x-microsoft-antispam-message-info: Yt40h8UoOpL+7skMIxzhbfslem4QQ3+VgTAsNPms+iKKHBzoOmyRXLHDG9U8xcvL/H8h3Kc9byIFoITxBFWhheJYAwPCkKkA86kUWwOlRogX+OlFDaFfO1C0+2bOEj10WF/ZS5PV0nBkHdDaTdLYT8NlfbjQqKuDh1EaQTweVfeKuY3cSyd6Lvs3X+hVnd/TEg8zHxFvHxS6Kn72n85SDWpcSksYsW/0doMGqfVOVjEQZlmh2Mw8FP0NIrCZmHSMOmEsxoIiAcDTcu0kTzfN0Ry/696hQm1e+RVT3TYst1OZH6ijTGw31eeKcLighvM3Vt3SJKtJny9YJZFFmquGuvVQOyFgnF6P5VlVHp9YLwMWEHW0NK3p+ml5Kty1/PAm41OCfVMF4eSf73hSeZ1vpi3raPqriO2rYcuHv/wWEiiUFAtwpF4+tmocZ9QOsGQM8nNoLtlkBj0rH1qP5TuhfzG2Rllk1eMvgn6expGy9BKiz692Cuh/mgAm/gTvgoVPYHAy0x/vtUVacWNOC6w2C0iIWMKQFKI6ixwFY0YzEDDgN5rzJQVEeGk1eARJP53LBHtbUmefIK+M3SqtIQTleMtI3dvid15zSYqMTyPYEj2tww4vBuLLmYsYu5cVCvVxZOVpea394kPj7WI/H9olGyaZJ+aQJvppVY2xX+SQd8c=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(22082099003)(18002099003)(38070700021)(261026121527099003)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?U0hDM1NkVlVKRUxQYXZaTStNeldDVFRwa3VPdzdJaldEVEJxZDY4Y083RHVh?=
- =?utf-8?B?V3NTaUlEWGMwbWdmREpzcVVwbE1ScElmOEc2RlZIbXYzcVVjNkp6T2s5ZXFC?=
- =?utf-8?B?WVRldllPNTBaOWh6cDlENWNGdDk5cmxGVmpuSUhXZndWbG1aL2lOaGFYUnlx?=
- =?utf-8?B?bk5nTDc1MjVTNTd2MkQwdzJyblFmYVRHYVpjb3Jrc3dyQ0VHN0VnZkltR2o4?=
- =?utf-8?B?YS9XTXVSdEJyeGJqd0NmTGxzcmdYa3plNkRnd2RRQTR6alBMak4zUitlZG5t?=
- =?utf-8?B?VnhqQnQzeVFnd3FocTdWd0RUNk1LUlU2bWRaMS8zN0l3N2JpWFZwWkExVTM1?=
- =?utf-8?B?U284a2tyblZFdXBiNStZZ2d0STExbC9tZ05iTlRjeGxBblBGZjRRZCt2NmJY?=
- =?utf-8?B?MVZ0RjZMWVJaSHNFYVFJQ3ZUYkJYVEtEODdYVFZlL1d0b2phK1A1a0NQdGNl?=
- =?utf-8?B?d2UzN2ZjSUNERVJUY3VDcEhGV0hFT0ZrQ05UU0lNZENVRVdpS0tHNkJadVg4?=
- =?utf-8?B?MlhsMkRrbDhoNUI1ZzVZd2hMUUthVTI5ZmR5THF3UWgvRjlVaU9mY2w0TmZu?=
- =?utf-8?B?a2tYOE12YXZmZGdSMEVyOHRGZUxaeTB4anRsSlJxZDA1dGJCUk5QbDJWUWNM?=
- =?utf-8?B?a0ErKzYxTytlU2lmY043dkc2ZlRIaEpEZ2Z1d1F4SjRiZytjRVJ0THU1djIv?=
- =?utf-8?B?V0ZEYlVna3hRa0pBc3B5ZHJKRlE5VmduemVMR1pIZ1Y2VUFydlk1SFpDVE9J?=
- =?utf-8?B?SWRWSlNPL2Z2RDg0dE9KeGMwT1E3RjZSN0MrdTVzVjNKYThERGVBZ1JHV3dy?=
- =?utf-8?B?SzlUMEthUHpsM0hnTUl0OUV3cTBDRnVOT0N3TDA4MWRWdDBjV2U0eVR2NW1E?=
- =?utf-8?B?MzhXZ3h2WWRJTEF2S09Qcm5kdU52emlXMGdTbUQwaCtLT3VuQUtGd0E0aVRU?=
- =?utf-8?B?TWdQVkJEYi81cGtOSXZldVpKTHluWEF4SmNWR2pWbk11UnFKekxoTW1MT01G?=
- =?utf-8?B?SVE4bDNXM05GSytEMURoUy9Xd25YTjJYamFaMFBubzdKcWMyWDJPMDU5Zkps?=
- =?utf-8?B?T1NrY3V1UUJsYjhFMTcwYngyejFVdjVnb1U3ZHc1RjBDZUkwWnczK0xKUWtv?=
- =?utf-8?B?VTI2OHRrZEhCQzZSa1ZUTzdBQUtYbzJEWmtLK0pZeWhzZDI3OTNsVVVjNXhQ?=
- =?utf-8?B?UnhLS2hRNC9QWmNqTTFzYllNRnhYQ2xjQ3d3TW1rNUVWZlZKQ1JFMU5kMFRX?=
- =?utf-8?B?dGI0azJHN3Q3Q1BPdXBKcmxoN2tlc1VBOE55L2RpNHZaVndwZFRGV2ZTVllm?=
- =?utf-8?B?aXpxUktzY2x1THl3ZjFEUE5TdjYyWG9uSjZkZGR6ZE5NeFB0T0pzcTZCZ0sx?=
- =?utf-8?B?RDVHUFVBaklnZ2Nmd1FSVUVkcXMxQzdDNnJYMDlSUHV2Uy9jTXV1OTcxUkRW?=
- =?utf-8?B?aHNIZFFMVWRQVk9kWDJKZ0xkWFdyN1NKVUtZUUYvSXA3S21iOVNBNFArNHdN?=
- =?utf-8?B?SFZ3K1pZbWRDRVQ4NDBpbWFIOWg1WXVPdHo4RGFnd1VCTTFaRUUwMlF3UDJX?=
- =?utf-8?B?VmQ3bHZJamY1QUFsRHRDR1gxNmRGdE9BNnp4YmZvM3VmMjRpSDFmTmNFSi9w?=
- =?utf-8?B?UEM1Rjc4NHJWQkFtWnFvM1R3b3JPVzNuYjkxUmxIRkthVGZLWURCZVdpQzly?=
- =?utf-8?B?Tm8vTlFTQ2lUZkNTeHRwbWFrWGF3ZzdVWm5RMXlHN0pCV09ZWEdlVTR5ZnRu?=
- =?utf-8?B?bTVnR3RyR2Z2TDVpazZHOGtwN3VPWXd0K3RndEtJSktoQ21id0ZNN1FSRFdG?=
- =?utf-8?B?QVhKYUlMYW5oUG5vbGFGMSs5Z3dJcVplWStGVjh3cnQ5RURiOWtoLzlOYVAw?=
- =?utf-8?B?LzREQkpvalo2aGtGSVdQT3d0MFU2YnQyM2FBMzN1Z3MycEo2RzZycW1Dcjg2?=
- =?utf-8?B?VlkvM0ViSmhWWlJFNFM0R1JyZGlNM0hxWFpWS005MG80NlpGNDlFV0NYNG9W?=
- =?utf-8?B?QkZtZS9oL0JieE5MZm5mTE9JYXlnWXZaWGhma2tZc0JIQ2lZS0VYd3Z0b1pk?=
- =?utf-8?B?TkZLaWx2OUtOSFdRUGxXODV0SWFrWFpVaGlOYWlvTVVDeVVESXJGVFkyV3BU?=
- =?utf-8?B?N0dMcDVFQzB0aWxqdWlMaEdvRGk2QjE5Um9uell2UGt0eFZUd2J3S3lzb2gw?=
- =?utf-8?B?elN3d2pHTzU3SlZzRDBUeUl2ZUFZZWR4QnJiWVFzQkVBZS8weWxERHJ6SDNK?=
- =?utf-8?B?NnVvNDB4Z3o3RlpYTktYTGluT2V3Q0tNRjFZeWpmekhyOTFpbUV2UWNqM1Zm?=
- =?utf-8?B?akZNbmxyOFZjMEM0SEQyZHA2K3BReFhya256aWNub2ZFRWNGZWpCU1FyRjBl?=
- =?utf-8?Q?znYzfTctCLvA86xJYA3tvMKqra8n+OjmNkldVc9OtEr0e?=
-x-ms-exchange-antispam-messagedata-1: d9GuzQ8Cs9BZvI+SSPweBi6AGIDNmpJiPgk=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <27AA059A3A94164098BC12C58EB704AA@eurprd07.prod.outlook.com>
-Content-Transfer-Encoding: base64
+ bh=1D7vmr5GoTC2lKaEg+eYbVzoLMVuMUIg8UVrcbMSSQc=;
+ b=Ll8ezGHHGuy/352riscflMroLviseBI5l6bIm9dKSrmHTrwu+k7uz5nB07P9aJpBUPbsguzJ0oPD2siOXvjHFEL61A7RtoELJI4hU+h/21Arc/0DaET9rVMdlzzHvpKmZGwNdrBeXqlrTVtOxs+GzmXtvCQumLHg8Up0dyjE/oiWL4OJ0maiTNWF350kZF6nHCaNaLSyHjFytX9EFYQSK3GTxpZblAqG2gc1wTyFlYrW6xtbPspJUJJ3FY30KSrOc/eR4l6uGgL8sZfRNfwuQLenDAgfhPIgYQW8bas5hzD2tbOllRbZ8uospVYdoZa74L+QETpfJq1tGJuaKy6KSg==
+Received: from DU2PR04CA0325.eurprd04.prod.outlook.com (2603:10a6:10:2b5::30)
+ by VI0PR07MB12126.eurprd07.prod.outlook.com (2603:10a6:800:30f::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 13:29:43 +0000
+Received: from DU2PEPF00028D0E.eurprd03.prod.outlook.com
+ (2603:10a6:10:2b5:cafe::48) by DU2PR04CA0325.outlook.office365.com
+ (2603:10a6:10:2b5::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 13:29:43 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 192.176.1.74) smtp.mailfrom=ericsson.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ericsson.com;
+Received-SPF: Pass (protection.outlook.com: domain of ericsson.com designates
+ 192.176.1.74 as permitted sender) receiver=protection.outlook.com;
+ client-ip=192.176.1.74; helo=oa.msg.ericsson.com; pr=C
+Received: from oa.msg.ericsson.com (192.176.1.74) by
+ DU2PEPF00028D0E.mail.protection.outlook.com (10.167.242.22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:29:43 +0000
+Received: from seroius18814.sero.gic.ericsson.se (153.88.142.248) by
+ smtp-central.internal.ericsson.com (100.87.178.61) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 14:29:43 +0100
+Received: from seroius08462.sero.gic.ericsson.se (seroius08462.sero.gic.ericsson.se [10.63.237.245])
+	by seroius18814.sero.gic.ericsson.se (Postfix) with ESMTP id 9D9514020B44;
+	Fri,  4 Dec 2026 14:29:42 +0100 (CET)
+Received: by seroius08462.sero.gic.ericsson.se (Postfix, from userid 160155)
+	id 6D435700CF2E; Fri,  4 Dec 2026 14:29:42 +0100 (CET)
+From: <daniel.turull@ericsson.com>
+To: <yocto-patches@lists.yoctoproject.org>
+CC: <alex.kanavin@gmail.com>, Daniel Turull <daniel.turull@ericsson.com>
+Subject: [AUH][PATCH] README: add testing section
+Date: Fri, 4 Dec 2026 14:29:36 +0100
+Message-ID: <20261204132936.2912116-1-daniel.turull@ericsson.com>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: edaturu@ericsson.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D0E:EE_|VI0PR07MB12126:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4cf20e57-008e-4869-1e2c-08df520aa840
+X-SMTP-Server: smtp-central.internal.ericsson.com
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|11063799006;
+X-Microsoft-Antispam-Message-Info: MZuNGy9nr50kn02tLUSzxkGZiHQyI7lX1FjXxsCk+fwnFk3LKNvF5dBsktDBmAaQKc6/KJMww+/tLi8TIsjuL80N2Ld2eMd5VgDiyiaVc/kzPsy7uTUFTBNS2aVdEYY9h07a+yxXzb1qB3m3a3SAVp7GwIz2nhrnlDjRLyjDUDyQ7GHq0VIUGilJI1uKl0PJhV6BhnK2VfHSJZTKjJC8Vb0e4h9ePR5ET/CJHc5Dxx9mlskRk2yXO6qLlXf5dlP7SGgWWUrhLYFu8VEQNHY2JX/3ok9BKR2SMQpC5J9mW41rqQvGcQRaF41h51tz5OGhJRygliifV40jf61NGKe+3GRgkXK97IN3oDNNlcBBX4ChR3YMG398rCRLX3I6Ekh780pZqvpDN8G95oux6ttOhM5VObOA/9kRZ0E17JpozxY65lo9RLxB0ldMeXIiMfHHNrLCkdoTGOetdQtFTekwrONKyQxGq9cdXOLJMj/hOkVooBZvBlDW/MMtdZ97QHqVpyWmUwldiLxwA1LoggpdFS9ejpvrfVYBSzDq5c8+PjGo85S+Vv2D707CXCllKF/X9IwEhIP8hf+/z/VflZfvK4dJxa2e0v/YjWR4wTZnYnFa7FjErbWWI/SoF7Z47JnWXDhuUdx6YNYO39N3s41YtxhtRa5wz4lis7VYxmvyyGZu+R7pcuPKDTQjJn5sXyDAQ+C2AFTvIDFoy7JQl4A1dw==
+X-Forefront-Antispam-Report: CIP:192.176.1.74;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:oa.msg.ericsson.com;PTR:office365.se.ericsson.net;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: KqSP1PqVNOK/W15fF55DL4swFwulN0FuXNzZl9QgtZZ8fNLFa0USENH1NxatclLmv0d8bQ8A11CP/diZv+s0WFE/bIn0bm2cleYQvM6PN4ubhe5So7KdTEsf6cAcg2WFYOvtsR17+4npqT3FNvpXu/Mfd1F4p91xoSr+eu/8j7MN7Mqqq3Jv4K4wNeIlJ5H3LLtUhGaSB0ZlFil2eRlmGhlwaJ6P+f1I3AFstXyhZ5b18jPHImCqp4kRHr02y32S0QRRyrLDH7uTLC4zcE6+Q6jZ6ULJySPKDQkCo7mZB8dcR+IR83Q9vxnZ+Lgcy8Uq11yqIU5y12OgkQRWz1oKGIIFWdCEZJUuGRrVt+e4WIqpCK07J1qRWE8sn6JDNPf9W9WE3N1EJaeSEiM1FkGwDuioJSl89YGFX7PBHPegGDRv8XunFkBu/t+6KG+LMKC9
 X-OriginatorOrg: ericsson.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AM7PR07MB6437.eurprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d34c5c6b-d977-40ab-4d15-08df51f25db8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 10:35:50.6022
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:29:43.4996
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 92e84ceb-fbfd-47ab-be52-080c6b87953f
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 4YobGIBAEHfyRl3i6JDayJOY/9/k07otE5TKpMnVkAJLD+ZEAGqAX6aVRxfDeLplTWMDfKxKnZ6+WgT+kUPME+IuhJ+OG+oP7euq2n3+rcE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR07MB9222
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4cf20e57-008e-4869-1e2c-08df520aa840
+X-MS-Exchange-CrossTenant-Id: 92e84ceb-fbfd-47ab-be52-080c6b87953f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=92e84ceb-fbfd-47ab-be52-080c6b87953f;Ip=[192.176.1.74];Helo=[oa.msg.ericsson.com]
+X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D0E.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR07MB12126
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 10:35:57 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5673
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 04 Dec 2026 13:29:53 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5674
+Content-Type: text/plain; charset="utf-8"
 
-T24gRnJpLCAyMDI2LTEyLTA0IGF0IDExOjI0ICswMTAwLCBBbGV4YW5kZXIgS2FuYXZpbiB3cm90
-ZToNCj4gT24gRnJpLCA0IERlYyAyMDI2IGF0IDEwOjMxLCBEYW5pZWwgVHVydWxsIDxkYW5pZWwu
-dHVydWxsQGVyaWNzc29uLmNvbT4gd3JvdGU6DQo+ID4gSSBoYXZlIHRlc3RlZCB0aGUgd2hvbGUg
-c2VyaWVzIGFuZCBpdCB3b3JrcyB3ZWxsLiBTaG91bGQgd2UgdXBkYXRlIHRoZSBSRUFETUUgdG8N
-Cj4gPiBpbmNsdWRlIHRoZSB0ZXN0IHNlY3Rpb24gaG93IHRvIHJ1biB0aGUgdGVzdHM/DQo+ID4g
-DQo+ID4gQWxzbyBJIGRvbid0IGtub3cgaWYgaXQgaXMgYW4gaXNzdWUgdG8gaGF2ZSB0aGUgY29t
-bWl0IG1lc3NhZ2VzIHdpdGggYSB3cmFwcGluZw0KPiA+IG9mIDEwMCBjaGFyYWN0ZXJzLg0KPiA+
-IA0KPiANCj4gVGhhbmtzISBJIHB1c2hlZCB0aGVzZSB0byBtYXN0ZXIsIHNvIHRoZXJlIGNhbiBi
-ZSBhIHByb2R1Y3Rpb24tZ3JhZGUgcnVuIHRvIHJlLXBvcHVsYXRlIHRoZSBzdGF0ZSAodGhlcmUg
-d2lsbCBiZSBhIHBhdGNoYm9tYiBpbiBvZS1jb3JlIGxpc3QgaWYgZXZlcnl0aGluZyBnb2VzIHdl
-bGwpOg0KPiBodHRwczovL2F1dG9idWlsZGVyLnlvY3RvcHJvamVjdC5vcmcvdmFsa3lyaWUvIy9i
-dWlsZGVycy8zOC9idWlsZHMvMjQ2DQo+IA0KPiBDYW4geW91IHVwZGF0ZSB0aGUgUkVBRE1FIGFu
-ZCBkbyBvdGhlciB0d2Vha3MgaWYgeW91IGhhdmUgYW55IGluIG1pbmQ/DQo+IA0KU3VyZSwgSSds
-bCBzZW5kIGEgcGF0Y2ggZm9yIHRoZSBSRUFETUUNCg0KRGFuaWVsDQoNCj4gQWxleA0KDQo=
+From: Daniel Turull <daniel.turull@ericsson.com>
+
+Add section with the command to show how to run test
+
+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+---
+ README | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/README b/README
+index f94c733..c2a2554 100644
+--- a/README
++++ b/README
+@@ -100,6 +100,14 @@ job; the "weeklyjob.sh" file distributed with this pro=
+ject is the basis
+ of a script you can call from a cron job and also provides an example
+ crontab line.
+=20
++Testing
++-------
++
++Unit tests live in the tests/ directory. To run them from the top of the
++tree:
++
++  $ python3 -m unittest discover -s tests -v
++
+ Maintenance
+ -----------
+=20
