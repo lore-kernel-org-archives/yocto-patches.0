@@ -1,269 +1,168 @@
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11041.1796732907745060225
+Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.64])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12329.1796737707952970819
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 08 Dec 2026 04:28:27 -0800
+ Tue, 08 Dec 2026 05:48:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=loBOWlGg;
- spf=pass (domain: gmail.com, ip: 209.85.219.43, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9213f004a14so62939326d6.3
-        for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 04:28:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796732907; x=1797337707; darn=lists.yoctoproject.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cZFH0eqG7H5dfcMrh0XuxTCilX3653VuhfcFXkps1Oc=;
-        b=loBOWlGguKKS0Yb0v1pPG/mYOwExxTSALkSjKQoAbAhY8oBW0VGcRlicO4P/+etwu4
-         h3FbHw2akmASlUlAgl+wbnoI2/+v0HWyALgIHlFOS/24Ns2bB51jRA9OJGBA/3WjjctF
-         qrkcESEIbvRHS6Gxqy9qUDnFcwM8dr/mySyWd+GR0hAq0yAohgUtI73V2xcnL30KFp09
-         nbVmlkoveE315OkV2MBHOu3tdTehq6cuCFq/y1YmQjK9eTThww52mvnBcv6GNDBP6CWV
-         1zb1V1gtHbVeP6fRlzzTiAbS1bKJe3E+iEgL0o0XPPUQGAHVK3J/A4mPfqqUnB0Lb9fW
-         1D+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796732907; x=1797337707;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cZFH0eqG7H5dfcMrh0XuxTCilX3653VuhfcFXkps1Oc=;
-        b=pTNXFLXBCmgH1nedpM2zikSLbjK+KQQmq4JawtgBNWQTIGHaUp9rPSQuJuLfUNcLlY
-         uBhuB1QYYUPLy2JPzrFhugxb/TI+YsOuQVCEONzEB/Cx0Iu8XUjV/qRUhxXYgZBXAqdx
-         8KvAyRJMwCfN6vukyaLAAow3VRJ2xGwgIUzEh21VdSsa83Z6LhPlrro8px2Pc3YLfWC0
-         c8sGTtYkqRMqgBwJA78IV0SorH2s24S7kDFnEcThpSxxIgJy5p8WnGPohr2/3r4SEya9
-         9Endpbc7RU6ZW+52uOnBZPdDq8obGMJ8bivJQ028bZJ8xg4dbjK2md4hmFjcGRUlSVm2
-         +WiA==
-X-Gm-Message-State: AB4q+uGQkuw32fKNS31AvI/i+/O7SW8PNwYTiW7K696e5/hc3be8pZMd
-	lXiof4l7pQcnNgxkVnGOTMNk/qBStFc5buurlJSXMbB9WNfYMB0qVnZIZ6NbOg==
-X-Gm-Gg: AZFdTZfUyWDlFaVrwo+9ISG+FKsM0tjz/62/JFyFSfA4lFdSbVdiCXOHAmalbU8MPwc
-	55Jh7/eZpET0q5gEX4+Gf+UM/Wepcev65/UktAO/7Rw7sZtBmNqa5p7uRyJsIHEnEz0T7KDIBuF
-	n/lWEPRPHd3mHueBAPJvg58UyUEesp+G9Nm7DJX0Xn46QtqFOvPxhM8/pk4A+u0F19triD2qzFt
-	zjLT9nUmuu20K1VYzQqjg/RH32kMUemfdvV6O5uNsDaaCSRAyQIhyPwYMerHVG8Pvr1vHX74bFI
-	y1PnB5HS7JJOTaYktvldUuvElOuazOc2Q2rCA+cj9DrS8u99YmfS3jojNT8dOZe6Xm+0VEB7Esx
-	0x4p5nwdCaPgu3ASUwUiDwn/87+cp7w7oFEM6v2FsW2AMDb8S0bbiqxWD5F0m4XWmKedpk1yg53
-	XNkOHG7p/47FmG/+2ZvWYbBlrgS1f63s4998y2v/fU7LpLVBUcrRCH1Y0ekwaaFRXxr/Ba8qLOo
-	t77LJyzROACMxmhpzbEJKMLwHagE7jzTNof8dzcStHn2sNA7fLZTv4jzSrM7SpzmyieRbY0jEUW
-	1S3xYLLtN7dwIZPteLGYyrYIcc2x74Nwx0KfiGPozleAEatRASf3GuscCNfnKXwn+NYa+RZy2BA
-	SeXI33bZGuPxeEaR6lR/MLZ+Mfb5bng==
-X-Received: by 2002:a05:6214:4348:b0:91e:8d6d:21c8 with SMTP id 6a1803df08f44-921e26a159bmr197810556d6.54.1796732906471;
-        Tue, 08 Dec 2026 04:28:26 -0800 (PST)
-Return-Path: <twoerner@gmail.com>
-Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a93b2sm110939146d6.38.2026.12.08.04.28.25
-        for <yocto-patches@lists.yoctoproject.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:28:25 -0800 (PST)
-Date: Tue, 8 Dec 2026 07:28:23 -0500
-From: Trevor Woerner <twoerner@gmail.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=jswwmjut;
+ spf=pass (domain: est.tech, ip: 52.101.66.64, mailfrom: david.nystrom@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Rr8JGpIcF35vvwHDxEPRwOE99HRyi7wisjeilp4m8y+SRj29ocAPb3JwQ8tCu1J32uE+Mltij15Z3WyIgr5mVGYC43+PT36UyiqEO/Ve5J3or4ZxTjZIspKko1hJztGEKGMWtsT6qwLPgkBkAHV+MfTSEdu45QfDG7MDlBgxy+8OiaFcWaiFciGnaORyxEURZntzVniWaEyI/ItmHM/0fr8p7iI7O1x/y6qxee3FJ9HrR8Dk50PqE8lEg/jQENtaPytGPWIXKT1ibF/96PCl7kKwxvrOMVGtbIlfTfQ9+13KYtEweJQnOARr1xe2KtcZmVixMTvgpRgfGAGRoRKnUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ngasg6Z/8Dtu9ZwI9+nGPGhRuXhXIrpaJkNiGTh/GhQ=;
+ b=amknoWqRgi1ngs11P9yBHkjW1KVtT7aW9HPR1mb7m+k1Krgbpz7skf3Nglba32cksYphAOT+KEIfRftWA0qvNtL2qdeK6F2lLEb2pON5q2SNfb1MSFzJAO20OIIAQ1D5Ou6RhA+zvnBvE65ms6RDPW35papBprdxkt0FH4l7ou3NOX4sXneAghEC49JM9sMDwttcg906h991MEvujoeTEFg9Q9WYgcn4tUxTsAzkdALwZjhLr5S25vCVfbDYhEI1mWo9xsb5mDl9g7ejIJlf5imEt89Fefik/9c8KWXLpxNRce05QaqwvC1i4FLA7YezpcMGjYxmI3oRUnLUVr/FdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ngasg6Z/8Dtu9ZwI9+nGPGhRuXhXIrpaJkNiGTh/GhQ=;
+ b=jswwmjut0yGJ/LEHaUjRCwMWAn7RKds2LqOhA2iI73t0Eog78ADK2LH5lEYEajDSWhCgA3wsG3YcgRgo/QXSGWQgiOXEyQ1+f2Z7+n+dwUgYpvTl8xjuC2UsLRFYcb/UY/Kc9x42nl4YBMVAUpzi5dIFxul+PoN5G0Ku6QkZ+auYFwRWBluIWZ+C2eWPj8igIX9D1QOOXhXtnTF3Xrit6u1a9uuXWLIDclytd8icZ6Co4LhnYWDZJ5au1LYeceAJGtzYt5xPbt31QyVyYN1pjTslR8HjKbN4yWov3GWUHhol3SEzTGbHbhJPa4C4uTLrkIcCicZa84SfnVzI++2UDg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:150:606::18) by BESP189MB3342.EURP189.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 8 Dec 2026 13:48:24 +0000
+Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
+ 13:48:24 +0000
+From: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
+Subject: [pseudo PATCH RFC 0/7] pseudo: Fix tests on various env variations
+Date: Tue, 08 Dec 2026 14:47:43 +0100
+Message-ID: <20261208-multi_env-v1-0-02b925c18a38@est.tech>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQqDMBAFryLvu4GYaqBepZRi4tpusVGyRgri3
+ Rv1c4ZhVghFJkFTrIi0sPAYMpSXAv7dhhcp7jLDaGNLoyv1TcPMTwqLurauvtXW6sp55H6K1PP
+ veN0xCaVuxOP0ktyH/LyPsG1/LGlNn3UAAAA=
+X-Change-ID: 20261204-multi_env-3ab5956604bc
 To: yocto-patches@lists.yoctoproject.org
-Subject: Re: [yocto-patches] [meta-rockchip][PATCH] layer.conf: migrate to
- the new layer format
-Message-ID: <axf355qs2kzkOZWL@localhost.localdomain>
-References: <18EEC7CD07B269A6.221088@lists.yoctoproject.org>
+CC: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796737699; l=2125;
+ i=david.nystrom@est.tech; s=20251215; h=from:subject:message-id;
+ bh=KqfzGtDr5mS2vbVyloK8kBo9FVgq0qjted7INi0pLbo=;
+ b=kJ28B3xKPDI4vwyseFDjMI0ofDKTPZjL+u+2rbnTBCVM9a2wFHA4Wd0soz/os1j8PNrJUpEo7
+ ZTQtgeBcGEYD/bmLUUI4tHJyDNOP47k4bv+ddejKTZiCT2w4h70qQtX
+X-Developer-Key: i=david.nystrom@est.tech; a=ed25519;
+ pk=4E3iRjA+3w+a4ykfCHDoL5z4ONs9OcY4IN3pTwIG7Bs=
+X-ClientProxiedBy: DB8PR06CA0060.eurprd06.prod.outlook.com
+ (2603:10a6:10:120::34) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:150:606::18)
+Return-Path: david.nystrom@est.tech
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <18EEC7CD07B269A6.221088@lists.yoctoproject.org>
+X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|BESP189MB3342:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 989749ab-7ad5-46d1-bff7-c5e46b3cf5a9
+request-id: 0df8d030-310d-411e-c3e5-08df5531edb6
+X-MS-Office365-Filtering-Correlation-Id: 0df8d030-310d-411e-c3e5-08df5531edb6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|6133799003|10067099003|261009223027099003|18002099003|3023799007|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|56012099006|11063799006|261102123227099003;
+X-Microsoft-Antispam-Message-Info: SM5St337van3oISClJDTG91wu9eIEt7MUwcRJ74eolgC8HOC/yehKr2Y7PhwS+OcV8lOwJuBNRNJ5Oa1oJCmUlNhPt8Hq4xPHuDQPBnTlO7RUZsQMiWx1Vt4hQRzPLXnGeYInPqFaRNBv36EnFgTMEHamPuXn7BDCtVGzW9NHwvVJMevba+eRz/OH7qygaH41G526sMFgig7U0H8gwuT5tBYRZUDIeRaBIb2dOQxFtoNYdUaGAxJN3Ze2HjFqC91JR7bOCWOtq9NeXuquMPpNE3fXjM5TbnbhemxrNUSMLbzmzqwUedUZacB713fOYDQ/5qaN4e9b3dwlmRfyL1eTV2nfK5O6Q6MLAM2MZ/0aBcW2sXeuhtF1d7kbAA1M0QOzpo5DLtsnwnQhf8EhEL6/IP8ii+Vq9uZBwQrzf5n827dKFaUpOAMgGu557Xr5cqYeH9SqEt4MAlvEgOQwLJETEpRyJxnLx88qmuIAx4D4cfNpR32rD9SVKYd2BSqpaWfdUuHniAQrNNBFjWV+G+VGrvhIfmJtNki3BPAyePlOX7RYucCZwV1TnnVMuN1OR7CnfPAQ9+JTLHCcBNgIegF59yOKEnUaJfNZD+Sp0Fqofneg/MNLOTs98DJ2YZY6enPds0/fQ+5woLnlRw9+pudulUmomsavjzIT4USXGtmC2A=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(6133799003)(10067099003)(261009223027099003)(18002099003)(3023799007)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?GMNeBtl0fBeIAvJ8pZRdfRzgRcilQl7LEq3U2FjlzYlzTBMbtyldRqqGOsOE?=
+ =?us-ascii?Q?R3Yy4FAd8ylaUPImQWv/RkM06Ibtc4c67PivoIMiBCOZ3XG6zN4Csx85AJFj?=
+ =?us-ascii?Q?QmtA1EWXyA9F4QfchcijZVf/0pTnpIzN3h5oc9ravSjXFTk9smXKce1Rzxo+?=
+ =?us-ascii?Q?OT4nnsGrnAr4CSQctDZo4H8gaTdMp14EMiZ/6As99cOGL4kOOGpOA0p1m93w?=
+ =?us-ascii?Q?PfmQezvMmhhrzK7uuMDLOIRjXouaImmXo7INReHrn0Hn0/hFv5YA3THIbpk1?=
+ =?us-ascii?Q?zmcEGz3F+fKWzMk4Jzmx7tazk19I/v5ZftRqJPi0UqB0Iiooxd6C0gKoeJ9O?=
+ =?us-ascii?Q?NxC/QVPHOQOzH9T3kLMnNmQmjJ0/fNuvunhE/mGl3wkNZ713SxizHDZr1FjU?=
+ =?us-ascii?Q?A95/ZMQMsavh4pW6m5vxGGc3j8r+LSX3Cbv0GsSLk+DNAdKWvtADL2jiWgCr?=
+ =?us-ascii?Q?d9uxWQUX70U40NjJQVUqG4YJzNNmbrSPcScAW3TaiSGrekLhiq219Z8xmDyj?=
+ =?us-ascii?Q?L8aZPt9/JWEek+1SMy++W5C0SKLm1ABlLMUGq8BHpJw3SOHPwLkLxSnx9mKe?=
+ =?us-ascii?Q?aTlvDTcT/6Dak3Fq8+yRc81sZJgANFX5DgTG5vPjrlgodmuc8q3SDMlEuLfb?=
+ =?us-ascii?Q?yzv4ki7Gn4SvHJ4V9lvrsKG9A9inGNTVArW8c15Wew9W9xRvXWPdfZRP+Jg6?=
+ =?us-ascii?Q?HbV28HOS0N3PfIU//yq4Ycax/IGdyn0VAT5zfB4mNaJjkkaOz9O3ol1+VaBT?=
+ =?us-ascii?Q?rkOCP8SVUtzqPJLTvuTkNhsd9UTXpzDUJz4ZhyRJ1WMoxkG2EYCADsyJ9S98?=
+ =?us-ascii?Q?L7ZYLaxGWC/1Yddk+WGbNqT2rBA3D1PVrp62LNOC20QAbZqA0ABaNatdjUHP?=
+ =?us-ascii?Q?R2OBSWG6omZrug9/+UCCkLlH2K6VRedNRtz/JQtIwZmC9lp7CZ84WyQDUBLE?=
+ =?us-ascii?Q?HK4Ad/izHJ5V8zcFFytuEcdawCZfhHTJoDp+OLkeCK9RaGDWVYzHBItTsbY0?=
+ =?us-ascii?Q?8nooEnnhNh58yzIL69lnET49ttSuxTbUcGzyLvKpit+9QOlMu6Le3n4hUsnB?=
+ =?us-ascii?Q?Gfs3IvzRj+pDpHwhyeXvFLVYVODBUtfHD7cmx2dpbHUsXzO9/h8i7P7Dmg3q?=
+ =?us-ascii?Q?XJCNHBnc2K7/O3eUtzOFwjzQSyZstewSorwOObVcjufIf37j6guJdAQCUI/F?=
+ =?us-ascii?Q?SP776WYC4zi8k1RbVdk7K7zaUxWPUFh6F+TKF+9qDxNEjKFf94jO8aQ5/PNo?=
+ =?us-ascii?Q?WX+3/yZr0ec6hOAbfTf6121nqralZWDk3x+tl9evw6DdL8QmomhuVeG0UuPz?=
+ =?us-ascii?Q?cvSFcKWo5NvkfR/K8mXdDBvPNWBIqBiRDRVBufA95aWMvleLZRQ+B4pv/ReZ?=
+ =?us-ascii?Q?5EfQPYtX8sydpbihOXXSS1zAZsr3HgaEqe9vEmLZ+49naJdxGb1OrRqsDw6K?=
+ =?us-ascii?Q?M1zAOiJAElgjO8AiHoX/yrVTuMITLtcC/raOq5OFJOifaLQbKDyiM4vgJJQG?=
+ =?us-ascii?Q?pSZek2DjI65Qa1vkftycq1GjJMMv65lBpXZqJ+bbCfR1EoHwmU0ANb7kYCpz?=
+ =?us-ascii?Q?SBHRxiVqNL5CDhwDdI3dgMtmv7xy/cmIl+9c7o+APK1wlQnPIAtD3a8wN5i5?=
+ =?us-ascii?Q?ZQ2y9/tiSuRQ8WVfcwSTrH/kgfVyDQvjC8kHGcDMpjce7Q0TruDeNpotsNCJ?=
+ =?us-ascii?Q?pWIr54hJCicAHsW3EiYHhI1PQdnpXR321gi0/F87cLa4GWwTKijDPm0ZCIUa?=
+ =?us-ascii?Q?ucm/tWiLSg=3D=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0df8d030-310d-411e-c3e5-08df5531edb6
+X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:48:24.0774
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JMiQTlzcw4n+I00Agz671oHbs6zBVgRulOxpGs9x/OWz6qOmIYp6v1xifnMZJq22QrI18YurIulLUI1zr9Rhtw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESP189MB3342
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 12:28:32 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5694
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 13:48:33 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5695
 
-On Sun 2026-12-06 @ 04:36:18 PM, Trevor Woerner via yocto-patches wrote:
-> BitBake now requires LAYERNAME and ignores collections, priorities and
-> the BBPATH, BBFILES and BBFILES_DYNAMIC settings in layer.conf. Name the
-> layer meta-rockchip, use the new dependency names, and move the dynamic
-> layers to dynamic-recipes/<layer name>. Layers that depend on this one
-> must now name it meta-rockchip.
-> 
-> meta-qt5 has not migrated yet, so its directory assumes it will be
-> named meta-qt5.
-> 
-> AI-Generated: codex/claude-opus 5.5 (xhigh)
-> Signed-off-by: Trevor Woerner <twoerner@gmail.com>
-> ---
->  conf/layer.conf                               | 25 +++----------------
->  .../recipes-qt/qt5/qtbase_%.bbappend          |  0
->  .../recipes-bsp/u-boot/files/boot.cmd.in      |  0
->  .../recipes-bsp/u-boot/files/uboot-rauc.cfg   |  0
->  .../recipes-bsp/u-boot/u-boot_%.bbappend      |  0
->  .../base-files/base-files_%.bbappend          |  0
->  .../recipes-core/base-files/files/fstab       |  0
->  .../rauc-bundles/files/development-1.cert.pem |  0
->  .../rauc-bundles/files/development-1.key.pem  |  0
->  .../rauc-bundles/rockchip-rauc-bundle.bb      |  0
->  .../recipes-core/rauc/files/ca.cert.pem       |  0
->  .../recipes-core/rauc/files/system.conf       |  0
->  .../recipes-core/rauc/rauc-conf.bbappend      |  0
->  .../recipes-core/systemd/abd-partition.bb     |  0
->  .../systemd/data-partition-overlay_1.0.bb     |  0
->  .../systemd/files/25-rootfsA.conf             |  0
->  .../systemd/files/35-rootfsB.conf             |  0
->  .../recipes-core/systemd/files/45-data.conf   |  0
->  .../recipes-core/systemd/files/data.mount     |  0
->  .../recipes-core/systemd/files/etc.mount      |  0
->  .../recipes-core/systemd/files/home.mount     |  0
->  .../recipes-core/systemd/systemd_%.bbappend   |  0
->  .../linux/linux-yocto-dev.bbappend            |  0
->  23 files changed, 4 insertions(+), 21 deletions(-)
->  rename {dynamic-layers/qt5-layer => dynamic-recipes/meta-qt5}/recipes-qt/qt5/qtbase_%.bbappend (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-bsp/u-boot/files/boot.cmd.in (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-bsp/u-boot/files/uboot-rauc.cfg (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-bsp/u-boot/u-boot_%.bbappend (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/base-files/base-files_%.bbappend (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/base-files/files/fstab (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/rauc-bundles/files/development-1.cert.pem (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/rauc-bundles/files/development-1.key.pem (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/rauc-bundles/rockchip-rauc-bundle.bb (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/rauc/files/ca.cert.pem (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/rauc/files/system.conf (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/rauc/rauc-conf.bbappend (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/abd-partition.bb (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/data-partition-overlay_1.0.bb (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/files/25-rootfsA.conf (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/files/35-rootfsB.conf (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/files/45-data.conf (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/files/data.mount (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/files/etc.mount (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/files/home.mount (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-core/systemd/systemd_%.bbappend (100%)
->  rename {dynamic-layers/rk-rauc-demo => dynamic-recipes/meta-rauc}/recipes-kernel/linux/linux-yocto-dev.bbappend (100%)
+pseudo needs to run in various environments, make sure testcases
+are skipped in cases where they can't run.
 
-Applied to meta-rockchip, master branch.
+Also, Fix a minor issue with close_range unshare on docker unpriv.
+It might be even better to reject UNSHARE flag when seen, since it introduc=
+es
+another path towards thread safety issues. This fix
+ensures consistent behaviour across envs, but introduces the thread
+safety issue in Docker envs as well.
 
-> diff --git a/conf/layer.conf b/conf/layer.conf
-> index 287c124bbd5e..2af1be58cf6e 100644
-> --- a/conf/layer.conf
-> +++ b/conf/layer.conf
-> @@ -1,27 +1,10 @@
->  # Copyright (C) 2014 NEO-Technologies
->  # Released under the MIT license (see COPYING.MIT for the terms)
->  
-> -# We have a conf and classes directory, add to BBPATH
-> -BBPATH .= ":${LAYERDIR}"
-> -
-> -# We have recipes-* directories, add to BBFILES
-> -BBFILES += "${LAYERDIR}/recipes-*/*/*.bb ${LAYERDIR}/recipes-*/*/*.bbappend"
-> -
-> -BBFILE_COLLECTIONS += "rockchip"
-> -BBFILE_PATTERN_rockchip = "^${LAYERDIR}/"
-> -BBFILE_PRIORITY_rockchip = "1"
-> +LAYERNAME = "meta-rockchip"
->  
->  # This should only be incremented on significant changes that will
->  # cause compatibility issues with other layers
-> -LAYERVERSION_rockchip = "1"
-> -LAYERSERIES_COMPAT_rockchip = "blacksail"
-> -LAYERDEPENDS_rockchip = "core meta-arm"
-> -
-> -BBFILES_DYNAMIC += " \
-> -    qt5-layer:${LAYERDIR}/dynamic-layers/qt5-layer/*/*/*.bb \
-> -    qt5-layer:${LAYERDIR}/dynamic-layers/qt5-layer/*/*/*.bbappend \
-> -"
-> -BBFILES_DYNAMIC += " \
-> -    rauc:${LAYERDIR}/dynamic-layers/rk-rauc-demo/*/*/*.bb \
-> -    rauc:${LAYERDIR}/dynamic-layers/rk-rauc-demo/*/*/*.bbappend \
-> -"
-> +LAYERVERSION = "1"
-> +LAYERSERIES_COMPAT = "garburn"
-> +LAYERDEPENDS = "oe-core meta-arm"
-> diff --git a/dynamic-layers/qt5-layer/recipes-qt/qt5/qtbase_%.bbappend b/dynamic-recipes/meta-qt5/recipes-qt/qt5/qtbase_%.bbappend
-> similarity index 100%
-> rename from dynamic-layers/qt5-layer/recipes-qt/qt5/qtbase_%.bbappend
-> rename to dynamic-recipes/meta-qt5/recipes-qt/qt5/qtbase_%.bbappend
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-bsp/u-boot/files/boot.cmd.in b/dynamic-recipes/meta-rauc/recipes-bsp/u-boot/files/boot.cmd.in
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-bsp/u-boot/files/boot.cmd.in
-> rename to dynamic-recipes/meta-rauc/recipes-bsp/u-boot/files/boot.cmd.in
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-bsp/u-boot/files/uboot-rauc.cfg b/dynamic-recipes/meta-rauc/recipes-bsp/u-boot/files/uboot-rauc.cfg
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-bsp/u-boot/files/uboot-rauc.cfg
-> rename to dynamic-recipes/meta-rauc/recipes-bsp/u-boot/files/uboot-rauc.cfg
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-bsp/u-boot/u-boot_%.bbappend b/dynamic-recipes/meta-rauc/recipes-bsp/u-boot/u-boot_%.bbappend
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-bsp/u-boot/u-boot_%.bbappend
-> rename to dynamic-recipes/meta-rauc/recipes-bsp/u-boot/u-boot_%.bbappend
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/base-files/base-files_%.bbappend b/dynamic-recipes/meta-rauc/recipes-core/base-files/base-files_%.bbappend
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/base-files/base-files_%.bbappend
-> rename to dynamic-recipes/meta-rauc/recipes-core/base-files/base-files_%.bbappend
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/base-files/files/fstab b/dynamic-recipes/meta-rauc/recipes-core/base-files/files/fstab
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/base-files/files/fstab
-> rename to dynamic-recipes/meta-rauc/recipes-core/base-files/files/fstab
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/rauc-bundles/files/development-1.cert.pem b/dynamic-recipes/meta-rauc/recipes-core/rauc-bundles/files/development-1.cert.pem
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/rauc-bundles/files/development-1.cert.pem
-> rename to dynamic-recipes/meta-rauc/recipes-core/rauc-bundles/files/development-1.cert.pem
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/rauc-bundles/files/development-1.key.pem b/dynamic-recipes/meta-rauc/recipes-core/rauc-bundles/files/development-1.key.pem
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/rauc-bundles/files/development-1.key.pem
-> rename to dynamic-recipes/meta-rauc/recipes-core/rauc-bundles/files/development-1.key.pem
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/rauc-bundles/rockchip-rauc-bundle.bb b/dynamic-recipes/meta-rauc/recipes-core/rauc-bundles/rockchip-rauc-bundle.bb
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/rauc-bundles/rockchip-rauc-bundle.bb
-> rename to dynamic-recipes/meta-rauc/recipes-core/rauc-bundles/rockchip-rauc-bundle.bb
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/rauc/files/ca.cert.pem b/dynamic-recipes/meta-rauc/recipes-core/rauc/files/ca.cert.pem
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/rauc/files/ca.cert.pem
-> rename to dynamic-recipes/meta-rauc/recipes-core/rauc/files/ca.cert.pem
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/rauc/files/system.conf b/dynamic-recipes/meta-rauc/recipes-core/rauc/files/system.conf
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/rauc/files/system.conf
-> rename to dynamic-recipes/meta-rauc/recipes-core/rauc/files/system.conf
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/rauc/rauc-conf.bbappend b/dynamic-recipes/meta-rauc/recipes-core/rauc/rauc-conf.bbappend
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/rauc/rauc-conf.bbappend
-> rename to dynamic-recipes/meta-rauc/recipes-core/rauc/rauc-conf.bbappend
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/abd-partition.bb b/dynamic-recipes/meta-rauc/recipes-core/systemd/abd-partition.bb
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/abd-partition.bb
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/abd-partition.bb
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/data-partition-overlay_1.0.bb b/dynamic-recipes/meta-rauc/recipes-core/systemd/data-partition-overlay_1.0.bb
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/data-partition-overlay_1.0.bb
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/data-partition-overlay_1.0.bb
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/25-rootfsA.conf b/dynamic-recipes/meta-rauc/recipes-core/systemd/files/25-rootfsA.conf
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/25-rootfsA.conf
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/files/25-rootfsA.conf
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/35-rootfsB.conf b/dynamic-recipes/meta-rauc/recipes-core/systemd/files/35-rootfsB.conf
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/35-rootfsB.conf
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/files/35-rootfsB.conf
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/45-data.conf b/dynamic-recipes/meta-rauc/recipes-core/systemd/files/45-data.conf
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/45-data.conf
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/files/45-data.conf
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/data.mount b/dynamic-recipes/meta-rauc/recipes-core/systemd/files/data.mount
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/data.mount
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/files/data.mount
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/etc.mount b/dynamic-recipes/meta-rauc/recipes-core/systemd/files/etc.mount
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/etc.mount
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/files/etc.mount
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/home.mount b/dynamic-recipes/meta-rauc/recipes-core/systemd/files/home.mount
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/files/home.mount
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/files/home.mount
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-core/systemd/systemd_%.bbappend b/dynamic-recipes/meta-rauc/recipes-core/systemd/systemd_%.bbappend
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-core/systemd/systemd_%.bbappend
-> rename to dynamic-recipes/meta-rauc/recipes-core/systemd/systemd_%.bbappend
-> diff --git a/dynamic-layers/rk-rauc-demo/recipes-kernel/linux/linux-yocto-dev.bbappend b/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend
-> similarity index 100%
-> rename from dynamic-layers/rk-rauc-demo/recipes-kernel/linux/linux-yocto-dev.bbappend
-> rename to dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend
-> -- 
-> 2.50.0.173.g8b6f19ccfc3a
-> 
-> 
-> 
-> -=-=-=-=-=-=-=-=-=-=-=-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#5681): https://lists.yoctoproject.org/g/yocto-patches/message/5681
-> Mute This Topic: https://lists.yoctoproject.org/mt/122626702/900817
-> Group Owner: yocto-patches+owner@lists.yoctoproject.org
-> Unsubscribe: https://lists.yoctoproject.org/g/yocto-patches/leave/13168745/900817/63955952/xyzzy [twoerner@gmail.com]
-> -=-=-=-=-=-=-=-=-=-=-=-
-> 
-> 
+Document thread-safety issues with fd unshare.
+
+Host failures are due to Rust coreutils, with nonatomic 'ln' on local machi=
+ne.
+
+'make test' in tested envs:
+--
+Host: 2 Fails
+  test-parallel-ops: Failed.
+  test-parallel-symlinks: Failed.
+docker default unpriv: 0 Fails
+docker+gVisor: 0 Fails
+
+Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
+---
+David Nystr=C3=B6m (7):
+      [RFC] ports/linux/guts: close_range: Unshare without the unshare() sy=
+scall
+      AGENTS.md: Add instructions on runtime environments for test scope
+      test-open_tree: Skip when a sandbox refuses open_tree()
+      test-open_tree-syscall: Skip when the syscall is unavailable
+      test-seccomp: Compare the seccomp state across the call
+      test-exec: Run the test itself through fexecve()
+      pseudo.1: Document issues with unshared descriptor tables
+
+ AGENTS.md                      |  2 ++
+ ports/linux/guts/close_range.c |  2 +-
+ ports/linux/portdefs.h         | 12 ++++-------
+ ports/linux/pseudo_wrappers.c  | 11 ++++++++++
+ pseudo.1                       | 20 ++++++++++++++++++
+ test/test-exec.c               | 22 ++++++++++++++++----
+ test/test-exec.sh              |  3 ++-
+ test/test-open_tree-syscall.c  | 18 +++++++++++++++++
+ test/test-open_tree-syscall.sh | 16 +++++++++++++--
+ test/test-open_tree.c          | 13 +++++++++---
+ test/test-open_tree.sh         |  3 ++-
+ test/test-seccomp.c            | 46 ++++++++++++++++++++++++++++----------=
+----
+ 12 files changed, 133 insertions(+), 35 deletions(-)
+---
+base-commit: 0aad512ab73cb51f1deaed0aa14f1c6638bdd1c1
+change-id: 20261204-multi_env-3ab5956604bc
+
+Best regards,
+-- =20
+David Nystr=C3=B6m <david.nystrom@est.tech>
+
