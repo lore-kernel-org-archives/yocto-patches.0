@@ -1,81 +1,83 @@
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14338.1796742691626873246
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14339.1796742691748196870
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 08 Dec 2026 07:11:31 -0800
+ Tue, 08 Dec 2026 07:11:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@qualcomm.com header.s=qcppdkim1 header.b=kjy8TM27;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@qualcomm.com header.s=qcppdkim1 header.b=AqykWKw+;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.180.131, mailfrom: kshakir@qualcomm.com)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Ek3Ss1006030
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Ek7Td435251
 	for <yocto-patches@lists.yoctoproject.org>; Tue, 8 Dec 2026 15:11:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=7NTsMisfm0gg7DD59zCjY2
-	da026EHX0YrT7PPq19S4A=; b=kjy8TM27MqSczlTo81QCV+P+yW3hgZ9Otybqr1
-	dwpGz8IuQFHgvcy6AQPoHBy+ZKcD6FDpDbKK0K0zXLPIEJ68tpjCRsMOtsh9mCoi
-	+xrtVSaWDmpscgjdu4+lAd2eYAOZJVqza9CZRkHp9c6waL0LFSLoh+9QkkO3wCPy
-	ldGJ07jsoWZSk84MhSjC0MRxMvPISzEImrT5TpbKpvD4azbsi2gPOhzG01xuBnBW
-	iufB/c7VMYpYSGEf2LjYW2gGSiMH53/a/9U1YfmXi5ECF/xrm6pra0mb4NhdlGuI
-	vJg6IVgdfva8/zbsCnCk8CoCouHyvc4FIYQC3CWo8QtlYp8A==
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7NTsMisfm0gg7DD59zCjY2da026EHX0YrT7PPq19S4A=; b=AqykWKw+8ey2z/gB
+	oOoTfbXI2rQ8tNZG5MGuJwZkIvcaDccT8Rn5QgAtuFC4ctUI1y1Dnj9kiSKeXGNT
+	YAmi8x2AFuPo7EXrkVltrDWxrpMe97SgmC9hpszn6oQOsaWf1aWWMWTxvavmH0Tm
+	2UZ+SxLKkGw/w9RnUOm27RYa96lxwwuKeGR9j5tOC/uCr+tb49Y+FFjZNZFXCy4j
+	+3sOTqfUFEeXJmHe/pnYuK6AOP/2cEqDx8Nbf/48AYypfGNh7JApQADxRVcvYkE7
+	1vODcuNo+p6hsGgGTThenRpcnMZt6PaN2rRE7lFaWFzBR3TOYkD0+S6bdzVKxmrv
+	w9i3hw==
 Received: from nalasppmta01.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee891ecm-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jekav888h-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
 	for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 15:11:30 +0000 (GMT)
 Received: from pps.filterd (nalasppmta01.qualcomm.com [127.0.0.1])
-	by NALASPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8FBTQW937993;
+	by NALASPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8FBTjd937992;
 	Tue, 8 Dec 2026 15:11:29 GMT
 Received: from las-colo41-d19-20.qualcomm.com (las-colo41-d19-20.qualcomm.com [10.37.19.117])
-	by NALASPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B8FBT63937978
+	by NALASPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B8FBTLu937979
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Tue, 08 Dec 2026 15:11:29 +0000 (GMT)
 Received: by las-colo41-d19-20.qualcomm.com (Postfix, from userid 2366661)
-	id 075054100A; Tue,  8 Dec 2026 07:11:29 -0800 (PST)
+	id 0AAC040FF4; Tue,  8 Dec 2026 07:11:29 -0800 (PST)
 From: Kemal Rasim Sh <kshakir@qti.qualcomm.com>
 To: yocto-patches@lists.yoctoproject.org
 Cc: rchiluka@qti.qualcomm.com, ievlogie@qti.qualcomm.com,
         Kemal Rasim Sh <kshakir@qti.qualcomm.com>
-Subject: [meta-selinux][wrynose][PATCH 1/1] refpolicy: backport wayland, docker and cdi updates
-Date: Tue,  8 Dec 2026 07:11:25 -0800
-Message-ID: <20261208151126.3307282-1-kshakir@qti.qualcomm.com>
+Subject: [meta-selinux][wrynose][PATCH] refpolicy: backport wayland, docker and cdi updates
+Date: Tue,  8 Dec 2026 07:11:26 -0800
+Message-ID: <20261208151126.3307282-2-kshakir@qti.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208151126.3307282-1-kshakir@qti.qualcomm.com>
+References: <20261208151126.3307282-1-kshakir@qti.qualcomm.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-GUID: CdzEtAgJhE1JeBZS6u2oVG8VwJztw7Lp
-X-Proofpoint-ORIG-GUID: CdzEtAgJhE1JeBZS6u2oVG8VwJztw7Lp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MyBTYWx0ZWRfX6tiGFxrd/9Q3
- EGkyLJ6onzFe+NxIeLntwsmK1WEx1La31+vPq2DP0Lo9MLNCKBw3Ro8YcAxjzLBpkFBBBD0QFnN
- mAN/pdZVC2yo4Ne+HzFq2rBq22bCz/RMiroq1F4VjE8qJFtUPHQnO6pH83J7tdhiCqtnbxeAmzQ
- bXMi/bIWaFqURHVYZDpDCJ5OZFSGzUXnKOZYoz4faIGCt4p8dFJTWf/dpprLwn/mLWhlp8ziV+o
- uWClflonsHNDVNs1pWh89R3+3b1P2bwl/abrQ5BjYeFgIVSGXzMmhNq063X5zND4dPBkh6wIfTQ
- MD+q9cll1oO/UPjzJgOtFnp1zqzxSGcGwzJmNdPkU9t/QSOE1QSNEFmwCnm+xlNhvdgi+BH3mtp
- ZHVvhj3YHDml/WMNTeQZXz5nmN/RxaC8SpR3COpY8o7Lz1Zgyl84BVFgr5y6IOClD0dBEmsLrsv
- eU9HCpit93WpY2ivmhw==
-X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b181e22 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MyBTYWx0ZWRfX7p20TOfnaM6H
+ 37Lc0kgjfD8eSpSCFabZrQgac2PRnILpyy2dgcWH9fe3bAd6Tv5uQ3hP1H4Ly53UShnPBvuVHvF
+ 3izwMNTIMbIlb61DdN7p+bEiLEtUukesORx8XyU/wu1r/Gprdpdv5fH5d/Gvojo6tf1n6omaPtZ
+ Bbqv5GSYEjJMarHZ5tDpkFN4WdPya9nEmJQew206b6k1okoF5L0LVeUxhIAeH8NJrpHRvceFBDB
+ GLgNf9gP4ZV/Qj7N7NwEK0Gzwg1/54hZjxy5T0onRQaUpjSYTNE/pGgggo//MmQAaHSKjnNWsOp
+ vGTRnZ0ngICvy05Nt1rBSuDWNYzwKG5RccmyVZrZ3oL34KaTxyG48EUgVJfy4/IRPGbbDQT2Cx+
+ CYQ1zivswmNax/jdH+tF2FaFFpNOveoD59DZ2M/C9eTJqJ2Pz+F82u4l0fwmaXT9pJtIun3UMe0
+ RUJ87s1pMx1XoEM9Ehw==
+X-Authority-Analysis: v=2.4 cv=YIMKWhGx c=1 sm=1 tr=0 ts=6b181e22 cx=c_pps
  a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=NEAV23lmAAAA:8
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=NEAV23lmAAAA:8
  a=EUspDBNiAAAA:8 a=fOHYR501YaTg99wtMp4A:9 a=Xho50bUpmsiOMA57:21
  a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MyBTYWx0ZWRfX1ptLEhaeu7Ve
- k4bd1McwyU961Do/EPukVVKClPgssQtIdd6NsSiskcZED73i/+RGsn+QEDtmT0ZRB2u1IoKHUk5
- cx7VoaNW2TF6oTbUEfgfDJYAwmVcR14=
+X-Proofpoint-GUID: scPBNacYmwMIZhPjaPyvvPosBfxArvYm
+X-Proofpoint-ORIG-GUID: scPBNacYmwMIZhPjaPyvvPosBfxArvYm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MyBTYWx0ZWRfX1POPJJ4QvsN7
+ /fQJW9HgyL1qR8k/m75DXfxTAMtylGnFRAJ8CdUFtXJoTATPtFV6w3xzBfUenjlDskBdHciYsiS
+ iwow4vCTxvYfj01oUBW9h1GyvXtumIA=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080053
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 suspectscore=0
+ bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080053
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by mx0a-0031df01.pphosted.com id 6B8Ek3Ss1006030
+X-MIME-Autoconverted: from 8bit to quoted-printable by mx0a-0031df01.pphosted.com id 6B8Ek7Td435251
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 15:11:36 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5703
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 15:11:37 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5704
 
 Backport several SELinux policy updates required for container
 multimedia workloads on wrynose.
