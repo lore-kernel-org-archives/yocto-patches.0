@@ -1,196 +1,196 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.55])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12517.1796737732246150589
+Received: from GVXPR05CU001.outbound.protection.outlook.com (GVXPR05CU001.outbound.protection.outlook.com [52.101.83.66])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12337.1796737723967656798
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 08 Dec 2026 05:48:52 -0800
+ Tue, 08 Dec 2026 05:48:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=JT/25tlQ;
- spf=pass (domain: est.tech, ip: 52.101.84.55, mailfrom: david.nystrom@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=G4RT85N6;
+ spf=pass (domain: est.tech, ip: 52.101.83.66, mailfrom: david.nystrom@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iNMLDFufbyrU1DFQAGBQDA3rgunuall383nIypYq6fmnlsHG3I5NJTc2L7iLpmDJiACQ+VG5e2EitzxlnlYig/MZZhvqSBXAloJLXoFLptITLR/mrvEYz653U/0Emsdc0hc5sfjjbV/Ty+WFFIDz/woA1L/XbUNb9EIujPM21AB/uRwiIYeuZK2Gg0P7IFniOLANgLmewEet/qZCog0Vz7QZltntYcuc6dbp4/XGx2XlzG1CTihbEq46huyvqvQ7HhAcun3IQu3pQpMG4g8e4hwKPI5MzcwVmvr/qcSQW7/KxTHqzsWN7muE0/5rCzeOE5BMu09KEiw8gT5hcJzsrg==
+ b=XMnHUO7pjAdEgP5GOB2MyHwU93mjSju06s+736lJLedgWX1uxi3vMnFnhyq4NBMcdDpLZituIJPpYUH7sMndANB7NvJTJlE3VtNHfLpEZuW6pw3Hqw3siDV0/nQjR7X6aqOL66QIcmaiyrgy+PlhmtGOVdA4i3F17XThFFNiTfbcyLGesuushnj31NX1HtApIerBZP08yWNhQmJIWGEcGKdHOcDP2jUwPMuR4rnssiFWkI6HbBUOjIUa5CGxua7zJyP3qP/ItimA75VVYzwJTkf7GpC390BvmmwL3zC+xi8aIp2RQzez4lMqUUmHzhTa2IRwX+eLvcF0WLIvhfPfKA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7F6Djld8TMswxndXWtE+JRZar6k8gWcXSMAu2Qxo9BQ=;
- b=d9a+j/6Ask6rPEIqk8hMeoC0rXwxo8xOF0G5+xfKqaTi6edMem8h7omlwKCqEphZ4VRdp1EkEc6CRMYN0byy6eQZNEoYwH7z9DUxeCPeSmpfoZ9jtUcEIACRyhemZD0DtRH7Kgkm91HMOCIG+SZxoOLT1oO5u5kmQCanuy7ZRoWMNXeqpkSEK1phHl8eLDke8F/o2jALEHqzVKXjYUJQWV7nzxFpX3SOBMxMtrFJQ71g4W+U0yM53gMzR9grGm+kAIy3eeLb4O9mJj3MWx80I/i/KcN/qBX6AXZ4HvWWj83Q7RZevtHMfe/8uTfLmWa1zW9RU1HDQYLvChBRqABsOA==
+ bh=JT+xZRYDFSj98zayjJ1ogWzUH1QafhftkL1dpKUFF2Y=;
+ b=p/fMpHsht2muXjoVBNpeHdDHdA+NMQCm2+VQTEVtS0znKEKfji8VQRltsMdzQQdOdZrtu0kbd3Zzv5FWl6wEYCMxJp76TcupryBBRldYkgsuJkQ4a6FrEGGuDVhPmUuAlipnpQRoIIKlu2P2fuvCuyAj1GU1g1tvTrvLgABXeA9NThHyvKp4WANY8UT9E5NZ5mBA94SJYzs05bs01qmw9kX46Pc/38jgyS6+1r8bFzQorXmi0KzBdz8xDEyXrqPzxCBoU63/PsBJSW+EBF58+a3hngId/RgeUWKFEO3Me8D+ICvzXIqgBSZSgPNDSit6ahyod2XIurNY+cUFPFknYg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7F6Djld8TMswxndXWtE+JRZar6k8gWcXSMAu2Qxo9BQ=;
- b=JT/25tlQTmwZZDYoHsbQHI+QFu+rsDjBsfyKr+tJBHNIqU93pseMm6aDwy0KhkXpu2WrzcIM9KfaCknjOrClPKd6H7hQTjVY0Wfdm86WUYIY7+4nCq0LE3XBUC64C1jwCDAXEoqqNeCS/Mc3YYJZSbbs2ElLZn72eWe22wqqaycEv4g/MIq4VvixvxKnaNKxLrwnUxliyzgUb+1qO99UAS/bso8xAErvckYEF/EDV1AP5AL3VoZYokbEazLQ0cqqXn7BjyLPATBIMIhkfqitAoh5Xcoegy/Au0pstSrr9WyhHmYpmAvbQxf3iXIeX+HC8LpBrxW3dGxTE6x1b4RRfw==
+ bh=JT+xZRYDFSj98zayjJ1ogWzUH1QafhftkL1dpKUFF2Y=;
+ b=G4RT85N6PeuZRCl1golr9AvIynJ7KD01X3E3ROB5OrUOIryEg9vHwBnSjMbaIAJLafWr9m0DkWvIBVeSHMMjb5id0tGBrearGtkRQQbd72VBtJNXjX2qwBDdnrmQHZU6e7jlCFnayfb/Xn/C8fev1xbFVGvgcbyOIjsWO31u3+a/CtQ+14TkwmrjIu/YfQDGdAm7VNe+HvTOY8QelKSxH8xuSRWB2rFS7QF7foE2/W2JvrdGcxpmoUnUMG/ZZasrmAVW9oITqVR7c5g+OtKAkguQk0aRrVEj6v96tA0hxW9aJnj4P2/BK0Eo0GXoypRITdxYn3ntZpTFBGGpk4EOGw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by DB8P189MB1047.EURP189.PROD.OUTLOOK.COM with HTTP
- via P2P; Tue, 8 Dec 2026 13:48:48 +0000
+ (2603:10a6:150:606::18) by AM8P189MB1282.EURP189.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 8 Dec 2026 13:48:39 +0000
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 13:48:48 +0000
+ 13:48:39 +0000
 From: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
-Date: Tue, 08 Dec 2026 14:47:49 +0100
-Subject: [pseudo PATCH 6/7] test-exec: Run the test itself through
- fexecve()
+Date: Tue, 08 Dec 2026 14:47:47 +0100
+Subject: [pseudo PATCH 4/7] test-open_tree-syscall: Skip when the syscall
+ is unavailable
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Message-ID: <20261208-multi_env-v1-6-02b925c18a38@est.tech>
+Message-ID: <20261208-multi_env-v1-4-02b925c18a38@est.tech>
 References: <20261208-multi_env-v1-0-02b925c18a38@est.tech>
 In-Reply-To: <20261208-multi_env-v1-0-02b925c18a38@est.tech>
 To: yocto-patches@lists.yoctoproject.org
 CC: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796737699; l=3126;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796737699; l=2679;
  i=david.nystrom@est.tech; s=20251215; h=from:subject:message-id;
- bh=mjRNCVvkeh4ALJ5P84LtHihuYZvF5Q49+YSSVg5k0VM=;
- b=LseaKViAwTdsOMr7GeozTmVjnhZAwZEfmcGLnlY1zDxxmI58c/zDRXs32e1B4HQunxGvlFtwy
- DnaFu4zKL/MCRYGQao2ftZNR4Q9yZX0tV/mv/UOsB+y7Gx4k3xOx6CJ
+ bh=TiijALmDVd8qnK90cyZ1FIwqw+YJXrO1nTLmgmRt2CE=;
+ b=dNeODf3QODI8OEmyV6EW3ZXB3IgPBkIon0Ll+YawTAqevjlqpn4c5BPdSUnvYDtGSlA+bTuWS
+ ePfZDPpGgDMDNz6CIc2/fLT40Vq/blMg+je0FO0XLCXwTUzwdaXGVIg
 X-Developer-Key: i=david.nystrom@est.tech; a=ed25519;
  pk=4E3iRjA+3w+a4ykfCHDoL5z4ONs9OcY4IN3pTwIG7Bs=
-X-ClientProxiedBy: DUZPR01CA0135.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bc::6) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DU2PR04CA0344.eurprd04.prod.outlook.com
+ (2603:10a6:10:2b4::17) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:150:606::18)
 Return-Path: david.nystrom@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|DB8P189MB1047:EE_
+X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|AM8P189MB1282:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: c12f97b9-ebd7-477b-afae-f2ab3306c73e
-request-id: 3d611c2b-6471-4199-27d6-08df5531fc66
-X-MS-Office365-Filtering-Correlation-Id: 3d611c2b-6471-4199-27d6-08df5531fc66
+client-request-id: 74dc7cb7-0cff-4aec-bccf-6f5836ec7470
+request-id: f04fb51c-c794-4fde-5012-08df5531f6ff
+X-MS-Office365-Filtering-Correlation-Id: f04fb51c-c794-4fde-5012-08df5531f6ff
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|6133799003|22082099003|18002099003|261026121527099003|56012099006|261026140227099003|261102123227099003|10067099003|261028144727099003|261021123027099003|261022105027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: ZlXdk16eQpaX6w3wS3EiTAZ/+nXsdZ2fcyVCexHLfU6iInk/YrNMqMtAiqwv5OVK2uIInKZW1eyl3kyXcE3jp6SJK9pGUh/u5/qc38Rlg+ntzMni2AhYMYtYRwTn7vBJH4KVsHdvhi457FBy8n4FXdWfbBGF4zU8iFJ4kNh+hw86qaWCgUA/aYNiQDdAQa7yzCAuEV8K07ogHQpRLZRfOxGAkL5A+9RTQKwOFjf+Ab1zEdey6xg6BD/nn1Nyt9IekibXPfU7iYUlXjh959OnyliSMZz7xi/BH9QZNYdK87kb9KgCTBtWi9VXb3NC6C7bTaVEVy1A0fJ8KlingqoWYYrZl/zBzHMvoVjPkFBkElBB8gIscyFTNXrLc0Nn23AQLkXbLUxW+iknYN8KZxhbQe+ULzmfPl1JQP/HBPxUA+WaPos2ln2HiuG479/54jHkiABe3vUW1w1L9uaSiDY4k+DcmPina4XUMyKz/RUi65q9t2zds7IkzoMYBjeyIyfSqZiz8eA89Av7S7td5BPIbqhbTELNFGmWi5wyKMWS7qvPBRWjhTnzM9d05XjEfbUc1f0mukloClcrSPz6LcSynJfsQKA4QKyPdiySPyX10JzfVoeyalvHnAkvX2Gt5ycCUermyvBmXYduZRQkn1HD6Roaqqv9hzDkTweBnmzjMXU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(6133799003)(22082099003)(18002099003)(261026121527099003)(56012099006)(261026140227099003)(261102123227099003)(10067099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|18002099003|22082099003|10067099003|56012099006|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: o09o3UvoeF0gzhndLTji3SP8cZCiVoGvYz3/0/sVQWOxDrLocXR+ba74LYHe6apZMfpqjV3I7s5FgRK7FQ2ODZ4ud9BJLAoQ8N1WIAv07tBUGLk5XnO2wSQQNLS8m+TwbOXoBfDOdaHdHIFeETB/XoAj5tdoJqccngx+MLkP0c9qpyR0txrFcJvMdzgpQrye+dE5Su28R1De9gtXEPM8JKawjpr6khQI3e1v4K2JE0B4QEIoTWmoZ+gnXwV99LZ16BLsoLtO82hprN4vC+j5MRsBI9FJIEFeDRG/EgV2VQq5fChWEO/LguZ9lEQvgsCqG7KzLctmstA6mF+7u63mhnsfof9HVlPtnwVEQajaCjevZ+V3KISgXtDVUKqPkcX+ZGFIQwKpqvyGy6gfiNSyE0pVEDts+q/Ifh80iG0T1DnzlgtagPJkjhzJll4QPYWHC4vkVdxE5mA0L/+IAxVY18U/lxK1oDSNP9dYVFiHoudNyRo2crHA+ajD2KPb6PjoaOasdo/z9+3qmyJGR4vTCl9Yt1Uh1WrmOlQJZcWsTQIVJQx3w0mIxslsAoA19znpGRmRkQDIYl3n3o5ES4MlxPzWkY5MVFlDy8/AdpBp3qK3Y4VQYMn1YOi5hNCKmuni7JLaDB6IWg99x/RElbRzT07ZH0xQUPf9aUE7GSLc4DU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?zazHU1hg0JhndCu9ONOdmTFu/KiQksSPPx0Q9cratFtC1wZ1o9W087gHdnUK?=
- =?us-ascii?Q?IGKF8OnBbGGXpX4LL/7obG1sQxZP2tQANZmCdesUlbBHD+//91yq5NZIu7U7?=
- =?us-ascii?Q?+Dvw394RCXcHpEJQOAJh0tG412Gshgo9EsITIagQKJTKdsaQdFetcAO+2hkz?=
- =?us-ascii?Q?MKCAReoG2QGK2WNxUwtOxHkfXN/M6CRKaNsYrkC6Q2zH5c+ByT9R441csvu+?=
- =?us-ascii?Q?z2tWu83O+OaIO7Avd4Wj0NFCwEl/Xll8pisO9VdYlZUg0KJYLGVs6E9eqTks?=
- =?us-ascii?Q?qXa73DF4elFBtv5F3/Dbf3VvqT3tQxiwqoN8npEBnq0Cy91hfv0z6nMEmr5N?=
- =?us-ascii?Q?W2loV4WvzYaDXbEHbaKdxHyUrrt+R0cwTwBY3vIuzUABdc3qGH/5Or2Q3giq?=
- =?us-ascii?Q?urGsytCWPuOV2/Nj9zQyFEv0S2nW08udbvVFCggUvSvFK7QqnKEIxXvj9+G1?=
- =?us-ascii?Q?gec3ZapaWh3oF179URQodz4aMxap4WQH31Fazew1EftuwUrlfecdoEQo+qnE?=
- =?us-ascii?Q?AvCtulXZpScP0Ah+4pDZJBa2+DZT8/2I6uCppisLhJrmHUpXsUXn0hTPHCyM?=
- =?us-ascii?Q?aDKCnetXpuxz9ugPZ6pevmJOB67XC2Onx2WSdM0Bst2sb5NsV3+QnFfIzumK?=
- =?us-ascii?Q?P1iYTX10VowkxCdGUiB+THAQCaf4vNsX2yZSDbJOeaLsSO9MWH9kn2kSnuSo?=
- =?us-ascii?Q?fhTGoso+P/j7qrXH+onFCPDGNa9w1Fse83J+yerXnQut7utYRwVmIPblbcSn?=
- =?us-ascii?Q?0m3AFy+0vz9BhzlLKkuKn4BDO8bO7rSHTOu3xk8b2vTBumbQPnjleQlywO2+?=
- =?us-ascii?Q?nLywfalUaSmlAZYIm1zntICLVy86SWmdMP8F8ZWDbHiDyqf04j2/ujkg2Uvk?=
- =?us-ascii?Q?XaIrQAbR5dkGmGIL+UbMKkIyXEpi7c2qTyRMQXFt/6CAituyR21HGra5/Tjl?=
- =?us-ascii?Q?hnhqAXyFZyVKTHVyyYo6ww0JdgiJoTzxecE7O1NBlhXAYBBWKN6EdHt/2SRh?=
- =?us-ascii?Q?HJpFlme5d4DhpdlRGqMd5+xgWFi+Q8OWE3jFZ4xhNx/DnO2SYu4daM66f3El?=
- =?us-ascii?Q?xJ82AL2zCWj/01YJFDtuhRTUWhMUpp7drrj05WlM57L68/uz8rsWOo4K5eV0?=
- =?us-ascii?Q?uc+dzIoawVB7UFrAKQbHc1YKh5MJbWD4B6Gd0b7fpUZU3DH73S/6JhzcW8fm?=
- =?us-ascii?Q?MLLjQ/HnYh1QqwOSQjGTFZqKreH2rmM/J4DR2jYkp37K1e2qc2HsL23VnJKb?=
- =?us-ascii?Q?AFyB+xWX+fUPcXgyVQt5q0Utw0PpQKl2twkBXDIAk0GOehDPTPwxjv+tdBPF?=
- =?us-ascii?Q?dcrZoEiQcfFNGqvepG+ubM6T/2FveOX57iZR5VJRHuY7FYxZy2eqAdsUDVLU?=
- =?us-ascii?Q?63U7MAlrkN8BtbO2UAdJFvzURe/4RzDBAsdVKHMnm7IBM0ExNlXIpnbalgp/?=
- =?us-ascii?Q?rRDAZqWsoR8/s/FGESNt5NyEJp9ANXkiMVWQY2UpNTSlRDJwEioagqlLTl6f?=
- =?us-ascii?Q?NxxCs2m0hIuxCt9L+c4MjHSRoTpZDL9EpBFxzUSMcArioQFeBiqEGCQiuhoN?=
- =?us-ascii?Q?m6s79f8AZPbofSUksJvA36Cx5rgslq5d0E4QXNP4xyJ+e8nP4ygQE05bEfVy?=
- =?us-ascii?Q?RUVP0hbNt+gbt+Jsk2MHrsgRxKo8xF0iPU0Rx/Lo/dcaM4xpcecwYaLfenEk?=
- =?us-ascii?Q?zIYu/eFA6SJOJrTs8JFd6VY5Zrmvspm8puDgp7SNrS8jED8K/MLwhYflYWSh?=
- =?us-ascii?Q?GgEzBfBrtg=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3AYRrOMevbOjCZL9otFryJqa8uXd3OzML8DlDCCYYRHJPffWmWbf+NlGvlNr?=
+ =?us-ascii?Q?3B++EfCJVOEpyY9dYtgoBW303Bam3FqRwzutx01XgHsdIARHnn5kLp89Dqkn?=
+ =?us-ascii?Q?kRW39n1ZH+i/6n6CLLcCchywHs66MZbGP2S5eMdRpks3gg78/XZH3mHrzvLh?=
+ =?us-ascii?Q?43hP+1ZKTzuN22+PtOlbrmaMsvsx4jbeuTKBmwxQopo4BDfK2rz6g87OabQc?=
+ =?us-ascii?Q?PWkdX5C3vdOzUcPZfgvS7T6qrZm4GgRCTs0/Un4iQ2ja0GjbULI/SI2Iae8J?=
+ =?us-ascii?Q?WTdJha/FcaVo9+RDIgBikzc97krgYoGfbsdsfA/Z5CPkG0iUwA7xo9xrx6tf?=
+ =?us-ascii?Q?CMeL/xhLY7dU1IkUBHlNlQF/YUSz/OHz2CuJmezci4L3yOmjn52jhply+u34?=
+ =?us-ascii?Q?nqJnVGEoFHgUAtjlq8Ee3Z8qGRaG1X4MQn4zLUbKIcLT8Q30goFZ36zxDJMF?=
+ =?us-ascii?Q?dfOOQvXDZ82/z0CAVGVnqBLpCuDwt219HSUf9qutlep0kcQwhvtFqBKWSAGH?=
+ =?us-ascii?Q?ZvoNPhZzJIgYGUOsMLpxF15DhVl3hMzkLd89rJcLx9+XBbr/nNmkKNtNMMz8?=
+ =?us-ascii?Q?SHzpeH9Kam2KARZqceAeH49mL0KkYbVC9486+UYup5iRCpLZoE2Nj9FdItKT?=
+ =?us-ascii?Q?PoeP/JEI6eKQecFn5b17n95MqQNMUz1iD7n5MmB8f6Mbn4tuysw13rr6S4yI?=
+ =?us-ascii?Q?KLzhIF6dg+k8uR6KijUWmGrEMlNyasNpiGX2XRoo9iwDISawi2FyPyc+DR6N?=
+ =?us-ascii?Q?DIbzvI0w3M6DvZLMGYdZAN61VZjme3D9kghrGRJ2zC/BM67CJeJsI/2X21yM?=
+ =?us-ascii?Q?yaDEdY96SnfaXk636WtPGAiPZV3VcDMV1HkcgYEsCaEF/onlNYbG4OzRmKgi?=
+ =?us-ascii?Q?+D5yebk1noeNDKH17rPTBx6GAeX2lq+w8DBZcOWtb0hBaiZG7DbtMXhO1fJq?=
+ =?us-ascii?Q?36i5U38ZXh9lu6Yk3xmHtIpuhJV7NQKhMbA1wHuf8DlUwLVyCL3uAoZ07F/k?=
+ =?us-ascii?Q?n0sLjE0JxJPK3cCBfnKTJjFhJV+z0TtTbNVVPFtDRSrgtGhJwFqU/CUSVF1L?=
+ =?us-ascii?Q?Y1xhcMHBdUCiY6nfnDrAd71FVlXQ1FieXZ0tMoVkpgeeVA7fc64y7hTy0L64?=
+ =?us-ascii?Q?wAvp+Te3F2tFbnUPII+a90VscM0wcoM5qaVi87cKtsqKsBSWbljh+wUPv1CQ?=
+ =?us-ascii?Q?YKMWgmE5zVMfuUKImrJeEE7YHhcvnsH87llvnW5Lh+w/L6Rfit3cy4Qyu5wx?=
+ =?us-ascii?Q?vH0ejvoFgU7PLxecbBjVeVRU0jXDMVEyX7RwE7j2M7kr8o/J6+hGqV2NsA4W?=
+ =?us-ascii?Q?dCNYA4muooeOD2nYZlLjOwCqIhci3A0GQtZqMjSssOiaVQz6A1QkZB9sGCIM?=
+ =?us-ascii?Q?T5vyr3C5EoLBZuI4DxWPIENsvZ8Jbu8VOK4XuRr9lS3T3Wh6g7qETzDlZxIK?=
+ =?us-ascii?Q?adE/Gn56y+qJv2nyyFtM533h3G5+888rzth4N+hxFsqRac3bIU7e2r5rIE5f?=
+ =?us-ascii?Q?0Pbe5uBP+laPC/JAJXU1Ast6JzqXTJuCibThqyx53jSVR2LLeDe45tffvyXz?=
+ =?us-ascii?Q?BUoxaLWgkcNMMEZJsfBgeMINg+Gr2YnsN+efzeYj6/md/4pDCvd0myRnNkzy?=
+ =?us-ascii?Q?qc2h7F4+bqHGoh00nZ6dPxOcdfHi3JiAAIMCJF2+I5cTU5QvqEZ4mcmRKih2?=
+ =?us-ascii?Q?uHMhA0+RKinawst8ULkMai8mRy+OSrJTIoA7fGs5N3bGYD2iKiA90NMUmAhj?=
+ =?us-ascii?Q?x0F1RziWhQ=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d611c2b-6471-4199-27d6-08df5531fc66
+X-MS-Exchange-CrossTenant-Network-Message-Id: f04fb51c-c794-4fde-5012-08df5531f6ff
 X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:48:48.7225
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:48:39.6595
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ajRMTuyMX6Q1iBpXywvqr0je8UumFOrh9DZGJfBBM6xFtPdYob8nSncSPNx/EtUEAquq4AcDiF/X+RRIEYOaqA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8P189MB1047
+X-MS-Exchange-CrossTenant-UserPrincipalName: ywC7+Wwgmb09lUNHdCqeUxn+10HFSwTli/DxIZyJuOIK5zxa7A0cOAkEY86ueSaCGQdZXpp7MPFL2PRnCnYHdg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB1282
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 13:48:53 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5701
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5699
 
-The test failed on a host whose coreutils is one multicall binary: it
-refuses to run as /dev/fd/<n>, the name the kernel gives a program
-executed from a descriptor, since that no longer says which utility to
-be.  Exec this program instead, in a mode that reports its arguments and
-environment as env would.
+The test failed in a default Docker container: open_tree() returned
+EPERM, because the default seccomp profile only allows the system call
+with CAP_SYS_ADMIN.  The kernel itself asks for no privilege when flags
+is 0 (only OPEN_TREE_CLONE and OPEN_TREE_NAMESPACE are gated), so EPERM
+says the call is unavailable, not that pseudo got it wrong.  Add the
+probe the other open_tree tests have, skipping on EPERM and on the
+ENOSYS of a pre-5.2 kernel, and the wrapper's 77-to-255 translation
+that goes with it.
 
 AI-Generated: Uses Kiro CLI (claude-opus-5)
 Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
 ---
- test/test-exec.c  | 22 ++++++++++++++++++----
- test/test-exec.sh |  3 ++-
- 2 files changed, 20 insertions(+), 5 deletions(-)
+ test/test-open_tree-syscall.c  | 18 ++++++++++++++++++
+ test/test-open_tree-syscall.sh | 16 ++++++++++++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
 
-diff --git a/test/test-exec.c b/test/test-exec.c
-index 82ceddf..0c930b7 100644
---- a/test/test-exec.c
-+++ b/test/test-exec.c
-@@ -8,6 +8,12 @@
-  * execl() keeps the caller's environment; the others pass only the
-  * VAR=3Dvalue arguments given, so pseudo has to add its own variables bac=
-k
-  * (or leave them out, if PSEUDO_UNLOAD is among them).
-+ *
-+ * fexecve() runs this program instead, in its "print" mode, which reports
-+ * what env would.  Executing from a descriptor leaves the kernel naming
-+ * the program /dev/fd/<n> in AT_EXECFN, and a coreutils built as one
-+ * multicall binary refuses to run under a name that doesn't match the
-+ * utility asked for.
-  */
- #define _GNU_SOURCE
+diff --git a/test/test-open_tree-syscall.c b/test/test-open_tree-syscall.c
+index 42eeb37..d7e7407 100644
+--- a/test/test-open_tree-syscall.c
++++ b/test/test-open_tree-syscall.c
+@@ -3,6 +3,7 @@
+ #include <errno.h>
  #include <fcntl.h>
-@@ -17,23 +23,31 @@
+ #include <stdio.h>
++#include <string.h>
+ #include <unistd.h>
+ #include <sys/syscall.h>
+ #include <sys/stat.h>
+@@ -137,6 +138,23 @@ static void cleanup(void) {
+ }
 =20
- int main(int argc, char **argv) {
- 	char *args[] =3D { "env", "A=3DA", "B=3DB", "C=3DC", NULL };
-+	char *self_args[] =3D { "test-exec", "print", "A=3DA", "B=3DB", "C=3DC", =
-NULL };
- 	/* argv[2] onwards, followed by argv's terminating NULL */
- 	char **envp =3D argc > 2 ? argv + 2 : argv + argc;
- 	const char *fn =3D argc > 1 ? argv[1] : "execl";
- 	int fd;
-+	int i;
+ int main(void) {
++    int probefd;
++
++    /* ENOSYS means the kernel has no open_tree(), EPERM that a sandbox
++     * refuses it: Docker's default seccomp profile only allows the system
++     * call with CAP_SYS_ADMIN, while the kernel asks for no privilege at
++     * all for flags =3D=3D 0.  Either way the call is unavailable.
++     */
++    probefd =3D do_open_tree_syscall(AT_FDCWD, ".", 0);
++    if (probefd =3D=3D -1 && (errno =3D=3D ENOSYS || errno =3D=3D EPERM)) =
+{
++        fprintf(stderr, "open_tree syscall unavailable (%s), skipping.\n",
++                strerror(errno));
++        return 77;
++    }
++    if (probefd !=3D -1) {
++        close(probefd);
++    }
++
+     cleanup();
 =20
--	if (!strcmp(fn, "execl")) {
-+	if (!strcmp(fn, "print")) {
-+		for (i =3D 2; i < argc; ++i)
-+			puts(argv[i]);
-+		for (char **e =3D environ; *e; ++e)
-+			puts(*e);
-+		return 0;
-+	} else if (!strcmp(fn, "execl")) {
- 		return execl("/usr/bin/env", "/usr/bin/env", "A=3DA", "B=3DB", "C=3DC", =
-NULL);
- 	} else if (!strcmp(fn, "execvpe")) {
- 		/* searched for in the caller's PATH */
- 		execvpe("env", args, envp);
- 	} else if (!strcmp(fn, "fexecve")) {
--		fd =3D open("/usr/bin/env", O_RDONLY | O_CLOEXEC);
-+		fd =3D open("/proc/self/exe", O_RDONLY | O_CLOEXEC);
- 		if (fd =3D=3D -1) {
--			perror("/usr/bin/env");
-+			perror("/proc/self/exe");
- 			return 2;
- 		}
--		fexecve(fd, args, envp);
-+		fexecve(fd, self_args, envp);
- 	} else if (!strcmp(fn, "execveat")) {
- 		fd =3D open("/usr/bin", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
- 		if (fd =3D=3D -1) {
-diff --git a/test/test-exec.sh b/test/test-exec.sh
-index 4308631..8d8bb5e 100755
---- a/test/test-exec.sh
-+++ b/test/test-exec.sh
-@@ -2,7 +2,8 @@
- #
- # SPDX-License-Identifier: LGPL-2.1-only
- #
--# Run env through each exec function pseudo wraps.  The arguments must
-+# Run env through each exec function pseudo wraps, except fexecve, which
-+# runs this test program instead (see test-exec.c).  The arguments must
- # get through, and for the functions given an explicit environment, an
- # empty one must get libpseudo back in LD_PRELOAD (as with env -i), and
- # one with PSEUDO_UNLOAD must not.
+     if (mkdir(TEST_DIR, 0777) =3D=3D -1) {
+diff --git a/test/test-open_tree-syscall.sh b/test/test-open_tree-syscall.s=
+h
+index b3cd550..dc648e2 100755
+--- a/test/test-open_tree-syscall.sh
++++ b/test/test-open_tree-syscall.sh
+@@ -1,9 +1,21 @@
+ #!/bin/sh
+=20
+-./test/test-open_tree-syscall
++# rc 77 indicates the open_tree syscall is not available, so report skippe=
+d
++# (255).  Either the kernel is older than 5.2, or a sandbox refuses the
++# system call.
++run_test() {
++	"$@"
++	rc=3D$?
++	if [ "$rc" -eq 77 ]; then
++		exit 255
++	fi
++	return "$rc"
++}
++
++run_test ./test/test-open_tree-syscall
+ rc1=3D$?
+=20
+-PSEUDO_IGNORE_PATHS=3D/ ./test/test-open_tree-syscall
++run_test env PSEUDO_IGNORE_PATHS=3D/ ./test/test-open_tree-syscall
+ rc2=3D$?
+=20
+ exit $((rc1 | rc2))
 
 --=20
 2.53.0
