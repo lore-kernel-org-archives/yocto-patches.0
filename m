@@ -1,168 +1,210 @@
-Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.64])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12329.1796737707952970819
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.58])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12330.1796737711099749683
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 08 Dec 2026 05:48:28 -0800
+ Tue, 08 Dec 2026 05:48:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=jswwmjut;
- spf=pass (domain: est.tech, ip: 52.101.66.64, mailfrom: david.nystrom@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=CMzNXT3p;
+ spf=pass (domain: est.tech, ip: 52.101.65.58, mailfrom: david.nystrom@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rr8JGpIcF35vvwHDxEPRwOE99HRyi7wisjeilp4m8y+SRj29ocAPb3JwQ8tCu1J32uE+Mltij15Z3WyIgr5mVGYC43+PT36UyiqEO/Ve5J3or4ZxTjZIspKko1hJztGEKGMWtsT6qwLPgkBkAHV+MfTSEdu45QfDG7MDlBgxy+8OiaFcWaiFciGnaORyxEURZntzVniWaEyI/ItmHM/0fr8p7iI7O1x/y6qxee3FJ9HrR8Dk50PqE8lEg/jQENtaPytGPWIXKT1ibF/96PCl7kKwxvrOMVGtbIlfTfQ9+13KYtEweJQnOARr1xe2KtcZmVixMTvgpRgfGAGRoRKnUw==
+ b=wzy0DWoXh8uwmMGf0kvIXNgIE/b5TDEFiStWlsFMuac9AMAapUIoUnWGCtKWgjcQ9YpFs5ZKQzn6tvhpNaBulCFvOLAZlhf8BoUii2NthbzTSpgZ1Zsevzg5ny3VwuZCIUSd6/h9o2XuibDTusXrOM/hcWlHORQib6BTTt77ol1PHPud+gvsgJSroYKob4hGatvpf7+Ek4UCxTNe1UPN0qZbOoHyXMxVb0WIOKZtA3+mb+oInkoTg6tWOOaxWG5IUyJ/5IfhATFbUaTLyP2L/TFXMrpG78aT/Dn8qVIONx+gAGplBlK7Gojpr3F7Uiyv6p38q5RzpVq3bPkivD1hVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ngasg6Z/8Dtu9ZwI9+nGPGhRuXhXIrpaJkNiGTh/GhQ=;
- b=amknoWqRgi1ngs11P9yBHkjW1KVtT7aW9HPR1mb7m+k1Krgbpz7skf3Nglba32cksYphAOT+KEIfRftWA0qvNtL2qdeK6F2lLEb2pON5q2SNfb1MSFzJAO20OIIAQ1D5Ou6RhA+zvnBvE65ms6RDPW35papBprdxkt0FH4l7ou3NOX4sXneAghEC49JM9sMDwttcg906h991MEvujoeTEFg9Q9WYgcn4tUxTsAzkdALwZjhLr5S25vCVfbDYhEI1mWo9xsb5mDl9g7ejIJlf5imEt89Fefik/9c8KWXLpxNRce05QaqwvC1i4FLA7YezpcMGjYxmI3oRUnLUVr/FdQ==
+ bh=iAm2T9B3u9BkdFYvHNAqlPEJLYbI4z3tg+f8DuJyV6w=;
+ b=bHBv47dLu3NFwyTa6zEhkSu8wNYFycYVSaHoAMXvbpcyMWvMfdniRQg9NdespRWcJXZUfw+CHesCZrhvnj9bm7BWu6hZW9lwY/TBfcI2EDC9odTpWHiJnr4n2lerW/t/8xKUC2IaSmQp4Hkc7JF8pJNlepWIhXgfHLkyvOvTaGZepd2d5MkgJW2/aoHVMaSQJz0hLF9vdmp1okUBD1/jsl1nvgDfUkiq0hzCbZ5iTUaS0B2R6FHFwd9ES5WBf1/fcnqMNaXvwf4Y3Wsjjg7PwCMwkZxLkKujsmxG0x4IjRSsZkbSyGKuFt/9rEzRRhan+UxfT2S/ohmBV1sOZ0O8cA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ngasg6Z/8Dtu9ZwI9+nGPGhRuXhXIrpaJkNiGTh/GhQ=;
- b=jswwmjut0yGJ/LEHaUjRCwMWAn7RKds2LqOhA2iI73t0Eog78ADK2LH5lEYEajDSWhCgA3wsG3YcgRgo/QXSGWQgiOXEyQ1+f2Z7+n+dwUgYpvTl8xjuC2UsLRFYcb/UY/Kc9x42nl4YBMVAUpzi5dIFxul+PoN5G0Ku6QkZ+auYFwRWBluIWZ+C2eWPj8igIX9D1QOOXhXtnTF3Xrit6u1a9uuXWLIDclytd8icZ6Co4LhnYWDZJ5au1LYeceAJGtzYt5xPbt31QyVyYN1pjTslR8HjKbN4yWov3GWUHhol3SEzTGbHbhJPa4C4uTLrkIcCicZa84SfnVzI++2UDg==
+ bh=iAm2T9B3u9BkdFYvHNAqlPEJLYbI4z3tg+f8DuJyV6w=;
+ b=CMzNXT3ptoELAwaWL/zUId7SxJR9frtU8POcgpEZtYVr63nGedr7OJqezMSh88iyZGG8g2yAPB80+emIO5ff+yuGNI2hqdgVKfGgsaSIkNkSUOEW+l438eyqEDhdEIBOVGyJrKaNpd1QAravAwg+ikdsilM3bzEIDweSV+W7RkoDVk2Us6zSxF23AWtGl7ZL1BqyQPuOKeS3fVlx8iu/vhIi7ZE3CIAlCsQf/sBGPaRrIqUX2/zIb4w2uZ2HC4T4AQE5jPgAhWYr3jsTV5eBm/aHxbMqacgzyU73VmMi6GUKYKYd3RodclfQ6p+aJMtIJKOzUiT5PsrK6LaOVj463g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by BESP189MB3342.EURP189.PROD.OUTLOOK.COM with HTTP
- via P2P; Tue, 8 Dec 2026 13:48:24 +0000
+ (2603:10a6:150:606::18) by AM8P189MB1300.EURP189.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 8 Dec 2026 13:48:27 +0000
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 13:48:24 +0000
+ 13:48:27 +0000
 From: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
-Subject: [pseudo PATCH RFC 0/7] pseudo: Fix tests on various env variations
-Date: Tue, 08 Dec 2026 14:47:43 +0100
-Message-ID: <20261208-multi_env-v1-0-02b925c18a38@est.tech>
+Date: Tue, 08 Dec 2026 14:47:44 +0100
+Subject: [pseudo PATCH RFC 1/7] ports/linux/guts: close_range: Unshare
+ without the unshare() syscall
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQqDMBAFryLvu4GYaqBepZRi4tpusVGyRgri3
- Rv1c4ZhVghFJkFTrIi0sPAYMpSXAv7dhhcp7jLDaGNLoyv1TcPMTwqLurauvtXW6sp55H6K1PP
- veN0xCaVuxOP0ktyH/LyPsG1/LGlNn3UAAAA=
-X-Change-ID: 20261204-multi_env-3ab5956604bc
+Message-ID: <20261208-multi_env-v1-1-02b925c18a38@est.tech>
+References: <20261208-multi_env-v1-0-02b925c18a38@est.tech>
+In-Reply-To: <20261208-multi_env-v1-0-02b925c18a38@est.tech>
 To: yocto-patches@lists.yoctoproject.org
 CC: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796737699; l=2125;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796737699; l=3679;
  i=david.nystrom@est.tech; s=20251215; h=from:subject:message-id;
- bh=KqfzGtDr5mS2vbVyloK8kBo9FVgq0qjted7INi0pLbo=;
- b=kJ28B3xKPDI4vwyseFDjMI0ofDKTPZjL+u+2rbnTBCVM9a2wFHA4Wd0soz/os1j8PNrJUpEo7
- ZTQtgeBcGEYD/bmLUUI4tHJyDNOP47k4bv+ddejKTZiCT2w4h70qQtX
+ bh=pVyzoCRSjWxRHDDAQQ61cd+O5Hf0ZqBTyq59rb2IbzM=;
+ b=/rFa313tcgrVcn51v6Ee6a5DPFexNgGOpSPiEaLPgKZWh8l2T7xPPtog1CxltynoVBkbMhrY+
+ G0SfoMw9K9oClZn8m1vqjJqacPsLsiOsswpiL/XSoySpKZIj7MfOlp0
 X-Developer-Key: i=david.nystrom@est.tech; a=ed25519;
  pk=4E3iRjA+3w+a4ykfCHDoL5z4ONs9OcY4IN3pTwIG7Bs=
-X-ClientProxiedBy: DB8PR06CA0060.eurprd06.prod.outlook.com
- (2603:10a6:10:120::34) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO4P302CA0043.GBRP302.PROD.OUTLOOK.COM
+ (2603:10a6:600:317::16) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:150:606::18)
 Return-Path: david.nystrom@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|BESP189MB3342:EE_
+X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|AM8P189MB1300:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 989749ab-7ad5-46d1-bff7-c5e46b3cf5a9
-request-id: 0df8d030-310d-411e-c3e5-08df5531edb6
-X-MS-Office365-Filtering-Correlation-Id: 0df8d030-310d-411e-c3e5-08df5531edb6
+client-request-id: 253badca-78f5-4b00-b7fc-1e9122591a22
+request-id: 19c92ea3-ce68-4968-09e6-08df5531efee
+X-MS-Office365-Filtering-Correlation-Id: 19c92ea3-ce68-4968-09e6-08df5531efee
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|6133799003|10067099003|261009223027099003|18002099003|3023799007|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|56012099006|11063799006|261102123227099003;
-X-Microsoft-Antispam-Message-Info: SM5St337van3oISClJDTG91wu9eIEt7MUwcRJ74eolgC8HOC/yehKr2Y7PhwS+OcV8lOwJuBNRNJ5Oa1oJCmUlNhPt8Hq4xPHuDQPBnTlO7RUZsQMiWx1Vt4hQRzPLXnGeYInPqFaRNBv36EnFgTMEHamPuXn7BDCtVGzW9NHwvVJMevba+eRz/OH7qygaH41G526sMFgig7U0H8gwuT5tBYRZUDIeRaBIb2dOQxFtoNYdUaGAxJN3Ze2HjFqC91JR7bOCWOtq9NeXuquMPpNE3fXjM5TbnbhemxrNUSMLbzmzqwUedUZacB713fOYDQ/5qaN4e9b3dwlmRfyL1eTV2nfK5O6Q6MLAM2MZ/0aBcW2sXeuhtF1d7kbAA1M0QOzpo5DLtsnwnQhf8EhEL6/IP8ii+Vq9uZBwQrzf5n827dKFaUpOAMgGu557Xr5cqYeH9SqEt4MAlvEgOQwLJETEpRyJxnLx88qmuIAx4D4cfNpR32rD9SVKYd2BSqpaWfdUuHniAQrNNBFjWV+G+VGrvhIfmJtNki3BPAyePlOX7RYucCZwV1TnnVMuN1OR7CnfPAQ9+JTLHCcBNgIegF59yOKEnUaJfNZD+Sp0Fqofneg/MNLOTs98DJ2YZY6enPds0/fQ+5woLnlRw9+pudulUmomsavjzIT4USXGtmC2A=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(6133799003)(10067099003)(261009223027099003)(18002099003)(3023799007)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|5023799004|18002099003|22082099003|10067099003|56012099006|261022105027099003|261022075727099003|261022113327099003|261026130827099003|261026121527099003|261026135527099003|261028144727099003|261026140227099003|261021133027099003|261021135927099003|261021121427099003|261102123227099003|261022115727099003|261021123027099003|261021130227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: 7t/MnwqtfTyJ2fF2EXNzrueRRUT0V61B9nc5hnI4oo3AhiDFq/hfRq+fVxw4li/DCTxKwaNjnQ9+Mh/S1FKf2ZPUT5TGKRYwHaQWjW93DUk1Yc/AetR75/bvzC9y2B0/9QH+h74akAt0Gkl+4qNh7wbgZHWpCMbvjRk+m1uJD2qY8Xhu5HUkhQnuozqPbUD4x/liGDKskDdcxKjyTa0ey61zR88Ee7XcvfzHPfLzSnJlOXEnq8XxJupj/qIk5J1KyKgOQ0pXJzvKTTw8PocHJoI/jrqvT9TU9nLJg3UIVc95t7dgQ8rwm2gtVGNSHp+UKh2h5ViehbwrzinyF2PTAdL9jRjK+XgkOHDrJF/FaZTmZH6973ZhdAr+jL20DGo3YEXpa1NA22hvOx3OL57eUp7Ca228t1w1QWlWJjN+6er/VEHAmeMyggZlstGj1mkFBcFjNVPuqwtPOeiHLFGL+ggktsxzSv/4+krw5xWSO4+2msvXUIZMLr3zbnXwltFUiUxVdjAErDsOB0xzqNFPwdPvX65tQmjwTJdhQn+MxRejXgtmKJtBvDdZvL6hSvEtFLaSHG6MLZ9PVYveJhEtJLoU35Mao0KBxHHTHZZ2PFpH4NMuWW+KzQ8dZmqQ/QwBSh9AjckRQlRXTRIT5jfArQ9cPvq3xZW2Jsscm++z8/U=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(5023799004)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261022113327099003)(261026130827099003)(261026121527099003)(261026135527099003)(261028144727099003)(261026140227099003)(261021133027099003)(261021135927099003)(261021121427099003)(261102123227099003)(261022115727099003)(261021123027099003)(261021130227099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?GMNeBtl0fBeIAvJ8pZRdfRzgRcilQl7LEq3U2FjlzYlzTBMbtyldRqqGOsOE?=
- =?us-ascii?Q?R3Yy4FAd8ylaUPImQWv/RkM06Ibtc4c67PivoIMiBCOZ3XG6zN4Csx85AJFj?=
- =?us-ascii?Q?QmtA1EWXyA9F4QfchcijZVf/0pTnpIzN3h5oc9ravSjXFTk9smXKce1Rzxo+?=
- =?us-ascii?Q?OT4nnsGrnAr4CSQctDZo4H8gaTdMp14EMiZ/6As99cOGL4kOOGpOA0p1m93w?=
- =?us-ascii?Q?PfmQezvMmhhrzK7uuMDLOIRjXouaImmXo7INReHrn0Hn0/hFv5YA3THIbpk1?=
- =?us-ascii?Q?zmcEGz3F+fKWzMk4Jzmx7tazk19I/v5ZftRqJPi0UqB0Iiooxd6C0gKoeJ9O?=
- =?us-ascii?Q?NxC/QVPHOQOzH9T3kLMnNmQmjJ0/fNuvunhE/mGl3wkNZ713SxizHDZr1FjU?=
- =?us-ascii?Q?A95/ZMQMsavh4pW6m5vxGGc3j8r+LSX3Cbv0GsSLk+DNAdKWvtADL2jiWgCr?=
- =?us-ascii?Q?d9uxWQUX70U40NjJQVUqG4YJzNNmbrSPcScAW3TaiSGrekLhiq219Z8xmDyj?=
- =?us-ascii?Q?L8aZPt9/JWEek+1SMy++W5C0SKLm1ABlLMUGq8BHpJw3SOHPwLkLxSnx9mKe?=
- =?us-ascii?Q?aTlvDTcT/6Dak3Fq8+yRc81sZJgANFX5DgTG5vPjrlgodmuc8q3SDMlEuLfb?=
- =?us-ascii?Q?yzv4ki7Gn4SvHJ4V9lvrsKG9A9inGNTVArW8c15Wew9W9xRvXWPdfZRP+Jg6?=
- =?us-ascii?Q?HbV28HOS0N3PfIU//yq4Ycax/IGdyn0VAT5zfB4mNaJjkkaOz9O3ol1+VaBT?=
- =?us-ascii?Q?rkOCP8SVUtzqPJLTvuTkNhsd9UTXpzDUJz4ZhyRJ1WMoxkG2EYCADsyJ9S98?=
- =?us-ascii?Q?L7ZYLaxGWC/1Yddk+WGbNqT2rBA3D1PVrp62LNOC20QAbZqA0ABaNatdjUHP?=
- =?us-ascii?Q?R2OBSWG6omZrug9/+UCCkLlH2K6VRedNRtz/JQtIwZmC9lp7CZ84WyQDUBLE?=
- =?us-ascii?Q?HK4Ad/izHJ5V8zcFFytuEcdawCZfhHTJoDp+OLkeCK9RaGDWVYzHBItTsbY0?=
- =?us-ascii?Q?8nooEnnhNh58yzIL69lnET49ttSuxTbUcGzyLvKpit+9QOlMu6Le3n4hUsnB?=
- =?us-ascii?Q?Gfs3IvzRj+pDpHwhyeXvFLVYVODBUtfHD7cmx2dpbHUsXzO9/h8i7P7Dmg3q?=
- =?us-ascii?Q?XJCNHBnc2K7/O3eUtzOFwjzQSyZstewSorwOObVcjufIf37j6guJdAQCUI/F?=
- =?us-ascii?Q?SP776WYC4zi8k1RbVdk7K7zaUxWPUFh6F+TKF+9qDxNEjKFf94jO8aQ5/PNo?=
- =?us-ascii?Q?WX+3/yZr0ec6hOAbfTf6121nqralZWDk3x+tl9evw6DdL8QmomhuVeG0UuPz?=
- =?us-ascii?Q?cvSFcKWo5NvkfR/K8mXdDBvPNWBIqBiRDRVBufA95aWMvleLZRQ+B4pv/ReZ?=
- =?us-ascii?Q?5EfQPYtX8sydpbihOXXSS1zAZsr3HgaEqe9vEmLZ+49naJdxGb1OrRqsDw6K?=
- =?us-ascii?Q?M1zAOiJAElgjO8AiHoX/yrVTuMITLtcC/raOq5OFJOifaLQbKDyiM4vgJJQG?=
- =?us-ascii?Q?pSZek2DjI65Qa1vkftycq1GjJMMv65lBpXZqJ+bbCfR1EoHwmU0ANb7kYCpz?=
- =?us-ascii?Q?SBHRxiVqNL5CDhwDdI3dgMtmv7xy/cmIl+9c7o+APK1wlQnPIAtD3a8wN5i5?=
- =?us-ascii?Q?ZQ2y9/tiSuRQ8WVfcwSTrH/kgfVyDQvjC8kHGcDMpjce7Q0TruDeNpotsNCJ?=
- =?us-ascii?Q?pWIr54hJCicAHsW3EiYHhI1PQdnpXR321gi0/F87cLa4GWwTKijDPm0ZCIUa?=
- =?us-ascii?Q?ucm/tWiLSg=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?v0wCvw+MG0zke2WD0xLeTyWhYR4aiAKFYRHp+bnk9TEhCWs9EfJcnsP7zS11?=
+ =?us-ascii?Q?hX+qFLTKksm/yMGwRCfbspsZCbm4E9qJ26DHisWxU2YALCsm5Zs0wb+jzKsw?=
+ =?us-ascii?Q?nK+X72zDC6J+L0RwIjTcPLdlXZ+Wxg6E84ELPg+lrNrJz7rzQAPdFsjk5oHQ?=
+ =?us-ascii?Q?zab5/qUCIRfF4yT4QIMsYTpw6HvIUFY6djZRyuraLBrUhVml9m4sZABjZusv?=
+ =?us-ascii?Q?RBVbjMAXgH9vHg3vu6VSIMqr9F6ahGPZhLrJF2J30xN5JvlfaQp5jH0IwQlO?=
+ =?us-ascii?Q?YJ1B7/p47lAkJZ6FJ7Ui3H1STFQcuIpZZf7Tb2YwCLbjTefkotlRDA5pAvcg?=
+ =?us-ascii?Q?Nq33OdgxJrDyiiR/MZpKGfHxDqbZTgheN7UamSXRwcThYekcOfTjQ/Vd8TNf?=
+ =?us-ascii?Q?nX4pD6QtTNDhYo5a/hjLh1f4xkKDNjGu8Od2r1VGRrQhdV9hjoTw8KfYktjm?=
+ =?us-ascii?Q?+EWuvGee9h9caX80RBmXlEAxYujMCtxT1FHFrMPzIJ+/V2o6x/Q6w4x0Iw/X?=
+ =?us-ascii?Q?EWJGTcVdVyukRw0tf5F5Q7mQ6mVNxvhKY8ibu14xCd14MxJz9HxYLQC+uxr/?=
+ =?us-ascii?Q?f0VsqOdphlaDmJOj07I2/rsMz3ZSgUyaM0kjGdhNpZ2+fmBaHVQlYFaybTdW?=
+ =?us-ascii?Q?vglECKDtzowpEUEFtV71gtSQigkglNGjB/GMt7n0QQWyNtTjPcUsyOvkOjwF?=
+ =?us-ascii?Q?BBL+eyHyyEeOet3iA7wfTkTt6F/woKSOlAtr/fPrHmCKHFBWZltbE1avSR/9?=
+ =?us-ascii?Q?N83iWvl6XgraCgi41Ae605M03Tx7EHK3tFQYfD7cE3NhRGMadIf8fIm1z6fg?=
+ =?us-ascii?Q?skCVFuwWZNlLPYPq2BIQUP1sUPcfzIFk870igzJQVp3oN4X6mODYnuOjHG3D?=
+ =?us-ascii?Q?/PhENBP9i/Gc6foi0tI1drLctPTJYqisFoh+mHYXl28YyV7gVyP5J381cz8F?=
+ =?us-ascii?Q?GRuoHCqOU53LquT55Qbw7M5N5ibRgZZ+6BRjv4nwpPb7QmSqnbwI/dxjUi9e?=
+ =?us-ascii?Q?/y1/CUXsHBD9NhIfxqphT1ZiObxGul9EQAZWmlxOOS9/WX2hD+jmVyiRD8lH?=
+ =?us-ascii?Q?MrPODfPkXvWPfwWbZJOZ7n2SxJFEmwWqrBmSNdJwVc3hkXpYBGoChkfUwCvz?=
+ =?us-ascii?Q?HIIgAE/WGNa+VcJ8IWLJVE+MY4N+nQdc2NDK8FxXile/kaQT66CNbSYKakP9?=
+ =?us-ascii?Q?w+Q+GVPy6cI2UbrqADkZLHLKAMfCv7g1qkiHPeDkqTVzWNEPkD7Y6+O2L2AC?=
+ =?us-ascii?Q?eSPvAUIIvtFyn11cEROSkKByd3TKx19fp1cH/HGNGX6HbdMUmfrcaWtZFKbs?=
+ =?us-ascii?Q?IpT8XOi0aHoJS73zNg29ttwIcbFN9geZe6maDiUYKqBE+OA4CGmBPf9moPBW?=
+ =?us-ascii?Q?HDj741JGGYjj1gThKYl63jRfEpg5cXFGhtuFKybaTsIgMRm6x+Ot/NPXitKl?=
+ =?us-ascii?Q?hu1P1NqasP7neaSWB1isD6htpzFewNRnsACXPsDstpbVB39q1AJfvkpdGx9H?=
+ =?us-ascii?Q?q58BGygZVpUuHLbDoATlY4k1JnpeZxUYUCcsitbn6DiimGbYNJkmgNVb2RlD?=
+ =?us-ascii?Q?ueXQxwkBcuwiwv9iq/CFe9ZCT3CgPCJVCQkC8x+T2tmsVeX4DVWL6nomiX5c?=
+ =?us-ascii?Q?0mlIwMoNyz2XGTYDHXfyhjnIVMeqOSNtWOd4IbTyZx/jzDjJ/rnaqDvYZp6F?=
+ =?us-ascii?Q?089A2tYYfZnqlNnU9A0XvXkNHSbcuBZrQfN/HdYO7e5Pameg9Nj4ipWyghby?=
+ =?us-ascii?Q?xQdkbgP0GQ=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0df8d030-310d-411e-c3e5-08df5531edb6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 19c92ea3-ce68-4968-09e6-08df5531efee
 X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:48:24.0774
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:48:27.7979
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JMiQTlzcw4n+I00Agz671oHbs6zBVgRulOxpGs9x/OWz6qOmIYp6v1xifnMZJq22QrI18YurIulLUI1zr9Rhtw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESP189MB3342
+X-MS-Exchange-CrossTenant-UserPrincipalName: SNSonEiUpdgA6BzAIXIHYPrmubPpLcjsCpiYnbmNtHgAPOKFTzjCv5nnrh8/CcEXnUsRWRunz3UUyuSg9CziWg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB1300
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 08 Dec 2026 13:48:33 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5695
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5696
 
-pseudo needs to run in various environments, make sure testcases
-are skipped in cases where they can't run.
+Before patch: close_range() with CLOSE_RANGE_UNSHARE returned -1/EPERM
+in a default Docker container, because the emulation went through
+unshare(CLONE_FILES), which the default seccomp profile refuses without
+CAP_SYS_ADMIN, and 0 on the host.  EPERM is not an error close_range()
+can otherwise return, so a caller could not recognise it and the
+descriptors it asked to close stayed open.
 
-Also, Fix a minor issue with close_range unshare on docker unpriv.
-It might be even better to reject UNSHARE flag when seen, since it introduc=
-es
-another path towards thread safety issues. This fix
-ensures consistent behaviour across envs, but introduces the thread
-safety issue in Docker envs as well.
+After patch: 0 in both, descriptors closed.  The unshare comes from
+close_range() itself, over a range above INT_MAX which can hold no
+descriptor, so it unshares and closes nothing and needs no syscall the
+caller has not already used.  That leaves the unshare() declaration and
+CLONE_FILES in portdefs.h unused, so drop them.
 
-Document thread-safety issues with fd unshare.
+test-close-range failed in a default Docker container and now passes,
+with the rest of the suite unchanged.
 
-Host failures are due to Rust coreutils, with nonatomic 'ln' on local machi=
-ne.
-
-'make test' in tested envs:
---
-Host: 2 Fails
-  test-parallel-ops: Failed.
-  test-parallel-symlinks: Failed.
-docker default unpriv: 0 Fails
-docker+gVisor: 0 Fails
-
+AI-Generated: Uses Kiro CLI (claude-opus-5)
 Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
 ---
-David Nystr=C3=B6m (7):
-      [RFC] ports/linux/guts: close_range: Unshare without the unshare() sy=
-scall
-      AGENTS.md: Add instructions on runtime environments for test scope
-      test-open_tree: Skip when a sandbox refuses open_tree()
-      test-open_tree-syscall: Skip when the syscall is unavailable
-      test-seccomp: Compare the seccomp state across the call
-      test-exec: Run the test itself through fexecve()
-      pseudo.1: Document issues with unshared descriptor tables
-
- AGENTS.md                      |  2 ++
  ports/linux/guts/close_range.c |  2 +-
- ports/linux/portdefs.h         | 12 ++++-------
- ports/linux/pseudo_wrappers.c  | 11 ++++++++++
- pseudo.1                       | 20 ++++++++++++++++++
- test/test-exec.c               | 22 ++++++++++++++++----
- test/test-exec.sh              |  3 ++-
- test/test-open_tree-syscall.c  | 18 +++++++++++++++++
- test/test-open_tree-syscall.sh | 16 +++++++++++++--
- test/test-open_tree.c          | 13 +++++++++---
- test/test-open_tree.sh         |  3 ++-
- test/test-seccomp.c            | 46 ++++++++++++++++++++++++++++----------=
-----
- 12 files changed, 133 insertions(+), 35 deletions(-)
----
-base-commit: 0aad512ab73cb51f1deaed0aa14f1c6638bdd1c1
-change-id: 20261204-multi_env-3ab5956604bc
+ ports/linux/portdefs.h         | 12 ++++--------
+ ports/linux/pseudo_wrappers.c  | 11 +++++++++++
+ 3 files changed, 16 insertions(+), 9 deletions(-)
 
-Best regards,
--- =20
-David Nystr=C3=B6m <david.nystrom@est.tech>
+diff --git a/ports/linux/guts/close_range.c b/ports/linux/guts/close_range.=
+c
+index 1964c70..d2336d7 100644
+--- a/ports/linux/guts/close_range.c
++++ b/ports/linux/guts/close_range.c
+@@ -26,7 +26,7 @@
+ 	 * would close it for everyone sharing the table, not just for us.
+ 	 */
+ 	if (flags & CLOSE_RANGE_UNSHARE) {
+-		if (unshare(CLONE_FILES) =3D=3D -1)
++		if (pseudo_unshare_fds() =3D=3D -1)
+ 			return -1;
+ 		flags &=3D ~CLOSE_RANGE_UNSHARE;
+ 	}
+diff --git a/ports/linux/portdefs.h b/ports/linux/portdefs.h
+index e0addcf..9053518 100644
+--- a/ports/linux/portdefs.h
++++ b/ports/linux/portdefs.h
+@@ -35,10 +35,10 @@ GLIBC_COMPAT_SYMBOL(memcpy,2.0);
+ #include <linux/seccomp.h>
+ #include <sys/mount.h>
+=20
+-/* close_range()'s flags, and unshare(), are only declared by glibc under
+- * _GNU_SOURCE, which pseudo does not build with. <linux/close_range.h> is
+- * not an option either: it is absent on hosts with pre-5.9 kernel headers=
+,
+- * the same problem SYS_openat2 has below. Both values are kernel ABI.
++/* close_range()'s flags are only declared by glibc under _GNU_SOURCE, whi=
+ch
++ * pseudo does not build with. <linux/close_range.h> is not an option eith=
+er:
++ * it is absent on hosts with pre-5.9 kernel headers, the same problem
++ * SYS_openat2 has below. Both values are kernel ABI.
+  */
+ #ifndef CLOSE_RANGE_UNSHARE
+ #define CLOSE_RANGE_UNSHARE (1U << 1)
+@@ -46,10 +46,6 @@ GLIBC_COMPAT_SYMBOL(memcpy,2.0);
+ #ifndef CLOSE_RANGE_CLOEXEC
+ #define CLOSE_RANGE_CLOEXEC (1U << 2)
+ #endif
+-#ifndef CLONE_FILES
+-#define CLONE_FILES 0x00000400
+-#endif
+-extern int unshare(int flags);
+=20
+ #ifndef _STAT_VER
+ #if defined (__aarch64__) || defined (__riscv)
+diff --git a/ports/linux/pseudo_wrappers.c b/ports/linux/pseudo_wrappers.c
+index ebf73b3..c2027e3 100644
+--- a/ports/linux/pseudo_wrappers.c
++++ b/ports/linux/pseudo_wrappers.c
+@@ -77,6 +77,17 @@ int pseudo_capset(cap_user_header_t hdrp, const cap_user=
+_data_t datap) {
+ 	return 0;
+ }
+=20
++/* Hand the caller a descriptor table of its own, for CLOSE_RANGE_UNSHARE.
++ *
++ * A range above INT_MAX can hold no descriptor, so this unshares and clos=
+es
++ * nothing.  unshare() would do the same job in one call, but Docker's
++ * default seccomp profile refuses it with EPERM without CAP_SYS_ADMIN.
++ */
++static int
++pseudo_unshare_fds(void) {
++	return real_close_range((unsigned int) INT_MAX + 1, ~0U, CLOSE_RANGE_UNSH=
+ARE);
++}
++
+ /* open_by_handle_at() emulation.
+  *
+  * The kernel only decodes a file handle for a caller with
+
+--=20
+2.53.0
 
