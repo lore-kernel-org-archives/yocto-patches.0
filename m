@@ -1,43 +1,43 @@
 Received: from mail.savoirfairelinux.com (mail.savoirfairelinux.com [208.88.110.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8.1796833374948380800
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13.1796833381746937616
  for <yocto-patches@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 08:22:55 -0800
+ Wed, 09 Dec 2026 08:23:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@savoirfairelinux.com header.s=DFC430D2-D198-11EC-948E-34200CB392D2 header.b=yYusUy9J;
+ dkim=pass header.i=@savoirfairelinux.com header.s=DFC430D2-D198-11EC-948E-34200CB392D2 header.b=kR8Ckobk;
  spf=pass (domain: savoirfairelinux.com, ip: 208.88.110.44, mailfrom: tanguy.raufflet@savoirfairelinux.com)
 Received: from localhost (localhost [127.0.0.1])
-	by mail.savoirfairelinux.com (Postfix) with ESMTP id 26B1B3D8179C
-	for <yocto-patches@lists.yoctoproject.org>; Wed,  9 Dec 2026 11:22:54 -0500 (EST)
+	by mail.savoirfairelinux.com (Postfix) with ESMTP id 0D1673D815DB
+	for <yocto-patches@lists.yoctoproject.org>; Wed,  9 Dec 2026 11:23:01 -0500 (EST)
 Received: from mail.savoirfairelinux.com ([127.0.0.1])
  by localhost (mail.savoirfairelinux.com [127.0.0.1]) (amavis, port 10032)
- with ESMTP id yaKCoAGde7N6; Wed,  9 Dec 2026 11:22:52 -0500 (EST)
+ with ESMTP id VSzRHOp-34mL; Wed,  9 Dec 2026 11:23:00 -0500 (EST)
 Received: from localhost (localhost [127.0.0.1])
-	by mail.savoirfairelinux.com (Postfix) with ESMTP id 76E0B3D81784;
-	Wed,  9 Dec 2026 11:22:52 -0500 (EST)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.savoirfairelinux.com 76E0B3D81784
+	by mail.savoirfairelinux.com (Postfix) with ESMTP id 512753D81784;
+	Wed,  9 Dec 2026 11:23:00 -0500 (EST)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mail.savoirfairelinux.com 512753D81784
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=savoirfairelinux.com; s=DFC430D2-D198-11EC-948E-34200CB392D2;
-	t=1796833372; bh=v27hR+qKmlrXJlowIydyH4tNDwVOnKXbb6ta9nZ+ENY=;
+	t=1796833380; bh=a/8VlWmzsCgCeRBACFYDdmSOhQN85Sw3rDSVOcP9HUk=;
 	h=From:To:Date:Message-ID:MIME-Version;
-	b=yYusUy9JdRscoxVi42iMzgx5bv0xI2ALDGUE47E/dpgTU4oNZN8kYwwb/0L+j1N04
-	 DJd8FX1UPmFIDCU5Wg+JsspozSakMZnI+beMLAw0J/MOpAH6BY8CTtBlmiFpwqVniU
-	 Abp5yOnbyDG0+jgrZnX6khe6WGEL3dSuJDMgdyzJA/zXcn9svyV3p2ngwsOgDugsZ0
-	 qiYZtris8Bvs2uQgIfbxKkekvn4uqEWcwNi2fapJ6JUytvMnFfqASkgLrs7RSGVg5/
-	 HEMihOXKO96ghGN2Abtzx5nF5X/fx9RExLD+EslfXJy+9iSEe1Kr0jI1cCqZ/8BiKT
-	 O5VUfwbItxizw==
+	b=kR8CkobkBsI5ORbEk3pcz5DIJCG6w/OzYh0TpJMjzusKtOl976Z4XnayhuJw2VxaM
+	 6Elf1WCUJUJUZ4u80u+IQDsi8IfrLxUhS7qxj/c+lkQGJvIY60U7M/ck2dFoijNolZ
+	 S2UBEX5GDceaUUAZw6w5ltcYCKdHpPipmduCpcVIhkZZp2LYRm8q0zemmrgvhxopXn
+	 +Lm9hsFD6h1dWgrDyYDlbU184uxVglYAOjjQFd/leAXsrpFfqlemHKm4qgL21B29gE
+	 SolvWaVm71ixaGi2Kc10Jdm0ndXHBlkOsvLXofopL/MuihKIcHy4aHE2l1tFUh81FR
+	 jA1SVqxgeQFZA==
 X-Virus-Scanned: amavis at mail.savoirfairelinux.com
 Received: from mail.savoirfairelinux.com ([127.0.0.1])
  by localhost (mail.savoirfairelinux.com [127.0.0.1]) (amavis, port 10026)
- with ESMTP id mfju0qohPbNa; Wed,  9 Dec 2026 11:22:52 -0500 (EST)
+ with ESMTP id biJKDUdbGdKA; Wed,  9 Dec 2026 11:23:00 -0500 (EST)
 Received: from traufflet-desktop.rennes.sfl (80-15-101-118.ftth.fr.orangecustomers.net [80.15.101.118])
-	by mail.savoirfairelinux.com (Postfix) with ESMTPSA id 04A7E3D815DB;
-	Wed,  9 Dec 2026 11:22:51 -0500 (EST)
+	by mail.savoirfairelinux.com (Postfix) with ESMTPSA id D38A53D815DB;
+	Wed,  9 Dec 2026 11:22:59 -0500 (EST)
 From: "Tanguy Raufflet" <tanguy.raufflet@savoirfairelinux.com>
 To: yocto-patches@lists.yoctoproject.org
 Cc: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
-Subject: [PATCH 2/4] checksec: complete the recipe generated with devtool
-Date: Wed,  9 Dec 2026 17:22:42 +0100
-Message-ID: <20261209162244.158034-3-tanguy.raufflet@savoirfairelinux.com>
+Subject: [PATCH 4/4] checksec: adapt runtime tests to the Go implementation
+Date: Wed,  9 Dec 2026 17:22:44 +0100
+Message-ID: <20261209162244.158034-5-tanguy.raufflet@savoirfairelinux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209162244.158034-1-tanguy.raufflet@savoirfairelinux.com>
 References: <20261209162244.158034-1-tanguy.raufflet@savoirfairelinux.com>
@@ -45,143 +45,43 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 09 Dec 2026 20:56:50 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5717
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5719
 Content-Type: text/plain; charset="utf-8"
 
-Devtool was used to generate the recipe, but it needed to be completed
-manually. Also remove the inheritance of go-mod-update-modules because
-some licenses are not properly detected and need to be modified
-manually.
+The Go-based checksec 3.x no longer accepts the options used by the
+shell script version. Update the tests to use the Go-based subcommands.
 
 Signed-off-by: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
 ---
- .../checksec/checksec-go-mods.inc             |  6 -----
- .../checksec/checksec-licenses.inc            | 20 ++++++-----------
- recipes-scanners/checksec/checksec_3.2.0.bb   | 22 +++++--------------
- 3 files changed, 13 insertions(+), 35 deletions(-)
+ lib/oeqa/runtime/cases/checksec.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/recipes-scanners/checksec/checksec-go-mods.inc b/recipes-sca=
-nners/checksec/checksec-go-mods.inc
-index fa03180..0a41658 100644
---- a/recipes-scanners/checksec/checksec-go-mods.inc
-+++ b/recipes-scanners/checksec/checksec-go-mods.inc
-@@ -1,9 +1,3 @@
--
--# This file has been generated by go-mod-update-modules.bbclass
--#
--# Do not modify it by hand, as the contents will be replaced when
--# running the update-modules task.
--
- SRC_URI +=3D "\
-     gomod://cyphar.com/go-pathrs;version=3Dv0.2.2;mod=3D1;sha256sum=3D77=
-eba3c67c7d0691cc969be77dca27d3afbc4fce4933bb459cea8da00b8cdd3a \
-     gomod://github.com/BurntSushi/toml;version=3Dv1.5.0;mod=3D1;sha256su=
-m=3D45d78b80571999b6a258da0f21673da39e6b501349c033a4acd169437411d733 \
-diff --git a/recipes-scanners/checksec/checksec-licenses.inc b/recipes-sc=
-anners/checksec/checksec-licenses.inc
-index b26e618..d31a1ff 100644
---- a/recipes-scanners/checksec/checksec-licenses.inc
-+++ b/recipes-scanners/checksec/checksec-licenses.inc
-@@ -1,25 +1,19 @@
--
--# This file has been generated by go-mod-update-modules.bbclass
--#
--# Do not modify it by hand, as the contents will be replaced when
--# running the update-modules task.
--
--LICENSE +=3D "& Apache-2.0 & BSD-3-Clause & MIT & Unknown"
-+LICENSE +=3D "& Apache-2.0 & BSD-3-Clause & MIT & MPL-2.0"
+diff --git a/lib/oeqa/runtime/cases/checksec.py b/lib/oeqa/runtime/cases/=
+checksec.py
+index 53e6c1d..bf97b74 100644
+--- a/lib/oeqa/runtime/cases/checksec.py
++++ b/lib/oeqa/runtime/cases/checksec.py
+@@ -19,15 +19,15 @@ class CheckSecTest(OERuntimeTestCase):
 =20
- LIC_FILES_CHKSUM +=3D "\
--    file://pkg/mod/github.com/cyphar/filepath-securejoin@v0.6.1/COPYING.=
-md;md5=3D048cdd67beeeb4338809b85793683c91;spdx=3DUnknown \
-+    file://pkg/mod/github.com/cyphar/filepath-securejoin@v0.6.1/COPYING.=
-md;md5=3D048cdd67beeeb4338809b85793683c91;spdx=3DBSD-3-Clause%20AND%20MPL=
--2.0 \
-     file://pkg/mod/github.com/fatih/color@v1.19.0/LICENSE.md;md5=3D316e6=
-d590bdcde7993fb175662c0dd5a;spdx=3DMIT \
--    file://pkg/mod/github.com/lorenzosaino/go-sysctl@v0.3.1/LICENSE;md5=3D=
-bea687ab4b670e2157f5ba2ce1e08dd5;spdx=3DUnknown \
-+    file://pkg/mod/github.com/lorenzosaino/go-sysctl@v0.3.1/LICENSE;md5=3D=
-bea687ab4b670e2157f5ba2ce1e08dd5;spdx=3DBSD-3-Clause \
-     file://pkg/mod/github.com/mattn/go-colorable@v0.1.14/LICENSE;md5=3D2=
-4ce168f90aec2456a73de1839037245;spdx=3DMIT \
-     file://pkg/mod/github.com/mattn/go-isatty@v0.0.20/LICENSE;md5=3Df509=
-beadd5a11227c27b5d2ad6c9f2c6;spdx=3DMIT \
-     file://pkg/mod/github.com/opencontainers/selinux@v1.15.1/LICENSE;md5=
-=3De3fc50a88d0a364313df4b21ef20c29e;spdx=3DApache-2.0 \
-     file://pkg/mod/github.com/shirou/gopsutil/v3@v3.24.5/LICENSE;md5=3Da=
-e6de3dee02712a1e55b280671be53bf;spdx=3DBSD-3-Clause \
--    file://pkg/mod/github.com/spf13/cobra@v1.10.2/LICENSE.txt;md5=3D920d=
-76114a32b0fb75b3f2718c5a91be;spdx=3DUnknown \
--    file://pkg/mod/github.com/spf13/pflag@v1.0.10/LICENSE;md5=3D1e8b7dc8=
-b906737639131047a590f21d;spdx=3DUnknown \
-+    file://pkg/mod/github.com/spf13/cobra@v1.10.2/LICENSE.txt;md5=3D920d=
-76114a32b0fb75b3f2718c5a91be;spdx=3DApache-2.0 \
-+    file://pkg/mod/github.com/spf13/pflag@v1.0.10/LICENSE;md5=3D1e8b7dc8=
-b906737639131047a590f21d;spdx=3DBSD-3-Clause \
-     file://pkg/mod/github.com/tklauser/go-sysconf@v0.3.16/LICENSE;md5=3D=
-d4eb2084b3083d2c275ec52ef4ba9ac1;spdx=3DBSD-3-Clause \
-     file://pkg/mod/github.com/tklauser/numcpus@v0.11.0/LICENSE;md5=3D3b8=
-3ef96387f14655fc854ddc3c6bd57;spdx=3DApache-2.0 \
--    file://pkg/mod/github.com/u-root/u-root@v0.16.0/LICENSE;md5=3Dbf431b=
-f303eaf01f17bef6624d9f2208;spdx=3DUnknown \
-+    file://pkg/mod/github.com/u-root/u-root@v0.16.0/LICENSE;md5=3Dbf431b=
-f303eaf01f17bef6624d9f2208;spdx=3DBSD-3-Clause \
-     file://pkg/mod/go.yaml.in/yaml/v2@v2.4.3/LICENSE;md5=3De3fc50a88d0a3=
-64313df4b21ef20c29e;spdx=3DApache-2.0 \
-     file://pkg/mod/golang.org/x/sys@v0.42.0/LICENSE;md5=3D7998cb338f82d1=
-5c0eff93b7004d272a;spdx=3DBSD-3-Clause \
--    file://pkg/mod/sigs.k8s.io/yaml@v1.6.0/LICENSE;md5=3Db5d30dd5bc47d1b=
-56b678ac06dead1c7;spdx=3DUnknown \
-+    file://pkg/mod/sigs.k8s.io/yaml@v1.6.0/LICENSE;md5=3Db5d30dd5bc47d1b=
-56b678ac06dead1c7;spdx=3DApache-2.0%20AND%20MIT \
- "
-diff --git a/recipes-scanners/checksec/checksec_3.2.0.bb b/recipes-scanne=
-rs/checksec/checksec_3.2.0.bb
-index 21e7452..b61cf23 100644
---- a/recipes-scanners/checksec/checksec_3.2.0.bb
-+++ b/recipes-scanners/checksec/checksec_3.2.0.bb
-@@ -1,27 +1,17 @@
--# Recipe created by recipetool
--# This is the basis of a recipe and may need further editing in order to=
- be fully functional.
--# (Feel free to remove these comments when editing.)
--
- SUMMARY =3D "Tool to check system for binary-hardening"
--# WARNING: the following LICENSE and LIC_FILES_CHKSUM values are best gu=
-esses - it is
--# your responsibility to verify that the values are complete and correct=
-.
--#
--# The following license files were not able to be identified and are
--# represented as "Unknown" below, you will need to check them yourself:
--#   LICENSE
--# NOTE: spec file indicates the license may be "BSD"
--LICENSE =3D "Unknown"
-+DESCRIPTION =3D "Security tool that checks which compiler and OS exploit=
- mitigations are enabled"
-+HOMEPAGE =3D "https://github.com/slimm609/checksec"
-+SECTION =3D "security"
-+LICENSE =3D "BSD-3-Clause"
- LIC_FILES_CHKSUM =3D "file://src/${GO_IMPORT}/LICENSE;md5=3D879b2147c754=
-bc040c29e9c3b84da836"
+     @OETestDepends(['checksec.CheckSecTest.test_checksec_help'])
+     def test_checksec_xml(self):
+-        status, output =3D self.target.run('checksec --format=3Dxml --pr=
+oc=3D1')
++        status, output =3D self.target.run('checksec proc 1 --output xml=
+')
+         msg =3D ('checksec xml failed. Output: %s' % output)
+         self.assertEqual(status, 0, msg =3D msg)
 =20
-+PV =3D "3.2.0+git"
- SRC_URI =3D "git://${GO_IMPORT};protocol=3Dhttps;nobranch=3D1;destsuffix=
-=3D${GO_SRCURI_DESTSUFFIX}"
-=20
--# Modify these as desired
--PV =3D "3.2.0+git"
- SRCREV =3D "c8afc72b017a693c94a64cde0955b143502c3f40"
-=20
- require ${BPN}-licenses.inc
- require ${BPN}-go-mods.inc
- GO_IMPORT =3D "github.com/slimm609/checksec"
-=20
--inherit go-mod go-mod-update-modules
--
-+inherit go-mod
+     @OETestDepends(['checksec.CheckSecTest.test_checksec_xml'])
+     @OEHasPackage(['binutils'])
+     def test_checksec_fortify(self):
+-        status, output =3D self.target.run('checksec --fortify-proc 1')
+-        match =3D re.search('FORTIFY_SOURCE support:', output)
++        status, output =3D self.target.run('checksec fortifyProc 1')
++        match =3D re.search('FORTIFY_SOURCE support', output)
+         if not match:
+             msg =3D ('checksec : fortify-proc failed. '
+                'Status and output:%s and %s' % (status, output))
 --=20
 2.56.1
 
