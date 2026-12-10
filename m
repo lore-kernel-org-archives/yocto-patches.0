@@ -1,87 +1,89 @@
-Received: from mail.savoirfairelinux.com (mail.savoirfairelinux.com [208.88.110.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13.1796833381746937616
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12964.1796871419619062537
  for <yocto-patches@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 08:23:01 -0800
+ Wed, 09 Dec 2026 18:56:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@savoirfairelinux.com header.s=DFC430D2-D198-11EC-948E-34200CB392D2 header.b=kR8Ckobk;
- spf=pass (domain: savoirfairelinux.com, ip: 208.88.110.44, mailfrom: tanguy.raufflet@savoirfairelinux.com)
-Received: from localhost (localhost [127.0.0.1])
-	by mail.savoirfairelinux.com (Postfix) with ESMTP id 0D1673D815DB
-	for <yocto-patches@lists.yoctoproject.org>; Wed,  9 Dec 2026 11:23:01 -0500 (EST)
-Received: from mail.savoirfairelinux.com ([127.0.0.1])
- by localhost (mail.savoirfairelinux.com [127.0.0.1]) (amavis, port 10032)
- with ESMTP id VSzRHOp-34mL; Wed,  9 Dec 2026 11:23:00 -0500 (EST)
-Received: from localhost (localhost [127.0.0.1])
-	by mail.savoirfairelinux.com (Postfix) with ESMTP id 512753D81784;
-	Wed,  9 Dec 2026 11:23:00 -0500 (EST)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mail.savoirfairelinux.com 512753D81784
+ dkim=pass header.i=@konsulko.com header.s=google header.b=cSd04rI0;
+ spf=pass (domain: konsulko.com, ip: 209.85.222.52, mailfrom: scott.murray@konsulko.com)
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99071945aa7so734290241.3
+        for <yocto-patches@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:56:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=savoirfairelinux.com; s=DFC430D2-D198-11EC-948E-34200CB392D2;
-	t=1796833380; bh=a/8VlWmzsCgCeRBACFYDdmSOhQN85Sw3rDSVOcP9HUk=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=kR8CkobkBsI5ORbEk3pcz5DIJCG6w/OzYh0TpJMjzusKtOl976Z4XnayhuJw2VxaM
-	 6Elf1WCUJUJUZ4u80u+IQDsi8IfrLxUhS7qxj/c+lkQGJvIY60U7M/ck2dFoijNolZ
-	 S2UBEX5GDceaUUAZw6w5ltcYCKdHpPipmduCpcVIhkZZp2LYRm8q0zemmrgvhxopXn
-	 +Lm9hsFD6h1dWgrDyYDlbU184uxVglYAOjjQFd/leAXsrpFfqlemHKm4qgL21B29gE
-	 SolvWaVm71ixaGi2Kc10Jdm0ndXHBlkOsvLXofopL/MuihKIcHy4aHE2l1tFUh81FR
-	 jA1SVqxgeQFZA==
-X-Virus-Scanned: amavis at mail.savoirfairelinux.com
-Received: from mail.savoirfairelinux.com ([127.0.0.1])
- by localhost (mail.savoirfairelinux.com [127.0.0.1]) (amavis, port 10026)
- with ESMTP id biJKDUdbGdKA; Wed,  9 Dec 2026 11:23:00 -0500 (EST)
-Received: from traufflet-desktop.rennes.sfl (80-15-101-118.ftth.fr.orangecustomers.net [80.15.101.118])
-	by mail.savoirfairelinux.com (Postfix) with ESMTPSA id D38A53D815DB;
-	Wed,  9 Dec 2026 11:22:59 -0500 (EST)
-From: "Tanguy Raufflet" <tanguy.raufflet@savoirfairelinux.com>
+        d=konsulko.com; s=google; t=1796871418; x=1797476218; darn=lists.yoctoproject.org;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Oy/cKkJxfGGhwcPD77PmCV4eEWsgSeCBBgbNHzGsuJs=;
+        b=cSd04rI0YS2eCUgTaxrCQN0cyQYmY0QvUyVfbPy0PyrGkU1rqdVzAS+HybpTDA9qCl
+         K9BRyeljUoka7ETCbIO4ieodwG2/ZAcvS1A0b/m/2jO/QO0gBwQGKxbmxAlg5uZ27UFj
+         ATLVZaJqsM0yet09pHorIU6LfUFgGuVkTolQ4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796871418; x=1797476218;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Oy/cKkJxfGGhwcPD77PmCV4eEWsgSeCBBgbNHzGsuJs=;
+        b=Gp3WZAdEvTAvWfMfYjUxO6hUIZm8EG9AIfuQsQhKeaIGysl2qwSHB/VnSaVJI+GDd0
+         eKE1qfdnz7HLEx0y5mFo6vRlgn74xC4wSQyvPNmEYxC5RUNUoNxTWzrulAcOHYAIy7LK
+         kRfaqHRrMBpSIg9r1ul1t2iGwSmhdE+Ng/SRMfBhKW9cf9FM3lLcG0QCVja8gi2XzUXM
+         cwUXGdJKht+g3Gp0X9VXPG7zFYiCwLltpg28R/0wuI/f1kPFZXft0zjaWuC2rk8soMiN
+         FoJ1Nqo9ZHZvkk6EtZ9Xqp2DZ41WzX/riyD9NiSqQnSmn7xYsMGCutcybtIVtPX8HFda
+         8leQ==
+X-Gm-Message-State: AB4q+uGlem33modLh9ewcRN8zq3AJlyFOY9AVDdwgSwBFXigph3fwXAX
+	3fPGydbEJufSHukaKjEMEJPAd1cDVM3VjA2LmTC41XY8K84CCkBcqyv4Z/NBErsYZ0Q3U6US1VP
+	WkpYV
+X-Gm-Gg: AZFdTZe+r1Ea7Z5kIG3/pQasZKN1Tw5mnG/Mtj+I/K3jLpRaALpyO5bt4o4bQCVhNfo
+	TsF1ja8hxLpwbQuU834upJztJ9HXIsSbWxQC2HPpZbys3wlVKnSyHaZnkltMWSm+ukGPD1J2ORd
+	T7jaKxvwRX+iLwIzfGXtuhgAclzlnAO0U5Vab03W3S1IOX6jbgQnpWHUwNtgsu1nFlE1fpZErIW
+	mY8d75e+EVRGfK+HQ5OwEst24huVQxKLqrHF4t5pUBES0ioBPQO5LONZVlPuofwcoOKSFMrTNoP
+	QzYn67PiSzoogaPG6WOpChGfLeKoT8kDg6GjnJCcEgkmrDNKbNy6VNo+79SV77hlsCVMdKBdniR
+	mc4wU/6QhPkRJ0RRu38njdqUEiS+z0NxpaMG3Cdy2/l6oz5V2NCH3+eNZt87beFZFwH5/o9b8Zy
+	I+rTox7ItNm2ZThL3/f40EZfx9aQ549LO6H+kw63Lqjovv5/synGc9QwOLOod/YJR2MrPoRuSRL
+	CS/v9AXCSko+niyf7S1rc73Tbkxe94a5PJJDAKW4Wg54nZ7Dn47JxQFSnhd9rPK+jq3wMG3kFAf
+	doDw8km+DUdSXw11Byc5Pi5ZjD3CIdpzSaVFDottjqhCywKRV/urbzfOCKW2iXevfe9GJgLYI2c
+	wZo2ZBtf09zVK51V7t+TGYuLh
+X-Received: by 2002:a05:6102:2927:b0:7d2:7654:86ac with SMTP id ada2fe7eead31-7db48adece1mr2716700137.4.1796871418363;
+        Wed, 09 Dec 2026 18:56:58 -0800 (PST)
+Return-Path: <scott.murray@konsulko.com>
+Received: from godzilla ([207.136.105.85])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db48523556sm1763946137.8.2026.12.09.18.56.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:56:57 -0800 (PST)
+Date: Wed, 9 Dec 2026 21:56:57 -0500 (EST)
+From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
-Cc: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
-Subject: [PATCH 4/4] checksec: adapt runtime tests to the Go implementation
-Date: Wed,  9 Dec 2026 17:22:44 +0100
-Message-ID: <20261209162244.158034-5-tanguy.raufflet@savoirfairelinux.com>
-X-Mailer: git-send-email 2.56.1
+cc: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
+Subject: Re: [yocto-patches] [PATCH 0/4] recipes-scanners: bump checksec to
+ 3.2.0
 In-Reply-To: <20261209162244.158034-1-tanguy.raufflet@savoirfairelinux.com>
+Message-ID: <d58d49db-c013-c93f-141d-11c1414c5983@konsulko.com>
 References: <20261209162244.158034-1-tanguy.raufflet@savoirfairelinux.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 09 Dec 2026 20:56:50 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5719
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:57:00 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5720
 
-The Go-based checksec 3.x no longer accepts the options used by the
-shell script version. Update the tests to use the Go-based subcommands.
+On Wed, 9 Dec 2026, Tanguy Raufflet via yocto-patches wrote:
 
-Signed-off-by: Tanguy Raufflet <tanguy.raufflet@savoirfairelinux.com>
----
- lib/oeqa/runtime/cases/checksec.py | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> This series replaces the checksec 2.6.0 recipe, which packages the
+> old shell-script implementation, with checksec 3.2.0 built from the
+> Go-based implementation. According to the upstream documentation, the
+> Go version is almost 15 times faster than the shell script version.
+>
+> The recipe was generated with devtool and then completed by hand:
+> - checksec-licenses.inc lists the licenses of the Go module dependencies
+> - checksec-go-mods.inc lists the Go module dependencies (go-mod class)
+> - go-mod-update-modules is not inherited because some licenses are not
+>   detected properly and need manual adjustment
+[snip]
 
-diff --git a/lib/oeqa/runtime/cases/checksec.py b/lib/oeqa/runtime/cases/=
-checksec.py
-index 53e6c1d..bf97b74 100644
---- a/lib/oeqa/runtime/cases/checksec.py
-+++ b/lib/oeqa/runtime/cases/checksec.py
-@@ -19,15 +19,15 @@ class CheckSecTest(OERuntimeTestCase):
-=20
-     @OETestDepends(['checksec.CheckSecTest.test_checksec_help'])
-     def test_checksec_xml(self):
--        status, output =3D self.target.run('checksec --format=3Dxml --pr=
-oc=3D1')
-+        status, output =3D self.target.run('checksec proc 1 --output xml=
-')
-         msg =3D ('checksec xml failed. Output: %s' % output)
-         self.assertEqual(status, 0, msg =3D msg)
-=20
-     @OETestDepends(['checksec.CheckSecTest.test_checksec_xml'])
-     @OEHasPackage(['binutils'])
-     def test_checksec_fortify(self):
--        status, output =3D self.target.run('checksec --fortify-proc 1')
--        match =3D re.search('FORTIFY_SOURCE support:', output)
-+        status, output =3D self.target.run('checksec fortifyProc 1')
-+        match =3D re.search('FORTIFY_SOURCE support', output)
-         if not match:
-             msg =3D ('checksec : fortify-proc failed. '
-                'Status and output:%s and %s' % (status, output))
---=20
-2.56.1
+You should not remove go-mod-update-modules, it will be required to
+generate any further updates going forward.  I have the same problem with
+"Unknown" licenses for a couple of things in crowdsec, and fixing those up
+by hand is not that big of a deal.
 
+On the whole the rest seems okay, but it should all be in one patch, it
+does not really make sense to submit them piecemeal.  Please squash before
+resending.
+
+Scott
