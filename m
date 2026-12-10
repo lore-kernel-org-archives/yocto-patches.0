@@ -1,93 +1,118 @@
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.19274.1796904488732225752
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.19370.1796904834377783235
  for <yocto-patches@lists.yoctoproject.org>;
- Thu, 10 Dec 2026 04:08:09 -0800
+ Thu, 10 Dec 2026 04:13:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=O6ZmPVbk;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.50, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so14964795e9.0
-        for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 04:08:08 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=G0T6ae+a;
+ spf=pass (domain: gmail.com, ip: 209.85.167.43, mailfrom: martin.jansa@gmail.com)
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso453664e87.2
+        for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 04:13:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796904832; cv=none;
+        d=google.com; s=arc-20260327;
+        b=llhdzuDhLOaLOARj/9P1Ojuqjw2Ti7/wtukwhdRNeHP4ULkmHaO8Pd5GP9iaI2Eh+z
+         AGgwHqX0sH0JonYyUJjPwvjKq73g/0J6Ee070wzhBPcJ9bhqd5eOZ7AZdGc3S/gQw1p4
+         +oOaTSV4QPVyu5+e1eQbFbrUNPOIvIaSkTEJ3GyJugfM6DQtirPRpvAwpI5n+VdBUz/X
+         HHaQaY9eHO8wzF8NhDGbkeEL8wM1GMYURqM92ucFPvS+qy9PH1lzanYInviT1LKuWtRG
+         SxEyParkXp1Jp9BWULkxldickjRhPt4XGD51VBKD9ezqEDPbNuBVTCLw7qWR2iimVqFw
+         qGWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rPXeinlPCMMTcV/Nr6A3a48OdG66nRgW7Jh9LmRs6tA=;
+        fh=01q178MtgvZyjl0KA13J7e1DdbUtkSM9HM/Ge6q81TM=;
+        b=aob5zEJqB9Fo+/flzvA6bwXHDCaGpIExMN6z2cHJJq0eDDDLfPmHR3l0tyWStEXr1b
+         yGvS+f43tP/6skzWeRfsEkc0V9C/fDc8oUaOpgKeHzNH0VSyNV4841/Nbh1tQpvmjq2e
+         NOMw8izsuY9tzoN3/Batmfc8y21M5Go7dmwmxl5JamVtmPEYgLrqnVyp/Zn/RaitbLlf
+         lR3ohymGS9JOxZegemoG4tef/KlWDuSsvc/fvCoV206zZb44THxsKuMnXfOKbAbTi521
+         KHXrIWNseRQYKg3pNoZjsU1LpgdIj02t6LIPlQV/GJdhtAGBMddSg/ovR6+faXTdlqQ6
+         tkdA==;
+        darn=lists.yoctoproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796904487; x=1797509287; darn=lists.yoctoproject.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kwkG/EqDQTGA1xO7Q9IRQv2rDWY4P/uGOXXtjejbkTY=;
-        b=O6ZmPVbkUYaN114uSNabyXiC4gGGnIHvaqhSs9aq8a+DoT92Bn32SmfNruobwq2WVv
-         rHBElqZvsdYmCKz4wgQIVYFBmaJfqSjq6wPb4DmQbTE2rd5onQS98jLu4mLuovE185em
-         FE51AY3SN+79BAKWNkNj6vPhR/GkCiNxmhnVM=
+        d=gmail.com; s=20260707; t=1796904832; x=1797509632; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rPXeinlPCMMTcV/Nr6A3a48OdG66nRgW7Jh9LmRs6tA=;
+        b=G0T6ae+aeuTHrDajaVfN2apJK/CZfT4X3toXvS+Y6qTg7PeiTS8MCuaEYaximva3oL
+         A03U0nxEe/erbw+0NyDLH1rL1uEdDyFp44CY5VOEtiCBaKDyoYKaCBCnD0iyGzgEkvKd
+         1Fh7A41W7mDcYu57QAydPQVR3/G9SMe3IECPdk1czKY18oB7peI6ajzZPJSX6fha5mVK
+         7pWYldMKLnKuv4HxtnFumSKKGZS+Jicf2kjxZ/5OF7Om8n8TpJTVzqpdcGPCGCmvpk4o
+         wNDCZUIKtHeeFv4hZAFXcMxLlVo+2JNk40ExwXAEfuOoG9tVTqzjd1ceTIpNr0EzYvcz
+         TTpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904487; x=1797509287;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796904832; x=1797509632;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kwkG/EqDQTGA1xO7Q9IRQv2rDWY4P/uGOXXtjejbkTY=;
-        b=QoS5nxzwFPGWwBK4pnRYiCy6USWsEMrSNAKHiPC9GDWiRlVPYKVaiS6ffkt7QiIgLz
-         bM5vMv+/4yjRRuGKDVCqfxornQSENziPkFFpRlY8F/wW89L9Au2W5cl9GactJON3Q75N
-         Sj/DA/8ZKflT7Rp330mjEz8ygaUsHVqMILwr2JtteG0ocAbkQP1O+LEc5jfDw1eJX6Sn
-         JJKFEED5Vax06jRpIDOKPqO7gLSe0H/qffpzMZAkZYBcPmn18k2+lPLgo7sKyujinMsy
-         VKxi9QRfOtLzOgrLJV4602zN/go9nE2qG2d6oJZ6OxHHx173YfbdWgotXz6Haedgr/Cx
-         FAWw==
-X-Gm-Message-State: APuU4Z8pf2zt+NlNuaFDEyx+vNDR/m2zk/9PtXLrFiQo+Qe73DXhD4Cx
-	bd2DZHyjvLVE6pNvnoPAAh2lzn+pHz50FClGwljM5j3Psblq69u4DjEMdzmpAVWyUtenc3e6vVV
-	6YrqfWEw=
-X-Gm-Gg: AZFdTZcFH8rYCQD4wPUegMt6r0J7tx8MRoPOMmXDKtJrMcR1tQnCDf7l3Ld9IxLoHqD
-	8LPqFO832SwH5fTf4ofee8vFqQWBSu/0PyzBtKFI93B4ZfrLNpIAUw/5XpN4r94si601ayWYTrs
-	069jTZS/IjGUz418unzaCh4kE0PMPDYCd/7/xCF5cb4GDY4mgmwpzoiKyVAI262efMMuApe9Vtg
-	b+jkP4QiNNbkvJeWq5P9KyddDegBOxkSw6YmpKpvXSW1zQxbz7E+Oh+h1jQOVswpCELfSS1tuEU
-	ReRzNwNIZCBzA7Nddn6doqa8Sbsf/Ryq5TRRwCRrv0kFTQ/n64k4yxTA0jB18TBH1COkXlkQ/ON
-	U9sCMWRGZSKQySi9q2ZQyw2y+YYOqSkH6+EJHsJUJKcIMcxi7mVC61hEk8gysY6zDpTyPpyHOVn
-	+DbLWlIVGPG086wE331CFKlf3mOcfLsP2L1uInVfTb8siYg1uR+TkA1C80lBMc2u4qREZuQ7M98
-	F0DM0b/5anHQfEDWC1IIPG3Ezl5N0cvsxtOEJUEoAiiIDJMQb+Lwdm7en1D7rpUS9OsE/Xijxzz
-	6nh6buxdHcxWTgVT6i5Lm6WpRAv9VQm3YhvTnmdpBDLKXy5Q79Ki/88PmcZQ0dMZAZcMQjzOfaD
-	qJMvRHjFH5B16eC8dZA==
-X-Received: by 2002:a05:600c:1d03:b0:4a1:7e77:c382 with SMTP id 5b1f17b1804b1-4bc0ed0539emr104287445e9.5.1796904487134;
-        Thu, 10 Dec 2026 04:08:07 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:2245:98bb:a084:139b? ([2001:8b0:aba:5f3c:2245:98bb:a084:139b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a9041eesm40189285e9.0.2026.12.10.04.08.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:08:06 -0800 (PST)
-Message-ID: <d98e707e6e0e44e91926ae612d357f1d206c0eab.camel@linuxfoundation.org>
-Subject: Re: [yocto-patches] [meta-security][PATCH 3/4] Updates for new
- layer format
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: yocto-patches@lists.yoctoproject.org
-Cc: Jose Quaresma <jose.quaresma@oss.qualcomm.com>, Marta Rybczynska
-	 <marta.rybczynska@ygreky.com>
-Date: Thu, 10 Dec 2026 12:08:05 +0000
-In-Reply-To: <9b3065dd5e9c84b471f9c4c01379b1f38e466661.1796870940.git.scott.murray@konsulko.com>
+        bh=rPXeinlPCMMTcV/Nr6A3a48OdG66nRgW7Jh9LmRs6tA=;
+        b=C71ChFByj8b7pvRbKHNKIOUGPfi5qgqe0pjt09XIxkopAvw1QqLE8KPRw89PGZdmXF
+         tKMeoYKSnFbss7DFkICMMrSK+kDsY4/LFP/CwKqeOSPlopoJGDkgzM23Ov5+dLFH9fYL
+         lWORHBbKiJQ8PglOwowPyYNVSz3KXooV4Q6lcia+xrHUbvewSxoUMmXDusiYa0bBA+JJ
+         O0xAozz+9uc2f/wu8IG54ZbXqBlJOLZSamxaScy+/7T+FXJUcDRTMh9mWOwEb7342sNO
+         yWUMZqYMOCGxUubC/7wyMQMbzQJjxpyjwm91/XL0VsVt5y+/ercKWqc3CckhQLauQjvu
+         xRig==
+X-Gm-Message-State: AB4q+uEFLzGqgDROxSfq+5PmfQEOEodiRlAWCuA+pxEQ5CekN0PoXcJZ
+	iopO1C7xMP7Hxm6ldtyMFUXNE1MDrc84M2ZJygD17lSVfVCHULbMAnzkV1jcy7c+U2FUHYlAJOD
+	bCzgv3TJ2246SDTWJdjd0C0tZhM//ddCMsujj93o=
+X-Gm-Gg: AZFdTZdvwFooHHGzKaBsbkY5PEjcfnMsUCf3LCVM67UI2lvxtAacA1VLunVSMH6edE+
+	NjAT8dBVteEDiHGDbwGQ8ajzVH44xRwKvvgWorqYg1yr2LKCQUM/8JfVgPmkT1RFuKZ76c3I7iL
+	yyBBDCjoXcNavhuJIKWOLmGTNAJsLWghCS15R/UqAEYVwX3PIlKpkZzFAjR6ItoZ/lw9D4cvJfM
+	mkHQyScuirNkNl2dQAbes2qK29t2/cIlQfE2ZCvPPbBY6q3MlkqW4ZIQY46YgQOPP5JCuhCxnUk
+	3JAmk154WvTYUAar14Q1xHm8vLyJX6/iQ9K4ksWn4IpnDOLgm190Bb5GkMhnqwtDseouHbv0UZv
+	CIyC3yvO7H45dgBJ4GBVxngw9TNRchZ5FU9pqHg4/+Zd1cFlONRAX/Lraz0KQiqvw7g7S9vuG3d
+	NSZBv6/eg+P6Gi92ybGiCM1H3Lx/Twxvc2tEzC8Cg=
+X-Received: by 2002:a05:6512:6ca:b0:5bf:b996:d8ee with SMTP id
+ 2adb3069b0e04-5c3b4b7290bmr1426587e87.47.1796904832162; Thu, 10 Dec 2026
+ 04:13:52 -0800 (PST)
+MIME-Version: 1.0
 References: <cover.1796870940.git.scott.murray@konsulko.com>
-	 <9b3065dd5e9c84b471f9c4c01379b1f38e466661.1796870940.git.scott.murray@konsulko.com>
+ <9b3065dd5e9c84b471f9c4c01379b1f38e466661.1796870940.git.scott.murray@konsulko.com>
+ <d98e707e6e0e44e91926ae612d357f1d206c0eab.camel@linuxfoundation.org>
+In-Reply-To: <d98e707e6e0e44e91926ae612d357f1d206c0eab.camel@linuxfoundation.org>
+From: Martin Jansa <martin.jansa@gmail.com>
+Date: Thu, 10 Dec 2026 13:13:39 +0100
+X-Gm-Features: Aa3M54p9kjHkN3bFyP82ZOI15Xkp11rl4jvpb8qnU75IJYE0qKJfeDJNJH30yhs
+Message-ID: <CA+chaQfUXCotUSMXZLLqGkya3=ypLWTVFqi0OsvDA5aXJDNfwQ@mail.gmail.com>
+Subject: Re: [yocto-patches] [meta-security][PATCH 3/4] Updates for new layer format
+To: yocto-patches@lists.yoctoproject.org
+Cc: Jose Quaresma <jose.quaresma@oss.qualcomm.com>, 
+	Marta Rybczynska <marta.rybczynska@ygreky.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
-MIME-Version: 1.0
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 12:08:09 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5731
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 12:14:03 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5732
 
-On Wed, 2026-12-09 at 22:28 -0500, Scott Murray via yocto-patches wrote:
-> diff --git a/meta-hardening/conf/layer.conf b/meta-hardening/conf/layer.c=
-onf
-> index ef61466..fd4038b 100644
-> --- a/meta-hardening/conf/layer.conf
-> +++ b/meta-hardening/conf/layer.conf
-> @@ -1,15 +1,9 @@
-> -# We have a conf and classes directory, add to BBPATH
-> -BBPATH .=3D ":${LAYERDIR}"
-> +LAYERNAME =3D "meta-hardening"
+On Thu, Dec 10, 2026 at 1:08=E2=80=AFPM Richard Purdie via yocto-patches
+<richard.purdie=3Dlinuxfoundation.org@lists.yoctoproject.org> wrote:
+>
+> On Wed, 2026-12-09 at 22:28 -0500, Scott Murray via yocto-patches wrote:
+> > diff --git a/meta-hardening/conf/layer.conf b/meta-hardening/conf/layer=
+.conf
+> > index ef61466..fd4038b 100644
+> > --- a/meta-hardening/conf/layer.conf
+> > +++ b/meta-hardening/conf/layer.conf
+> > @@ -1,15 +1,9 @@
+> > -# We have a conf and classes directory, add to BBPATH
+> > -BBPATH .=3D ":${LAYERDIR}"
+> > +LAYERNAME =3D "meta-hardening"
+>
+> I appreciate this is a taste thing but the hope was layers might go for
+> "meta-security-hardening" so that if someone comes across this as a
+> dependency, they have a better hint where it might come from.
+>
+>
+>
+> I just wanted to mention it as it is rare we get an opportunity to
+> consider this...
 
-I appreciate this is a taste thing but the hope was layers might go for
-"meta-security-hardening" so that if someone comes across this as a
-dependency, they have a better hint where it might come from.
+And it was like that in RFC version of this patch still in master-next:
+https://git.yoctoproject.org/meta-security/diff/meta-hardening/conf/layer.c=
+onf?h=3Dmaster-next&id=3D49a6885877299919baa3c4a1fa656a31ca93f28d
 
-
-
-I just wanted to mention it as it is rare we get an opportunity to
-consider this...
+so people depending on one of these layers might have already migrated
+their setup to use these names.
 
 Cheers,
-
-Richard
