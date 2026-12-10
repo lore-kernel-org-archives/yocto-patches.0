@@ -1,61 +1,60 @@
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13326.1796873342028062976
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13383.1796873343009706095
  for <yocto-patches@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 19:29:02 -0800
+ Wed, 09 Dec 2026 19:29:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=FJ1fC6rj;
- spf=pass (domain: konsulko.com, ip: 209.85.221.172, mailfrom: scott.murray@konsulko.com)
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f045ac38ebso115617e0c.1
-        for <yocto-patches@lists.yoctoproject.org>; Wed, 09 Dec 2026 19:29:01 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=E2Kr7BNs;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.170, mailfrom: scott.murray@konsulko.com)
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so61963e0c.0
+        for <yocto-patches@lists.yoctoproject.org>; Wed, 09 Dec 2026 19:29:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796873341; x=1797478141; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pBDm+N6Me0MoPUuPNm98WdeI6rrZRo7vcsbBLaqmaVA=;
-        b=FJ1fC6rjleFPClH9B3L2VCukrUdaT+Zlc7Qarx+MlT25dAqSvn+bjUKxY10QVTjVOQ
-         MhVh9IA5XEn/aZC0dKFkz6ic1GVW580/Ccw4gWhV1Z/QT9gveY0PdV02LZV318TbUt9w
-         1wgG4M4aq+1FFMmoTxppFguqkmmm423NYjqFQ=
+        d=konsulko.com; s=google; t=1796873342; x=1797478142; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QXjb+guJRKBvs5myMPa8AX4yoDmfBga4leughG7ETM8=;
+        b=E2Kr7BNsUiLtzjnrnKC2hRZEjRH2EPM013hOMFmAz7o+Da512cCnunozwiYogiGoBm
+         dq0TF5V/XCTddoA6Ep3putxS1EE62Y5wdrG146kuUsAlWKACHUtFbYoYxfDYA4dskqjB
+         1g4an5AWFrRBDs2MmKF+uXleCcnw+sSJG5Qc4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873341; x=1797478141;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pBDm+N6Me0MoPUuPNm98WdeI6rrZRo7vcsbBLaqmaVA=;
-        b=DQv1jz+pHweuvNpo/01kfmG8SZUhgkI88GQaOgwP7b7j68JikVfqAiTKfB0v5hTDeW
-         +tJQ1UXvtEelieVFTyYxLk3dEuWLt09+dJzWaa56AG45q6g4dECxXLmzssBcd0Tr27Ff
-         JIV1QdMnzUjjZVnUfunGJ5CzXVhM6h2v8P3K8l2tRc0VIody2pg1c8m2Dwkv5s9PF8bT
-         y4u34l3kjr0lySHsrICxRnlXDi7q2Tmo2ZfRGgvjasfZbZQJXusVe3n+N4ZXTgcgebn/
-         3Q1yeEtG9mlAM0grR1DOXAymzqBgRc/O79IsFtoVLQATm4bJ2oh1zILpx+q7jOxJG5F2
-         7aTg==
-X-Gm-Message-State: AB4q+uGh7uJ04Y3YwhhDbn9wcDvgQFMQb0KE8JXoqG5Jib+1GN4fbXY2
-	zCK/IgJGKbyuPCGcOtuxqybv/r97V5AajXnQ3DoHzDEeE7e8EvSGLWCyX7rigjiU1qDSdF0B5r6
-	q0LtR
-X-Gm-Gg: AZFdTZfuTLX7cPQrlWAL782BKVGsFMAgx9zHO+L9diK0yPs9W0Qx0avl/o3dz4SAee7
-	YMrnTs/pkaM/24bBH4klRhV4lo6inUjiTAiU5IU+EcYJnJ899kxiFXQfmEFPUpnoNy/Di44O4gM
-	+cIJK2z6IuozyOkeaoONVrfHuSvaLhb0Mv1J0MceyzsHWUhIBv1bi79q8kNtKm1Rf2YmxfRW8xX
-	BERaQa5DXRxA1UMjOMiDpybWJ0UFkTeDzxuBGji0ZbD+LWTkhdDwQO8DEywC6rJB2Pg3KXI+diM
-	kWts3y3PIYmfi/bjhwxH7hOrG8bcWkZF7f+QimB/KnjwmteTHFSCjPlnZm/odFYXbsQtj8uHxqo
-	QhcDnAsUL6umq/YnKB9/EiOAzW3dxHBo9Zy3iaVMuMt3htrjW/m0s/pXoiH+ZU6ViVw5hstkMeR
-	d4KyNpb/OGJJvD0dMEiZlfdHcQBqQl2gMbqWwUVtPWiuuQjEsguUUm/GZUmN2wd8d7Z6ZFyEKZI
-	5WClToxKkanKDEdibUa4m/iUSIhfn/XcwYeZ4Wns3Gkl64WfDcrZC4tObMmfC0caKE33uYW5mzz
-	0/pn7BxqpEbTTSa0N9hHpWspYta/v3vfLSbXqQMPBZHTLbezdE5Va4iCRu6x/4vA0nu/jCtHVjv
-	JBFj9AmOo+wnMqg7i4JT0iKy3xy3Hz8SeDi0=
-X-Received: by 2002:a05:6122:1811:b0:5f0:4f22:b3f3 with SMTP id 71dfb90a1353d-5f05335e4a4mr2527625e0c.16.1796873340228;
-        Wed, 09 Dec 2026 19:29:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796873342; x=1797478142;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QXjb+guJRKBvs5myMPa8AX4yoDmfBga4leughG7ETM8=;
+        b=hT/MlfFllnUFk+1cCtnyjv9C8h7rLkMg9r5GZqgJDM09OWLjpwZwPcPln30RuR6xqq
+         EC2rUcoAlgJz7DMeAslb+I19wBiX9bmiNs9AJqJRfrT6swsOFWm9pd7pBaQnQWMfXPKK
+         x/jCUEG9/EyPuSrGqAA/bwcCUHx6trOQpoKAEYKGZr8hRUeLkPObt7X+hPF7+/gTSTNi
+         Lip3oyM6ZQmjNLI0qQhJJFnU+EYn9T71vt0wS9kuo++n7JLGYvc814IH5TjHTaEcmPUR
+         dgnk42uGN8Q1exoqxEpPV7YgInDuUBB9Rl83zvbXKHt5V2u8XZXe+8iJv4OoZHgF0lyF
+         TLuQ==
+X-Gm-Message-State: AB4q+uFuY8KYl2jaWNpgDXdb1MzuTh9EY3+tB7c1ezTlT9HzPnkgFuq+
+	ISygcpyuxwVCzhRgjKlskzihsgwclAAMw37r45wGmMZ/8ZgpYb4XWxhUhPQ2pQkAoMROmXXIlqY
+	LxtCe
+X-Gm-Gg: AZFdTZcXgJT1J+jd001cWDv7BHtid+AZ/fCfKd0xRAsIMsRqa94nskNNevKFNnarJMR
+	rdQqtciFBBriIZ3Tk0UhvTJ4hf+XbS9XPfIBY6Cqcc3Pcx4PR4ivqGlSPXO4AAh+F2t5Cmm5/S1
+	ELqzvS5nMoB1sueh6J75O9+Skajqki0fZrM/QWKbxJpTCG5l0fovY5xsBME9cCPSZqwZPGENi7f
+	76cq63bmp7aDMuHC6Tv2Lx6+8u4IGRHJq+/J6vtYcbV0A1jhxBKTKPep0Fyfm8Ssmj0i/wtLrMn
+	3LgaKqHuMNNXeEmiTH6R2eMgA47vur3HJFXjbCvysQO9yyWpZFcw43yj7PcQZMx9bEEHQkjQuz+
+	hMh3JKDJYRvgbbgAIX/jGNcnKb8cpFXIgvyZezA7r/7GqKedjgMzaIFuLP56O+MTT9fx2KCU3LK
+	Fg2jrsZm8LRPTkhhUrAgICm2OVy9sLAcPxzWHssLPx0P9pd5nEIpyqBDja7nxJfUH9/3tgN1xIu
+	su1eQfms0j3fOKwUcrQcOCUrDE+bQ+ztMqvDtbJkQCcZHkl3jf1dDcsTm0HNkL/YoiAZyxc+LuT
+	LdmoUGz83YeDVrGda5OAI/eGKcRUlxA66tZBJPhfwCkFhGJ44vC/3KTO75QpPTBwb8z/lJP7Hz0
+	uoBiuS31kIsw6vxuLJM34/C9sK4Uvd/dBSps=
+X-Received: by 2002:a05:6122:1d4c:b0:5f0:3a4c:dc1a with SMTP id 71dfb90a1353d-5f053323fc1mr1877677e0c.17.1796873341122;
+        Wed, 09 Dec 2026 19:29:01 -0800 (PST)
 Return-Path: <scott.murray@konsulko.com>
 Received: from ghidorah.spiteful.org ([207.136.105.85])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f053047748sm1525933e0c.9.2026.12.09.19.28.59
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f053047748sm1525933e0c.9.2026.12.09.19.29.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:28:59 -0800 (PST)
+        Wed, 09 Dec 2026 19:29:00 -0800 (PST)
 From: Scott Murray <scott.murray@konsulko.com>
 To: yocto-patches@lists.yoctoproject.org
 Cc: Jose Quaresma <jose.quaresma@oss.qualcomm.com>,
 	Marta Rybczynska <marta.rybczynska@ygreky.com>
-Subject: [meta-security][PATCH 2/4] Move meta-security main layer into a sub-layer
-Date: Wed,  9 Dec 2026 22:28:38 -0500
-Message-ID: <b78cb729e84a4d9978c28fe67bb25e1ff2ba124e.1796870940.git.scott.murray@konsulko.com>
+Subject: [meta-security][PATCH 3/4] Updates for new layer format
+Date: Wed,  9 Dec 2026 22:28:39 -0500
+Message-ID: <9b3065dd5e9c84b471f9c4c01379b1f38e466661.1796870940.git.scott.murray@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796870940.git.scott.murray@konsulko.com>
 References: <cover.1796870940.git.scott.murray@konsulko.com>
@@ -63,1507 +62,1191 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 03:29:11 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5723
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5724
 Content-Type: text/plain; charset="utf-8"
 
-From: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
+Changes:
+- layer.conf files updated to new format.
+- The nagging for setting DISTRO_FEATURES has been migrated over to
+  recommending configuration fragments that set the distro features
+  using the new LAYER_FRAGMENT_RECOMMENDS_ANY mechanism, and the
+  affected layers' documentation has been updated to indicate how
+  the fragments can be configured, or alternatively the warning
+  silenced.
+- As part of the above, the "integrity" distro feature has been
+  dropped, as it was only being used in one place versus several for
+  the "ima" feature, and "ima" actually makes more sense for the one
+  use in the linux-yocto bbappend.
+- A configuration fragment has been added to meta-integrity for
+  adding "modsign" to DISTRO_FEATURES, but the fragment is not being
+  recommended by default to keep to previous behavior.
+- meta-integrity bbclasses reworked to replace its INTEGRITY_BASE
+  variable with LAYERDIR_meta-integrity.
+- Top-level README.md moved to meta-security, as the content in it
+  makes more sense there.  A new minimal README.md along the lines
+  of meta-openembedded's has been added at the top-level.
 
-With the new layer configuration bitbake will refuses nested layers.
-The meta-security’s top-level layer contains all the other layers inside.
-
-To avoid nested layers, we'll create a sublayer for the top level.
-Creating a sublayer for the main layer solves the problem and is a
-simple change that only change the layer’s path.
-There are no functional changes other than the relocation to the
-new sub-layer path.
-
-Signed-off-by: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
-
-[Resolved rebase conflicts]
-Signed-off-by: Marta Rybczynska <rybczynska@gmail.com>
+Signed-off-by: Scott Murray <scott.murray@konsulko.com>
 ---
- README.md                                                       | 2 +-
- kas/kas-security-base.yml                                       | 2 +-
- {classes => meta-security/classes}/aide-base.bbclass            | 0
- {classes => meta-security/classes}/aide-db-init.bbclass         | 0
- {classes => meta-security/classes}/check_security.bbclass       | 0
- {classes => meta-security/classes}/dm-verity-img.bbclass        | 0
- {classes => meta-security/classes}/sanity-meta-security.bbclass | 0
- .../conf}/distro/include/maintainers-meta-security.inc          | 0
- {conf => meta-security/conf}/layer.conf                         | 0
- .../packagegroup/packagegroup-core-security.bbappend            | 0
- .../recipes-scanners/checksecurity/checksecurity_2.0.16.bb      | 0
- .../files/check-setuid-use-more-portable-find-args.patch        | 0
- .../meta-perl/recipes-security/bastille/bastille_3.2.1.bb       | 0
- .../meta-perl/recipes-security/bastille/files/API.pm            | 0
- .../recipes-security/bastille/files/AccountPermission.pm        | 0
- .../meta-perl/recipes-security/bastille/files/FileContent.pm    | 0
- .../meta-perl/recipes-security/bastille/files/HPSpecific.pm     | 0
- .../meta-perl/recipes-security/bastille/files/Miscellaneous.pm  | 0
- .../meta-perl/recipes-security/bastille/files/ServiceAdmin.pm   | 0
- .../bastille/files/accept_os_flag_in_backend.patch              | 0
- .../recipes-security/bastille/files/allow_os_with_assess.patch  | 0
- .../recipes-security/bastille/files/call_output_config.patch    | 0
- .../meta-perl/recipes-security/bastille/files/config            | 0
- .../recipes-security/bastille/files/do_not_apply_config.patch   | 0
- .../recipes-security/bastille/files/edit_usage_message.patch    | 0
- .../recipes-security/bastille/files/find_existing_config.patch  | 0
- .../bastille/files/fix_missing_use_directives.patch             | 0
- .../recipes-security/bastille/files/fix_number_of_modules.patch | 0
- .../recipes-security/bastille/files/fix_version_parse.patch     | 0
- .../bastille/files/fixed_defined_warnings.patch                 | 0
- .../bastille/files/organize_distro_discovery.patch              | 0
- .../bastille/files/remove_questions_text_file_references.patch  | 0
- .../recipes-security/bastille/files/set_required_questions.py   | 0
- .../recipes-security/bastille/files/simplify_B_place.patch      | 0
- .../bastille/files/upgrade_options_processing.patch             | 0
- .../meta-perl/recipes-security/nikto/files/location.patch       | 0
- .../meta-perl/recipes-security/nikto/nikto_2.1.6.bb             | 0
- .../packagegroup/packagegroup-core-security.bbappend            | 0
- .../recipes-devtools/python/python3-flask-script_2.0.6.bb       | 0
- .../recipes-devtools/python/python3-json2html_1.3.0.bb          | 0
- .../0001-Make-asyncore-support-optional-for-Python-3.patch      | 0
- .../recipes-devtools/python/python3-pyinotify_0.9.6.bb          | 0
- .../meta-python/recipes-devtools/python/python3-segno_1.5.2.bb  | 0
- .../recipes-devtools/python/python3-xmldiff_2.7.0.bb            | 0
- .../recipes-devtools/python/python3-yamlpath_3.8.2.bb           | 0
- ...1-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch | 0
- .../meta-python/recipes-security/fail2ban/files/initd           | 0
- .../meta-python/recipes-security/fail2ban/files/run-ptest       | 0
- .../recipes-security/fail2ban/python3-fail2ban_git.bb           | 0
- .../recipes-security/mfa/python3-privacyidea_3.9.1.bb           | 0
- .../recipes-security/python/python3-oauth2client_4.1.3.bb       | 0
- .../packagegroup/packagegroup-core-security.bbappend            | 0
- .../recipes-security/sssd/files/drop_ntpdate_chk.patch          | 0
- .../recipes-security/sssd/files/fix-ldblibdir.patch             | 0
- .../networking-layer/recipes-security/sssd/files/fix_gid.patch  | 0
- .../recipes-security/sssd/files/musl_fixup.patch                | 0
- .../networking-layer/recipes-security/sssd/files/no_gen.patch   | 0
- .../networking-layer/recipes-security/sssd/files/sssd.conf      | 0
- .../networking-layer/recipes-security/sssd/sssd_2.13.2.bb       | 0
- .../files}/wic/beaglebone-yocto-verity.wks.in                   | 0
- .../files}/wic/systemd-bootdisk-dmverity-hash.wks.in            | 0
- .../files}/wic/systemd-bootdisk-dmverity.wks.in                 | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/aide.py           | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/apparmor.py       | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/checksec.py       | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/clamav.py         | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/firejail.py       | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/openscap.py       | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/samhain.py        | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/smack.py          | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/sssd.py           | 0
- {lib => meta-security/lib}/oeqa/runtime/cases/suricata.py       | 0
- {lib => meta-security/lib}/oeqa/selftest/cases/cvechecker.py    | 0
- .../recipes-compliance}/lynis/lynis_3.1.7.bb                    | 0
- ...1-CMakeLists.txt-fix-installation-directory-for-system.patch | 0
- ...2-Replace-removed-Python-2-C-API-macros-for-SWIG-4.5.0.patch | 0
- .../recipes-compliance}/openscap/openscap_1.4.4.bb              | 0
- .../recipes-compliance}/scap-security-guide/files/run_eval.sh   | 0
- .../scap-security-guide/scap-security-guide_0.1.81.bb           | 0
- .../recipes-core}/images/dm-verity-image-initramfs.bb           | 0
- .../recipes-core}/images/security-build-image.bb                | 0
- .../recipes-core}/images/security-client-image.bb               | 0
- .../recipes-core}/images/security-server-image.bb               | 0
- .../recipes-core}/images/security-test-image.bb                 | 0
- .../recipes-core}/initrdscripts/initramfs-framework-dm/dmverity | 0
- .../recipes-core}/initrdscripts/initramfs-framework.inc         | 0
- .../initrdscripts/initramfs-framework_1.0.bbappend              | 0
- .../recipes-core}/packagegroup/packagegroup-core-security.bb    | 0
- .../recipes-ids}/aide/aide/0001-Fixes-build-issues.patch        | 0
- {recipes-ids => meta-security/recipes-ids}/aide/aide/aide.conf  | 0
- {recipes-ids => meta-security/recipes-ids}/aide/aide_0.19.5.bb  | 0
- .../recipes-ids}/crowdsec/crowdsec-go-mods.inc                  | 0
- .../recipes-ids}/crowdsec/crowdsec-licenses.inc                 | 0
- .../recipes-ids}/crowdsec/crowdsec_1.8.2.bb                     | 0
- .../ossec/files/0001-Makefile-drop-running-scrips-install.patch | 0
- .../ossec/files/0002-Makefile-don-t-set-uid-gid.patch           | 0
- .../recipes-ids}/ossec/files/0003-Add-OpenSSL-4.0-support.patch | 0
- .../recipes-ids}/ossec/ossec-hids_4.3.0.bb                      | 0
- .../0001-Format-test-output-to-match-Automake-standards.patch   | 0
- .../samhain/files/0001-Hash-fix-for-MIPS64-and-AARCH64.patch    | 0
- .../samhain/files/0002-Make-samhainrc-OE-friendly.patch         | 0
- .../samhain/files/0003-fix-real-path-for-some-files-dirs.patch  | 0
- .../files/0004-Set-the-PID-Lock-path-for-samhain.pid.patch      | 0
- .../samhain/files/0005-Fix-sha256-for-big-endian-machines.patch | 0
- .../samhain/files/0006-configure-add-option-for-ps.patch        | 0
- .../0007-configure.ac-avoid-searching-host-for-postgresql.patch | 0
- ...0008-Add-LDFLAGS-variable-for-compiling-samhain_setpwd.patch | 0
- .../samhain/files/0009-fix-build-with-new-version-attr.patch    | 0
- .../files/0010-Fix-initializer-element-is-not-constant.patch    | 0
- ...1-not-run-test-on-host-since-we-are-doing-cross-compil.patch | 0
- .../samhain/files/0012-Don-t-expose-configure-args.patch        | 0
- .../files/0013-yulerc-set-SetLockfilePath-to-run-yule.pid.patch | 0
- .../recipes-ids}/samhain/files/run-ptest                        | 0
- .../recipes-ids}/samhain/files/samhain-client.default           | 0
- .../recipes-ids}/samhain/files/samhain-client.init              | 0
- .../recipes-ids}/samhain/files/samhain-server-volatiles         | 0
- .../recipes-ids}/samhain/files/samhain-server-volatiles.conf    | 0
- .../recipes-ids}/samhain/files/samhain-server.default           | 0
- .../recipes-ids}/samhain/files/samhain-server.init              | 0
- .../recipes-ids}/samhain/files/samhain-standalone.default       | 0
- .../recipes-ids}/samhain/files/samhain-standalone.init          | 0
- .../recipes-ids}/samhain/files/samhain.service                  | 0
- .../recipes-ids}/samhain/samhain-client.bb                      | 0
- .../recipes-ids}/samhain/samhain-server.bb                      | 0
- .../recipes-ids}/samhain/samhain-standalone.bb                  | 0
- {recipes-ids => meta-security/recipes-ids}/samhain/samhain.inc  | 0
- .../0001-Skip-pkg-Makefile-from-using-its-own-rust-steps.patch  | 0
- .../recipes-ids}/suricata/files/run-ptest                       | 0
- .../recipes-ids}/suricata/files/suricata.service                | 0
- .../recipes-ids}/suricata/files/suricata.yaml                   | 0
- .../recipes-ids}/suricata/files/tmpfiles.suricata               | 0
- .../recipes-ids}/suricata/files/volatiles.03_suricata           | 0
- .../recipes-ids}/suricata/python3-suricata-update_1.3.8.bb      | 0
- .../recipes-ids}/suricata/suricata-crates.inc                   | 0
- .../recipes-ids}/suricata/suricata.inc                          | 0
- .../recipes-ids}/suricata/suricata_8.0.8.bb                     | 0
- .../recipes-kernel}/linux/files/lkrg.cfg                        | 0
- .../recipes-kernel}/linux/files/lkrg.scc                        | 0
- .../recipes-kernel}/linux/linux-yocto-rt_%.bbappend             | 0
- .../recipes-kernel}/linux/linux-yocto_%.bbappend                | 0
- .../recipes-kernel}/linux/linux-yocto_security.inc              | 0
- .../recipes-kernel}/lkrg/lkrg-module_0.9.7.bb                   | 0
- .../recipes-mac}/AppArmor/apparmor_4.0.3.bb                     | 0
- .../0001-Makefile-fix-hardcoded-installation-directories.patch  | 0
- .../files/0001-Makefile.am-suppress-perllocal.pod.patch         | 0
- .../AppArmor/files/0001-fail.py-handle-missing-cgitb.patch      | 0
- .../AppArmor/files/crosscompile_perl_bindings.patch             | 0
- .../recipes-mac}/AppArmor/files/run-ptest                       | 0
- {recipes-mac => meta-security/recipes-mac}/ccs-tools/README     | 0
- .../recipes-mac}/ccs-tools/ccs-tools_1.8.14.bb                  | 0
- .../recipes-mac}/smack/mmap-smack-test/mmap.c                   | 0
- .../recipes-mac}/smack/mmap-smack-test_1.0.bb                   | 0
- .../recipes-mac}/smack/smack-test/notroot.py                    | 0
- .../recipes-mac}/smack/smack-test/smack_test_file_access.sh     | 0
- .../smack/smack-test/test_privileged_change_self_label.sh       | 0
- .../recipes-mac}/smack/smack-test/test_smack_onlycap.sh         | 0
- .../recipes-mac}/smack/smack-test_1.0.bb                        | 0
- .../recipes-mac}/smack/smack/run-ptest                          | 0
- .../recipes-mac}/smack/smack/smack_generator_make_fixup.patch   | 0
- {recipes-mac => meta-security/recipes-mac}/smack/smack_1.3.1.bb | 0
- .../recipes-mac}/smack/tcp-smack-test/tcp_client.c              | 0
- .../recipes-mac}/smack/tcp-smack-test/tcp_server.c              | 0
- .../recipes-mac}/smack/tcp-smack-test/test_smack_tcp_sockets.sh | 0
- .../recipes-mac}/smack/tcp-smack-test_1.0.bb                    | 0
- .../recipes-mac}/smack/udp-smack-test/test_smack_udp_sockets.sh | 0
- .../recipes-mac}/smack/udp-smack-test/udp_client.c              | 0
- .../recipes-mac}/smack/udp-smack-test/udp_server.c              | 0
- .../recipes-mac}/smack/udp-smack-test_1.0.bb                    | 0
- .../recipes-perl}/perl/files/libwhisker2.patch                  | 0
- .../recipes-perl}/perl/lib-perl_0.63.bb                         | 0
- .../recipes-perl}/perl/libwhisker2-perl_2.5.bb                  | 0
- .../recipes-scanners}/arpwatch/arpwatch_3.3.bb                  | 0
- .../recipes-scanners}/arpwatch/files/arpwatch.conf              | 0
- .../recipes-scanners}/arpwatch/files/arpwatch.default           | 0
- .../recipes-scanners}/arpwatch/files/arpwatch_init              | 0
- .../recipes-scanners}/arpwatch/files/host_contam_fix.patch      | 0
- .../recipes-scanners}/buck-security/buck-security_0.7.bb        | 0
- .../recipes-scanners}/checksec/checksec_2.6.0.bb                | 0
- .../recipes-scanners}/clamav/clamav-crates.inc                  | 0
- .../recipes-scanners}/clamav/clamav-git-crates.inc              | 0
- .../recipes-scanners}/clamav/clamav_1.5.4.bb                    | 0
- ...1-Use-non-deprecated-OpenSSL-accessors-for-ASN1_STRING.patch | 0
- .../recipes-scanners}/clamav/files/clamav-freshclam.service     | 0
- .../recipes-scanners}/clamav/files/clamav-milter.conf.sample    | 0
- .../recipes-scanners}/clamav/files/clamav.service               | 0
- .../recipes-scanners}/clamav/files/clamd.conf                   | 0
- .../recipes-scanners}/clamav/files/freshclam-native.conf        | 0
- .../recipes-scanners}/clamav/files/freshclam.conf               | 0
- .../recipes-scanners}/clamav/files/tmpfiles.clamav              | 0
- .../recipes-scanners}/clamav/files/volatiles.03_clamav          | 0
- .../recipes-scanners}/rootkits/chkrootkit_0.58b.bb              | 0
- .../rootkits/files/0001-Fix-building-with-gcc-15.patch          | 0
- .../recipes-scanners}/rootkits/files/musl_fix.patch             | 0
- .../Firejail/firejail/exclude_seccomp_util_compiles.patch       | 0
- .../recipes-security}/Firejail/firejail_0.9.72.bb               | 0
- .../aircrack-ng/0001-Remove-build-directory-reference.patch     | 0
- .../recipes-security}/aircrack-ng/aircrack-ng_1.7.bb            | 0
- .../recipes-security}/chipsec/chipsec_1.13.16.bb                | 0
- .../recipes-security}/cryptmount/cryptmount_6.2.0.bb            | 0
- .../recipes-security}/ding-libs/ding-libs_0.7.0.bb              | 0
- .../recipes-security}/ecryptfs-utils/ecryptfs-utils_111.bb      | 0
- .../ecryptfs-utils/files/0001-avoid-race-condition.patch        | 0
- .../ecryptfs-utils/files/define_musl_sword_type.patch           | 0
- .../ecryptfs-utils/files/ecryptfs-utils-CVE-2016-6224.patch     | 0
- .../recipes-security}/ecryptfs-utils/files/ecryptfs.service     | 0
- .../recipes-security}/fscrypt/fscrypt_1.1.0.bb                  | 0
- .../recipes-security}/fscryptctl/fscryptctl_1.1.0.bb            | 0
- .../recipes-security}/glome/glome_git.bb                        | 0
- .../google-authenticator-libpam_1.11.bb                         | 0
- .../recipes-security}/isic/files/configure_fix.patch            | 0
- .../recipes-security}/isic/files/isic-0.07-make.patch           | 0
- .../recipes-security}/isic/files/isic-0.07-netinet.patch        | 0
- .../recipes-security}/isic/isic_0.07.bb                         | 0
- .../krill/files/0001-Disable-abort-on-panic.patch               | 0
- .../krill/files/0002-Update-crate-dependencies.patch            | 0
- .../recipes-security}/krill/krill-crates.inc                    | 0
- .../recipes-security}/krill/krill_0.16.0.bb                     | 0
- .../recipes-security}/libgssglue/files/run-ptest                | 0
- .../recipes-security}/libgssglue/libgssglue_0.9.bb              | 0
- .../ncrack/ncrack/0001-fix-ftbfs-with-OpenSSL-4.patch           | 0
- .../recipes-security}/ncrack/ncrack_0.7.bb                      | 0
- .../files/0001-Fix-implicit-function-declarations.patch         | 0
- .../opendnssec/files/0001-include-utilities.h.patch             | 0
- .../files/0002-reorder-header-files-and-include-time.h.patch    | 0
- .../recipes-security}/opendnssec/files/libdns_conf_fix.patch    | 0
- .../recipes-security}/opendnssec/files/libxml2_conf.patch       | 0
- .../recipes-security}/opendnssec/opendnssec_2.1.14.bb           | 0
- .../recipes-security}/redhat-security/files/find-chroot-py.sh   | 0
- .../recipes-security}/redhat-security/files/find-chroot.sh      | 0
- .../recipes-security}/redhat-security/files/find-elf4tmp.sh     | 0
- .../recipes-security}/redhat-security/files/find-execstack.sh   | 0
- .../recipes-security}/redhat-security/files/find-hidden-exec.sh | 0
- .../redhat-security/files/find-nodrop-groups.sh                 | 0
- .../recipes-security}/redhat-security/files/find-sh4errors.sh   | 0
- .../recipes-security}/redhat-security/files/find-sh4tmp.sh      | 0
- .../recipes-security}/redhat-security/files/lib-bin-check.sh    | 0
- .../recipes-security}/redhat-security/files/rpm-chksec.sh       | 0
- .../recipes-security}/redhat-security/files/rpm-drop-groups.sh  | 0
- .../redhat-security/files/selinux-check-devices.sh              | 0
- .../redhat-security/files/selinux-ls-unconfined.sh              | 0
- .../recipes-security}/redhat-security/redhat-security_1.0.bb    | 0
- .../recipes-security}/sshguard/sshguard_2.5.1.bb                | 0
- {scripts => meta-security/scripts}/ci-cleanup.sh                | 0
- {scripts => meta-security/scripts}/upload-error-report          | 0
- 244 files changed, 2 insertions(+), 2 deletions(-)
- rename {classes => meta-security/classes}/aide-base.bbclass (100%)
- rename {classes => meta-security/classes}/aide-db-init.bbclass (100%)
- rename {classes => meta-security/classes}/check_security.bbclass (100%)
- rename {classes => meta-security/classes}/dm-verity-img.bbclass (100%)
- rename {classes => meta-security/classes}/sanity-meta-security.bbclass (100%)
- rename {conf => meta-security/conf}/distro/include/maintainers-meta-security.inc (100%)
- rename {conf => meta-security/conf}/layer.conf (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/bastille_3.2.1.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/API.pm (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/AccountPermission.pm (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/FileContent.pm (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/HPSpecific.pm (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/Miscellaneous.pm (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/call_output_config.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/config (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/edit_usage_message.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/find_existing_config.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/fix_version_parse.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/set_required_questions.py (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/simplify_B_place.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/nikto/files/location.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-perl/recipes-security/nikto/nikto_2.1.6.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-security/fail2ban/files/initd (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-security/fail2ban/files/run-ptest (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/files/fix_gid.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/files/musl_fixup.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/files/no_gen.patch (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/files/sssd.conf (100%)
- rename {dynamic-layers => meta-security/dynamic-layers}/networking-layer/recipes-security/sssd/sssd_2.13.2.bb (100%)
- rename {files => meta-security/files}/wic/beaglebone-yocto-verity.wks.in (100%)
- rename {files => meta-security/files}/wic/systemd-bootdisk-dmverity-hash.wks.in (100%)
- rename {files => meta-security/files}/wic/systemd-bootdisk-dmverity.wks.in (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/aide.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/apparmor.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/checksec.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/clamav.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/firejail.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/openscap.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/samhain.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/smack.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/sssd.py (100%)
- rename {lib => meta-security/lib}/oeqa/runtime/cases/suricata.py (100%)
- rename {lib => meta-security/lib}/oeqa/selftest/cases/cvechecker.py (100%)
- rename {recipes-compliance => meta-security/recipes-compliance}/lynis/lynis_3.1.7.bb (100%)
- rename {recipes-compliance => meta-security/recipes-compliance}/openscap/files/0001-CMakeLists.txt-fix-installation-directory-for-system.patch (100%)
- rename {recipes-compliance => meta-security/recipes-compliance}/openscap/files/0002-Replace-removed-Python-2-C-API-macros-for-SWIG-4.5.0.patch (100%)
- rename {recipes-compliance => meta-security/recipes-compliance}/openscap/openscap_1.4.4.bb (100%)
- rename {recipes-compliance => meta-security/recipes-compliance}/scap-security-guide/files/run_eval.sh (100%)
- rename {recipes-compliance => meta-security/recipes-compliance}/scap-security-guide/scap-security-guide_0.1.81.bb (100%)
- rename {recipes-core => meta-security/recipes-core}/images/dm-verity-image-initramfs.bb (100%)
- rename {recipes-core => meta-security/recipes-core}/images/security-build-image.bb (100%)
- rename {recipes-core => meta-security/recipes-core}/images/security-client-image.bb (100%)
- rename {recipes-core => meta-security/recipes-core}/images/security-server-image.bb (100%)
- rename {recipes-core => meta-security/recipes-core}/images/security-test-image.bb (100%)
- rename {recipes-core => meta-security/recipes-core}/initrdscripts/initramfs-framework-dm/dmverity (100%)
- rename {recipes-core => meta-security/recipes-core}/initrdscripts/initramfs-framework.inc (100%)
- rename {recipes-core => meta-security/recipes-core}/initrdscripts/initramfs-framework_1.0.bbappend (100%)
- rename {recipes-core => meta-security/recipes-core}/packagegroup/packagegroup-core-security.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/aide/aide/0001-Fixes-build-issues.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/aide/aide/aide.conf (100%)
- rename {recipes-ids => meta-security/recipes-ids}/aide/aide_0.19.5.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/crowdsec/crowdsec-go-mods.inc (100%)
- rename {recipes-ids => meta-security/recipes-ids}/crowdsec/crowdsec-licenses.inc (100%)
- rename {recipes-ids => meta-security/recipes-ids}/crowdsec/crowdsec_1.8.2.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/ossec/files/0001-Makefile-drop-running-scrips-install.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/ossec/files/0002-Makefile-don-t-set-uid-gid.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/ossec/files/0003-Add-OpenSSL-4.0-support.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/ossec/ossec-hids_4.3.0.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0001-Format-test-output-to-match-Automake-standards.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0001-Hash-fix-for-MIPS64-and-AARCH64.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0002-Make-samhainrc-OE-friendly.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0003-fix-real-path-for-some-files-dirs.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0004-Set-the-PID-Lock-path-for-samhain.pid.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0005-Fix-sha256-for-big-endian-machines.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0006-configure-add-option-for-ps.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0007-configure.ac-avoid-searching-host-for-postgresql.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0008-Add-LDFLAGS-variable-for-compiling-samhain_setpwd.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0009-fix-build-with-new-version-attr.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0010-Fix-initializer-element-is-not-constant.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0011-not-run-test-on-host-since-we-are-doing-cross-compil.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0012-Don-t-expose-configure-args.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/0013-yulerc-set-SetLockfilePath-to-run-yule.pid.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/run-ptest (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-client.default (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-client.init (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-server-volatiles (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-server-volatiles.conf (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-server.default (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-server.init (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-standalone.default (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain-standalone.init (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/files/samhain.service (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/samhain-client.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/samhain-server.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/samhain-standalone.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/samhain/samhain.inc (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/files/0001-Skip-pkg-Makefile-from-using-its-own-rust-steps.patch (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/files/run-ptest (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/files/suricata.service (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/files/suricata.yaml (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/files/tmpfiles.suricata (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/files/volatiles.03_suricata (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/python3-suricata-update_1.3.8.bb (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/suricata-crates.inc (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/suricata.inc (100%)
- rename {recipes-ids => meta-security/recipes-ids}/suricata/suricata_8.0.8.bb (100%)
- rename {recipes-kernel => meta-security/recipes-kernel}/linux/files/lkrg.cfg (100%)
- rename {recipes-kernel => meta-security/recipes-kernel}/linux/files/lkrg.scc (100%)
- rename {recipes-kernel => meta-security/recipes-kernel}/linux/linux-yocto-rt_%.bbappend (100%)
- rename {recipes-kernel => meta-security/recipes-kernel}/linux/linux-yocto_%.bbappend (100%)
- rename {recipes-kernel => meta-security/recipes-kernel}/linux/linux-yocto_security.inc (100%)
- rename {recipes-kernel => meta-security/recipes-kernel}/lkrg/lkrg-module_0.9.7.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/AppArmor/apparmor_4.0.3.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/AppArmor/files/0001-Makefile-fix-hardcoded-installation-directories.patch (100%)
- rename {recipes-mac => meta-security/recipes-mac}/AppArmor/files/0001-Makefile.am-suppress-perllocal.pod.patch (100%)
- rename {recipes-mac => meta-security/recipes-mac}/AppArmor/files/0001-fail.py-handle-missing-cgitb.patch (100%)
- rename {recipes-mac => meta-security/recipes-mac}/AppArmor/files/crosscompile_perl_bindings.patch (100%)
- rename {recipes-mac => meta-security/recipes-mac}/AppArmor/files/run-ptest (100%)
- rename {recipes-mac => meta-security/recipes-mac}/ccs-tools/README (100%)
- rename {recipes-mac => meta-security/recipes-mac}/ccs-tools/ccs-tools_1.8.14.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/mmap-smack-test/mmap.c (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/mmap-smack-test_1.0.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack-test/notroot.py (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack-test/smack_test_file_access.sh (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack-test/test_privileged_change_self_label.sh (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack-test/test_smack_onlycap.sh (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack-test_1.0.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack/run-ptest (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack/smack_generator_make_fixup.patch (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/smack_1.3.1.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/tcp-smack-test/tcp_client.c (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/tcp-smack-test/tcp_server.c (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/tcp-smack-test/test_smack_tcp_sockets.sh (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/tcp-smack-test_1.0.bb (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/udp-smack-test/test_smack_udp_sockets.sh (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/udp-smack-test/udp_client.c (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/udp-smack-test/udp_server.c (100%)
- rename {recipes-mac => meta-security/recipes-mac}/smack/udp-smack-test_1.0.bb (100%)
- rename {recipes-perl => meta-security/recipes-perl}/perl/files/libwhisker2.patch (100%)
- rename {recipes-perl => meta-security/recipes-perl}/perl/lib-perl_0.63.bb (100%)
- rename {recipes-perl => meta-security/recipes-perl}/perl/libwhisker2-perl_2.5.bb (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/arpwatch/arpwatch_3.3.bb (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/arpwatch/files/arpwatch.conf (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/arpwatch/files/arpwatch.default (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/arpwatch/files/arpwatch_init (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/arpwatch/files/host_contam_fix.patch (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/buck-security/buck-security_0.7.bb (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/checksec/checksec_2.6.0.bb (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/clamav-crates.inc (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/clamav-git-crates.inc (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/clamav_1.5.4.bb (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/0001-Use-non-deprecated-OpenSSL-accessors-for-ASN1_STRING.patch (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/clamav-freshclam.service (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/clamav-milter.conf.sample (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/clamav.service (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/clamd.conf (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/freshclam-native.conf (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/freshclam.conf (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/tmpfiles.clamav (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/clamav/files/volatiles.03_clamav (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/rootkits/chkrootkit_0.58b.bb (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/rootkits/files/0001-Fix-building-with-gcc-15.patch (100%)
- rename {recipes-scanners => meta-security/recipes-scanners}/rootkits/files/musl_fix.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/Firejail/firejail/exclude_seccomp_util_compiles.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/Firejail/firejail_0.9.72.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/aircrack-ng/aircrack-ng/0001-Remove-build-directory-reference.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/aircrack-ng/aircrack-ng_1.7.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/chipsec/chipsec_1.13.16.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/cryptmount/cryptmount_6.2.0.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/ding-libs/ding-libs_0.7.0.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/ecryptfs-utils/ecryptfs-utils_111.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/ecryptfs-utils/files/0001-avoid-race-condition.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/ecryptfs-utils/files/define_musl_sword_type.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/ecryptfs-utils/files/ecryptfs-utils-CVE-2016-6224.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/ecryptfs-utils/files/ecryptfs.service (100%)
- rename {recipes-security => meta-security/recipes-security}/fscrypt/fscrypt_1.1.0.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/fscryptctl/fscryptctl_1.1.0.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/glome/glome_git.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/google-authenticator-libpam/google-authenticator-libpam_1.11.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/isic/files/configure_fix.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/isic/files/isic-0.07-make.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/isic/files/isic-0.07-netinet.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/isic/isic_0.07.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/krill/files/0001-Disable-abort-on-panic.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/krill/files/0002-Update-crate-dependencies.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/krill/krill-crates.inc (100%)
- rename {recipes-security => meta-security/recipes-security}/krill/krill_0.16.0.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/libgssglue/files/run-ptest (100%)
- rename {recipes-security => meta-security/recipes-security}/libgssglue/libgssglue_0.9.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/ncrack/ncrack/0001-fix-ftbfs-with-OpenSSL-4.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/ncrack/ncrack_0.7.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/opendnssec/files/0001-Fix-implicit-function-declarations.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/opendnssec/files/0001-include-utilities.h.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/opendnssec/files/0002-reorder-header-files-and-include-time.h.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/opendnssec/files/libdns_conf_fix.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/opendnssec/files/libxml2_conf.patch (100%)
- rename {recipes-security => meta-security/recipes-security}/opendnssec/opendnssec_2.1.14.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-chroot-py.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-chroot.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-elf4tmp.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-execstack.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-hidden-exec.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-nodrop-groups.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-sh4errors.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/find-sh4tmp.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/lib-bin-check.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/rpm-chksec.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/rpm-drop-groups.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/selinux-check-devices.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/files/selinux-ls-unconfined.sh (100%)
- rename {recipes-security => meta-security/recipes-security}/redhat-security/redhat-security_1.0.bb (100%)
- rename {recipes-security => meta-security/recipes-security}/sshguard/sshguard_2.5.1.bb (100%)
- rename {scripts => meta-security/scripts}/ci-cleanup.sh (100%)
- rename {scripts => meta-security/scripts}/upload-error-report (100%)
+ README.md                                     |  99 +---------------
+ kas/kas-security-base.yml                     |   3 +-
+ meta-hardening/conf/layer.conf                |  18 +--
+ meta-hardening/conf/layervars.conf            |   3 +
+ meta-integrity/README.md                      |  54 ++++-----
+ meta-integrity/classes/ima-evm-rootfs.bbclass |   2 +-
+ meta-integrity/classes/kernel-modsign.bbclass |   2 +-
+ .../classes/sanity-meta-integrity.bbclass     |  10 --
+ meta-integrity/conf/fragments/ima.conf        |   6 +
+ meta-integrity/conf/fragments/modsign.conf    |   6 +
+ meta-integrity/conf/layer.conf                |  40 ++-----
+ meta-integrity/conf/layervars.conf            |   3 +
+ meta-integrity/lib/oeqa/runtime/cases/ima.py  |   2 +-
+ .../linux/linux-yocto%.bbappend               |   2 +-
+ meta-parsec/conf/layer.conf                   |  19 +---
+ meta-parsec/conf/layervars.conf               |   3 +
+ meta-security/README.md                       | 106 ++++++++++++++++++
+ .../classes/sanity-meta-security.bbclass      |  10 --
+ meta-security/conf/fragments/security.conf    |   6 +
+ meta-security/conf/layer.conf                 |  32 ++----
+ meta-security/conf/layervars.conf             |   3 +
+ .../packagegroup-core-security.bbappend       |   0
+ .../sssd/files/drop_ntpdate_chk.patch         |   0
+ .../sssd/files/fix-ldblibdir.patch            |   0
+ .../recipes-security/sssd/files/fix_gid.patch |   0
+ .../sssd/files/musl_fixup.patch               |   0
+ .../recipes-security/sssd/files/no_gen.patch  |   0
+ .../recipes-security/sssd/files/sssd.conf     |   0
+ .../recipes-security/sssd/sssd_2.13.2.bb      |   0
+ .../packagegroup-core-security.bbappend       |   0
+ .../checksecurity/checksecurity_2.0.16.bb     |   0
+ ...k-setuid-use-more-portable-find-args.patch |   0
+ .../bastille/bastille_3.2.1.bb                |   0
+ .../recipes-security/bastille/files/API.pm    |   0
+ .../bastille/files/AccountPermission.pm       |   0
+ .../bastille/files/FileContent.pm             |   0
+ .../bastille/files/HPSpecific.pm              |   0
+ .../bastille/files/Miscellaneous.pm           |   0
+ .../bastille/files/ServiceAdmin.pm            |   0
+ .../files/accept_os_flag_in_backend.patch     |   0
+ .../bastille/files/allow_os_with_assess.patch |   0
+ .../bastille/files/call_output_config.patch   |   0
+ .../recipes-security/bastille/files/config    |   0
+ .../bastille/files/do_not_apply_config.patch  |   0
+ .../bastille/files/edit_usage_message.patch   |   0
+ .../bastille/files/find_existing_config.patch |   0
+ .../files/fix_missing_use_directives.patch    |   0
+ .../files/fix_number_of_modules.patch         |   0
+ .../bastille/files/fix_version_parse.patch    |   0
+ .../files/fixed_defined_warnings.patch        |   0
+ .../files/organize_distro_discovery.patch     |   0
+ ...emove_questions_text_file_references.patch |   0
+ .../bastille/files/set_required_questions.py  |   0
+ .../bastille/files/simplify_B_place.patch     |   0
+ .../files/upgrade_options_processing.patch    |   0
+ .../nikto/files/location.patch                |   0
+ .../recipes-security/nikto/nikto_2.1.6.bb     |   0
+ .../packagegroup-core-security.bbappend       |   0
+ .../python/python3-flask-script_2.0.6.bb      |   0
+ .../python/python3-json2html_1.3.0.bb         |   0
+ ...yncore-support-optional-for-Python-3.patch |   0
+ .../python/python3-pyinotify_0.9.6.bb         |   0
+ .../python/python3-segno_1.5.2.bb             |   0
+ .../python/python3-xmldiff_2.7.0.bb           |   0
+ .../python/python3-yamlpath_3.8.2.bb          |   0
+ ...ao.unittest.TestRunner-for-ptest-out.patch |   0
+ .../recipes-security/fail2ban/files/initd     |   0
+ .../recipes-security/fail2ban/files/run-ptest |   0
+ .../fail2ban/python3-fail2ban_git.bb          |   0
+ .../mfa/python3-privacyidea_3.9.1.bb          |   0
+ .../python/python3-oauth2client_4.1.3.bb      |   0
+ meta-tpm/README.md                            |  34 ++++--
+ meta-tpm/classes/sanity-meta-tpm.bbclass      |  12 --
+ meta-tpm/conf/fragments/tpm.conf              |   6 +
+ meta-tpm/conf/fragments/tpm2.conf             |   6 +
+ meta-tpm/conf/layer.conf                      |  31 ++---
+ meta-tpm/conf/layervars.conf                  |   3 +
+ 77 files changed, 247 insertions(+), 274 deletions(-)
+ create mode 100644 meta-hardening/conf/layervars.conf
+ delete mode 100644 meta-integrity/classes/sanity-meta-integrity.bbclass
+ create mode 100644 meta-integrity/conf/fragments/ima.conf
+ create mode 100644 meta-integrity/conf/fragments/modsign.conf
+ create mode 100644 meta-integrity/conf/layervars.conf
+ create mode 100644 meta-parsec/conf/layervars.conf
+ create mode 100644 meta-security/README.md
+ delete mode 100644 meta-security/classes/sanity-meta-security.bbclass
+ create mode 100644 meta-security/conf/fragments/security.conf
+ create mode 100644 meta-security/conf/layervars.conf
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-core/packagegroup/packagegroup-core-security.bbappend (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/files/drop_ntpdate_chk.patch (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/files/fix-ldblibdir.patch (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/files/fix_gid.patch (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/files/musl_fixup.patch (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/files/no_gen.patch (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/files/sssd.conf (100%)
+ rename meta-security/{dynamic-layers/networking-layer => dynamic-recipes/meta-oe-networking}/recipes-security/sssd/sssd_2.13.2.bb (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-core/packagegroup/packagegroup-core-security.bbappend (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-scanners/checksecurity/checksecurity_2.0.16.bb (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/bastille_3.2.1.bb (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/API.pm (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/AccountPermission.pm (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/FileContent.pm (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/HPSpecific.pm (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/Miscellaneous.pm (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/ServiceAdmin.pm (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/accept_os_flag_in_backend.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/allow_os_with_assess.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/call_output_config.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/config (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/do_not_apply_config.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/edit_usage_message.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/find_existing_config.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/fix_missing_use_directives.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/fix_number_of_modules.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/fix_version_parse.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/fixed_defined_warnings.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/organize_distro_discovery.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/remove_questions_text_file_references.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/set_required_questions.py (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/simplify_B_place.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/bastille/files/upgrade_options_processing.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/nikto/files/location.patch (100%)
+ rename meta-security/{dynamic-layers/meta-perl => dynamic-recipes/meta-oe-perl}/recipes-security/nikto/nikto_2.1.6.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-core/packagegroup/packagegroup-core-security.bbappend (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-flask-script_2.0.6.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-json2html_1.3.0.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-pyinotify_0.9.6.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-segno_1.5.2.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-xmldiff_2.7.0.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-devtools/python/python3-yamlpath_3.8.2.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-security/fail2ban/files/initd (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-security/fail2ban/files/run-ptest (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-security/fail2ban/python3-fail2ban_git.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-security/mfa/python3-privacyidea_3.9.1.bb (100%)
+ rename meta-security/{dynamic-layers/meta-python => dynamic-recipes/meta-oe-python}/recipes-security/python/python3-oauth2client_4.1.3.bb (100%)
+ delete mode 100644 meta-tpm/classes/sanity-meta-tpm.bbclass
+ create mode 100644 meta-tpm/conf/fragments/tpm.conf
+ create mode 100644 meta-tpm/conf/fragments/tpm2.conf
+ create mode 100644 meta-tpm/conf/layervars.conf
 
 diff --git a/README.md b/README.md
-index cacc4fd..3a916ba 100644
+index 3a916ba..47dc75f 100644
 --- a/README.md
 +++ b/README.md
-@@ -50,7 +50,7 @@ other layers needed. e.g.:
-   BBLAYERS ?= " \
-     /path/to/oe-core/meta \
-     /path/to/meta-openembedded/meta-oe \
--    /path/to/layer/meta-security "
-+    /path/to/layer/meta-security/meta-security"
+@@ -1,99 +1,10 @@
+-Master-next: [pipeline status](https://gitlab.com/ygreky/meta-security/-/pipelines)
+-Master: [pipeline status](https://gitlab.com/ygreky/meta-security/-/pipelines)
+-
+-Meta-security
+-=============
+-
+-The bbappend files for some recipes (e.g. linux-yocto) in this layer need
+-to have 'security' in DISTRO_FEATURES to have effect.
+-To enable them, add in configuration file the following line.
+-
+-  DISTRO_FEATURES:append = " security"
+-
+-If meta-security is included, but security  is not enabled as a
+-distro feature a warning is printed at parse time:
+-
+-    You have included the meta-security layer, but
+-    'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files
+-    and preferred version setting may not take effect.
+-
+-If you know what you are doing, this warning can be disabled by setting the following
+-variable in your configuration:
+-
+-  SKIP_META_SECURITY_SANITY_CHECK = 1
+-
+-This layer provides security tools, hardening tools for Linux kernels
+-and libraries for implementing security mechanisms.
+-
+-Dependencies
+-============
+-
+-This layer depends on:
+-
+-  URI: https://git.openembedded.org/openembedded-core
+-  branch: [same one as checked out for this layer]
+-
+-  URI: https://git.openembedded.org/meta-openembedded
+-  branch: [same one as checked out for this layer]
+-
+-Adding the security layer to your build
+-========================================
+-
+-In order to use this layer, you need to make the build system aware of
+-it.
+-
+-Assuming the security layer exists at the top-level of your
+-yocto build tree, you can add it to the build system by adding the
+-location of the security layer to bblayers.conf, along with any
+-other layers needed. e.g.:
+-
+-  BBLAYERS ?= " \
+-    /path/to/oe-core/meta \
+-    /path/to/meta-openembedded/meta-oe \
+-    /path/to/layer/meta-security/meta-security"
+-
+-Optional Dynamic layer dependancy
+-======================================
+-
+-  URI: https://git.openembedded.org/meta-openembedded/meta-oe
+-
+-  URI: https://git.openembedded.org/meta-openembedded/meta-perl
+-
+-  URI: https://git.openembedded.org/meta-openembedded/meta-python
+-
+-  BBLAYERS += "/path/to/layer/meta-openembedded/meta-oe"
+-  BBLAYERS += "/path/to/layer/meta-openembedded/meta-perl"
+-  BBLAYERS += "/path/to/layer/meta-openembedded/meta-python"
+-
+-This will activate the dynamic-layer mechanism.
+-
+-
+-
+-Maintenance
+-======================================
+-
+-Send pull requests, patches, comments or questions to yocto-patches@lists.yoctoproject.org  
+-
+-When sending single patches, please using something like:
+-'git send-email -1 --to yocto-patches@lists.yoctoproject.org --subject-prefix=meta-security][PATCH'
+-
+-These values can be set as defaults for this repository:
+-
+-$ git config sendemail.to yocto-patches@lists.yoctoproject.org
+-$ git config format.subjectPrefix meta-security][PATCH
+-
+-Now you can just do 'git send-email origin/master' to send all local patches.
+-
+-For pull requests, please use create-pull-request and send-pull-request. 
++Collection of security tool layers for OpenEmbedded/Yocto Project
  
- Optional Dynamic layer dependancy
- ======================================
+ Maintainers:
+ Scott Murray <scott.murray@konsulko.com>
+ Marta Rybczynska <rybczynska@gmail.com>
+ 
+-
+-License
+-=======
+-
+-All metadata is MIT licensed unless otherwise stated. Source code included
+-in tree for individual recipes is under the LICENSE stated in each recipe
+-(.bb file) unless otherwise stated.
++This repository is a collection of layers to supplement OE-Core
++with additional packages or functionality.
++Please see the respective READMEs in the layer subdirectories
++for more information.
 diff --git a/kas/kas-security-base.yml b/kas/kas-security-base.yml
-index 38043f5..064f3a8 100644
+index 064f3a8..ab5c3f9 100644
 --- a/kas/kas-security-base.yml
 +++ b/kas/kas-security-base.yml
-@@ -6,7 +6,7 @@ distro: poky
- repos:
-   meta-security:
-     layers:
--      ../meta-security:
-+      meta-security:
-       meta-tpm:
-       meta-integrity:
-       meta-hardening:
-diff --git a/classes/aide-base.bbclass b/meta-security/classes/aide-base.bbclass
-similarity index 100%
-rename from classes/aide-base.bbclass
-rename to meta-security/classes/aide-base.bbclass
-diff --git a/classes/aide-db-init.bbclass b/meta-security/classes/aide-db-init.bbclass
-similarity index 100%
-rename from classes/aide-db-init.bbclass
-rename to meta-security/classes/aide-db-init.bbclass
-diff --git a/classes/check_security.bbclass b/meta-security/classes/check_security.bbclass
-similarity index 100%
-rename from classes/check_security.bbclass
-rename to meta-security/classes/check_security.bbclass
-diff --git a/classes/dm-verity-img.bbclass b/meta-security/classes/dm-verity-img.bbclass
-similarity index 100%
-rename from classes/dm-verity-img.bbclass
-rename to meta-security/classes/dm-verity-img.bbclass
-diff --git a/classes/sanity-meta-security.bbclass b/meta-security/classes/sanity-meta-security.bbclass
-similarity index 100%
-rename from classes/sanity-meta-security.bbclass
-rename to meta-security/classes/sanity-meta-security.bbclass
-diff --git a/conf/distro/include/maintainers-meta-security.inc b/meta-security/conf/distro/include/maintainers-meta-security.inc
-similarity index 100%
-rename from conf/distro/include/maintainers-meta-security.inc
-rename to meta-security/conf/distro/include/maintainers-meta-security.inc
-diff --git a/conf/layer.conf b/meta-security/conf/layer.conf
-similarity index 100%
-rename from conf/layer.conf
-rename to meta-security/conf/layer.conf
-diff --git a/dynamic-layers/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend b/meta-security/dynamic-layers/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend
-rename to meta-security/dynamic-layers/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend
-diff --git a/dynamic-layers/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb b/meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb
-rename to meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb
-diff --git a/dynamic-layers/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch b/meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/bastille_3.2.1.bb b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/bastille_3.2.1.bb
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/bastille_3.2.1.bb
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/bastille_3.2.1.bb
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/API.pm b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/API.pm
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/API.pm
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/API.pm
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/AccountPermission.pm b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/AccountPermission.pm
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/AccountPermission.pm
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/AccountPermission.pm
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/FileContent.pm b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/FileContent.pm
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/FileContent.pm
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/FileContent.pm
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/HPSpecific.pm b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/HPSpecific.pm
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/HPSpecific.pm
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/HPSpecific.pm
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/Miscellaneous.pm b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/Miscellaneous.pm
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/Miscellaneous.pm
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/Miscellaneous.pm
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/call_output_config.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/call_output_config.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/call_output_config.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/call_output_config.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/config b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/config
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/config
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/config
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/edit_usage_message.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/edit_usage_message.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/edit_usage_message.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/edit_usage_message.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/find_existing_config.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/find_existing_config.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/find_existing_config.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/find_existing_config.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_version_parse.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_version_parse.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/fix_version_parse.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_version_parse.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/set_required_questions.py b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/set_required_questions.py
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/set_required_questions.py
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/set_required_questions.py
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/simplify_B_place.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/simplify_B_place.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/simplify_B_place.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/simplify_B_place.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/nikto/files/location.patch b/meta-security/dynamic-layers/meta-perl/recipes-security/nikto/files/location.patch
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/nikto/files/location.patch
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/nikto/files/location.patch
-diff --git a/dynamic-layers/meta-perl/recipes-security/nikto/nikto_2.1.6.bb b/meta-security/dynamic-layers/meta-perl/recipes-security/nikto/nikto_2.1.6.bb
-similarity index 100%
-rename from dynamic-layers/meta-perl/recipes-security/nikto/nikto_2.1.6.bb
-rename to meta-security/dynamic-layers/meta-perl/recipes-security/nikto/nikto_2.1.6.bb
-diff --git a/dynamic-layers/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend b/meta-security/dynamic-layers/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend
-rename to meta-security/dynamic-layers/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb
-diff --git a/dynamic-layers/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb b/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb
-diff --git a/dynamic-layers/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch b/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch
-rename to meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch
-diff --git a/dynamic-layers/meta-python/recipes-security/fail2ban/files/initd b/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/initd
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-security/fail2ban/files/initd
-rename to meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/initd
-diff --git a/dynamic-layers/meta-python/recipes-security/fail2ban/files/run-ptest b/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/run-ptest
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-security/fail2ban/files/run-ptest
-rename to meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/run-ptest
-diff --git a/dynamic-layers/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb b/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb
-diff --git a/dynamic-layers/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb b/meta-security/dynamic-layers/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb
-diff --git a/dynamic-layers/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb b/meta-security/dynamic-layers/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb
-similarity index 100%
-rename from dynamic-layers/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb
-rename to meta-security/dynamic-layers/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb
-diff --git a/dynamic-layers/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend b/meta-security/dynamic-layers/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend
-rename to meta-security/dynamic-layers/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/fix_gid.patch b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix_gid.patch
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/files/fix_gid.patch
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix_gid.patch
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/musl_fixup.patch b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/musl_fixup.patch
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/files/musl_fixup.patch
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/musl_fixup.patch
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/no_gen.patch b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/no_gen.patch
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/files/no_gen.patch
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/no_gen.patch
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/files/sssd.conf b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/sssd.conf
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/files/sssd.conf
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/sssd.conf
-diff --git a/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb b/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
-similarity index 100%
-rename from dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
-rename to meta-security/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
-diff --git a/files/wic/beaglebone-yocto-verity.wks.in b/meta-security/files/wic/beaglebone-yocto-verity.wks.in
-similarity index 100%
-rename from files/wic/beaglebone-yocto-verity.wks.in
-rename to meta-security/files/wic/beaglebone-yocto-verity.wks.in
-diff --git a/files/wic/systemd-bootdisk-dmverity-hash.wks.in b/meta-security/files/wic/systemd-bootdisk-dmverity-hash.wks.in
-similarity index 100%
-rename from files/wic/systemd-bootdisk-dmverity-hash.wks.in
-rename to meta-security/files/wic/systemd-bootdisk-dmverity-hash.wks.in
-diff --git a/files/wic/systemd-bootdisk-dmverity.wks.in b/meta-security/files/wic/systemd-bootdisk-dmverity.wks.in
-similarity index 100%
-rename from files/wic/systemd-bootdisk-dmverity.wks.in
-rename to meta-security/files/wic/systemd-bootdisk-dmverity.wks.in
-diff --git a/lib/oeqa/runtime/cases/aide.py b/meta-security/lib/oeqa/runtime/cases/aide.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/aide.py
-rename to meta-security/lib/oeqa/runtime/cases/aide.py
-diff --git a/lib/oeqa/runtime/cases/apparmor.py b/meta-security/lib/oeqa/runtime/cases/apparmor.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/apparmor.py
-rename to meta-security/lib/oeqa/runtime/cases/apparmor.py
-diff --git a/lib/oeqa/runtime/cases/checksec.py b/meta-security/lib/oeqa/runtime/cases/checksec.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/checksec.py
-rename to meta-security/lib/oeqa/runtime/cases/checksec.py
-diff --git a/lib/oeqa/runtime/cases/clamav.py b/meta-security/lib/oeqa/runtime/cases/clamav.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/clamav.py
-rename to meta-security/lib/oeqa/runtime/cases/clamav.py
-diff --git a/lib/oeqa/runtime/cases/firejail.py b/meta-security/lib/oeqa/runtime/cases/firejail.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/firejail.py
-rename to meta-security/lib/oeqa/runtime/cases/firejail.py
-diff --git a/lib/oeqa/runtime/cases/openscap.py b/meta-security/lib/oeqa/runtime/cases/openscap.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/openscap.py
-rename to meta-security/lib/oeqa/runtime/cases/openscap.py
-diff --git a/lib/oeqa/runtime/cases/samhain.py b/meta-security/lib/oeqa/runtime/cases/samhain.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/samhain.py
-rename to meta-security/lib/oeqa/runtime/cases/samhain.py
-diff --git a/lib/oeqa/runtime/cases/smack.py b/meta-security/lib/oeqa/runtime/cases/smack.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/smack.py
-rename to meta-security/lib/oeqa/runtime/cases/smack.py
-diff --git a/lib/oeqa/runtime/cases/sssd.py b/meta-security/lib/oeqa/runtime/cases/sssd.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/sssd.py
-rename to meta-security/lib/oeqa/runtime/cases/sssd.py
-diff --git a/lib/oeqa/runtime/cases/suricata.py b/meta-security/lib/oeqa/runtime/cases/suricata.py
-similarity index 100%
-rename from lib/oeqa/runtime/cases/suricata.py
-rename to meta-security/lib/oeqa/runtime/cases/suricata.py
-diff --git a/lib/oeqa/selftest/cases/cvechecker.py b/meta-security/lib/oeqa/selftest/cases/cvechecker.py
-similarity index 100%
-rename from lib/oeqa/selftest/cases/cvechecker.py
-rename to meta-security/lib/oeqa/selftest/cases/cvechecker.py
-diff --git a/recipes-compliance/lynis/lynis_3.1.7.bb b/meta-security/recipes-compliance/lynis/lynis_3.1.7.bb
-similarity index 100%
-rename from recipes-compliance/lynis/lynis_3.1.7.bb
-rename to meta-security/recipes-compliance/lynis/lynis_3.1.7.bb
-diff --git a/recipes-compliance/openscap/files/0001-CMakeLists.txt-fix-installation-directory-for-system.patch b/meta-security/recipes-compliance/openscap/files/0001-CMakeLists.txt-fix-installation-directory-for-system.patch
-similarity index 100%
-rename from recipes-compliance/openscap/files/0001-CMakeLists.txt-fix-installation-directory-for-system.patch
-rename to meta-security/recipes-compliance/openscap/files/0001-CMakeLists.txt-fix-installation-directory-for-system.patch
-diff --git a/recipes-compliance/openscap/files/0002-Replace-removed-Python-2-C-API-macros-for-SWIG-4.5.0.patch b/meta-security/recipes-compliance/openscap/files/0002-Replace-removed-Python-2-C-API-macros-for-SWIG-4.5.0.patch
-similarity index 100%
-rename from recipes-compliance/openscap/files/0002-Replace-removed-Python-2-C-API-macros-for-SWIG-4.5.0.patch
-rename to meta-security/recipes-compliance/openscap/files/0002-Replace-removed-Python-2-C-API-macros-for-SWIG-4.5.0.patch
-diff --git a/recipes-compliance/openscap/openscap_1.4.4.bb b/meta-security/recipes-compliance/openscap/openscap_1.4.4.bb
-similarity index 100%
-rename from recipes-compliance/openscap/openscap_1.4.4.bb
-rename to meta-security/recipes-compliance/openscap/openscap_1.4.4.bb
-diff --git a/recipes-compliance/scap-security-guide/files/run_eval.sh b/meta-security/recipes-compliance/scap-security-guide/files/run_eval.sh
-similarity index 100%
-rename from recipes-compliance/scap-security-guide/files/run_eval.sh
-rename to meta-security/recipes-compliance/scap-security-guide/files/run_eval.sh
-diff --git a/recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb b/meta-security/recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
-similarity index 100%
-rename from recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
-rename to meta-security/recipes-compliance/scap-security-guide/scap-security-guide_0.1.81.bb
-diff --git a/recipes-core/images/dm-verity-image-initramfs.bb b/meta-security/recipes-core/images/dm-verity-image-initramfs.bb
-similarity index 100%
-rename from recipes-core/images/dm-verity-image-initramfs.bb
-rename to meta-security/recipes-core/images/dm-verity-image-initramfs.bb
-diff --git a/recipes-core/images/security-build-image.bb b/meta-security/recipes-core/images/security-build-image.bb
-similarity index 100%
-rename from recipes-core/images/security-build-image.bb
-rename to meta-security/recipes-core/images/security-build-image.bb
-diff --git a/recipes-core/images/security-client-image.bb b/meta-security/recipes-core/images/security-client-image.bb
-similarity index 100%
-rename from recipes-core/images/security-client-image.bb
-rename to meta-security/recipes-core/images/security-client-image.bb
-diff --git a/recipes-core/images/security-server-image.bb b/meta-security/recipes-core/images/security-server-image.bb
-similarity index 100%
-rename from recipes-core/images/security-server-image.bb
-rename to meta-security/recipes-core/images/security-server-image.bb
-diff --git a/recipes-core/images/security-test-image.bb b/meta-security/recipes-core/images/security-test-image.bb
-similarity index 100%
-rename from recipes-core/images/security-test-image.bb
-rename to meta-security/recipes-core/images/security-test-image.bb
-diff --git a/recipes-core/initrdscripts/initramfs-framework-dm/dmverity b/meta-security/recipes-core/initrdscripts/initramfs-framework-dm/dmverity
-similarity index 100%
-rename from recipes-core/initrdscripts/initramfs-framework-dm/dmverity
-rename to meta-security/recipes-core/initrdscripts/initramfs-framework-dm/dmverity
-diff --git a/recipes-core/initrdscripts/initramfs-framework.inc b/meta-security/recipes-core/initrdscripts/initramfs-framework.inc
-similarity index 100%
-rename from recipes-core/initrdscripts/initramfs-framework.inc
-rename to meta-security/recipes-core/initrdscripts/initramfs-framework.inc
-diff --git a/recipes-core/initrdscripts/initramfs-framework_1.0.bbappend b/meta-security/recipes-core/initrdscripts/initramfs-framework_1.0.bbappend
-similarity index 100%
-rename from recipes-core/initrdscripts/initramfs-framework_1.0.bbappend
-rename to meta-security/recipes-core/initrdscripts/initramfs-framework_1.0.bbappend
-diff --git a/recipes-core/packagegroup/packagegroup-core-security.bb b/meta-security/recipes-core/packagegroup/packagegroup-core-security.bb
-similarity index 100%
-rename from recipes-core/packagegroup/packagegroup-core-security.bb
-rename to meta-security/recipes-core/packagegroup/packagegroup-core-security.bb
-diff --git a/recipes-ids/aide/aide/0001-Fixes-build-issues.patch b/meta-security/recipes-ids/aide/aide/0001-Fixes-build-issues.patch
-similarity index 100%
-rename from recipes-ids/aide/aide/0001-Fixes-build-issues.patch
-rename to meta-security/recipes-ids/aide/aide/0001-Fixes-build-issues.patch
-diff --git a/recipes-ids/aide/aide/aide.conf b/meta-security/recipes-ids/aide/aide/aide.conf
-similarity index 100%
-rename from recipes-ids/aide/aide/aide.conf
-rename to meta-security/recipes-ids/aide/aide/aide.conf
-diff --git a/recipes-ids/aide/aide_0.19.5.bb b/meta-security/recipes-ids/aide/aide_0.19.5.bb
-similarity index 100%
-rename from recipes-ids/aide/aide_0.19.5.bb
-rename to meta-security/recipes-ids/aide/aide_0.19.5.bb
-diff --git a/recipes-ids/crowdsec/crowdsec-go-mods.inc b/meta-security/recipes-ids/crowdsec/crowdsec-go-mods.inc
-similarity index 100%
-rename from recipes-ids/crowdsec/crowdsec-go-mods.inc
-rename to meta-security/recipes-ids/crowdsec/crowdsec-go-mods.inc
-diff --git a/recipes-ids/crowdsec/crowdsec-licenses.inc b/meta-security/recipes-ids/crowdsec/crowdsec-licenses.inc
-similarity index 100%
-rename from recipes-ids/crowdsec/crowdsec-licenses.inc
-rename to meta-security/recipes-ids/crowdsec/crowdsec-licenses.inc
-diff --git a/recipes-ids/crowdsec/crowdsec_1.8.2.bb b/meta-security/recipes-ids/crowdsec/crowdsec_1.8.2.bb
-similarity index 100%
-rename from recipes-ids/crowdsec/crowdsec_1.8.2.bb
-rename to meta-security/recipes-ids/crowdsec/crowdsec_1.8.2.bb
-diff --git a/recipes-ids/ossec/files/0001-Makefile-drop-running-scrips-install.patch b/meta-security/recipes-ids/ossec/files/0001-Makefile-drop-running-scrips-install.patch
-similarity index 100%
-rename from recipes-ids/ossec/files/0001-Makefile-drop-running-scrips-install.patch
-rename to meta-security/recipes-ids/ossec/files/0001-Makefile-drop-running-scrips-install.patch
-diff --git a/recipes-ids/ossec/files/0002-Makefile-don-t-set-uid-gid.patch b/meta-security/recipes-ids/ossec/files/0002-Makefile-don-t-set-uid-gid.patch
-similarity index 100%
-rename from recipes-ids/ossec/files/0002-Makefile-don-t-set-uid-gid.patch
-rename to meta-security/recipes-ids/ossec/files/0002-Makefile-don-t-set-uid-gid.patch
-diff --git a/recipes-ids/ossec/files/0003-Add-OpenSSL-4.0-support.patch b/meta-security/recipes-ids/ossec/files/0003-Add-OpenSSL-4.0-support.patch
-similarity index 100%
-rename from recipes-ids/ossec/files/0003-Add-OpenSSL-4.0-support.patch
-rename to meta-security/recipes-ids/ossec/files/0003-Add-OpenSSL-4.0-support.patch
-diff --git a/recipes-ids/ossec/ossec-hids_4.3.0.bb b/meta-security/recipes-ids/ossec/ossec-hids_4.3.0.bb
-similarity index 100%
-rename from recipes-ids/ossec/ossec-hids_4.3.0.bb
-rename to meta-security/recipes-ids/ossec/ossec-hids_4.3.0.bb
-diff --git a/recipes-ids/samhain/files/0001-Format-test-output-to-match-Automake-standards.patch b/meta-security/recipes-ids/samhain/files/0001-Format-test-output-to-match-Automake-standards.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0001-Format-test-output-to-match-Automake-standards.patch
-rename to meta-security/recipes-ids/samhain/files/0001-Format-test-output-to-match-Automake-standards.patch
-diff --git a/recipes-ids/samhain/files/0001-Hash-fix-for-MIPS64-and-AARCH64.patch b/meta-security/recipes-ids/samhain/files/0001-Hash-fix-for-MIPS64-and-AARCH64.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0001-Hash-fix-for-MIPS64-and-AARCH64.patch
-rename to meta-security/recipes-ids/samhain/files/0001-Hash-fix-for-MIPS64-and-AARCH64.patch
-diff --git a/recipes-ids/samhain/files/0002-Make-samhainrc-OE-friendly.patch b/meta-security/recipes-ids/samhain/files/0002-Make-samhainrc-OE-friendly.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0002-Make-samhainrc-OE-friendly.patch
-rename to meta-security/recipes-ids/samhain/files/0002-Make-samhainrc-OE-friendly.patch
-diff --git a/recipes-ids/samhain/files/0003-fix-real-path-for-some-files-dirs.patch b/meta-security/recipes-ids/samhain/files/0003-fix-real-path-for-some-files-dirs.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0003-fix-real-path-for-some-files-dirs.patch
-rename to meta-security/recipes-ids/samhain/files/0003-fix-real-path-for-some-files-dirs.patch
-diff --git a/recipes-ids/samhain/files/0004-Set-the-PID-Lock-path-for-samhain.pid.patch b/meta-security/recipes-ids/samhain/files/0004-Set-the-PID-Lock-path-for-samhain.pid.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0004-Set-the-PID-Lock-path-for-samhain.pid.patch
-rename to meta-security/recipes-ids/samhain/files/0004-Set-the-PID-Lock-path-for-samhain.pid.patch
-diff --git a/recipes-ids/samhain/files/0005-Fix-sha256-for-big-endian-machines.patch b/meta-security/recipes-ids/samhain/files/0005-Fix-sha256-for-big-endian-machines.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0005-Fix-sha256-for-big-endian-machines.patch
-rename to meta-security/recipes-ids/samhain/files/0005-Fix-sha256-for-big-endian-machines.patch
-diff --git a/recipes-ids/samhain/files/0006-configure-add-option-for-ps.patch b/meta-security/recipes-ids/samhain/files/0006-configure-add-option-for-ps.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0006-configure-add-option-for-ps.patch
-rename to meta-security/recipes-ids/samhain/files/0006-configure-add-option-for-ps.patch
-diff --git a/recipes-ids/samhain/files/0007-configure.ac-avoid-searching-host-for-postgresql.patch b/meta-security/recipes-ids/samhain/files/0007-configure.ac-avoid-searching-host-for-postgresql.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0007-configure.ac-avoid-searching-host-for-postgresql.patch
-rename to meta-security/recipes-ids/samhain/files/0007-configure.ac-avoid-searching-host-for-postgresql.patch
-diff --git a/recipes-ids/samhain/files/0008-Add-LDFLAGS-variable-for-compiling-samhain_setpwd.patch b/meta-security/recipes-ids/samhain/files/0008-Add-LDFLAGS-variable-for-compiling-samhain_setpwd.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0008-Add-LDFLAGS-variable-for-compiling-samhain_setpwd.patch
-rename to meta-security/recipes-ids/samhain/files/0008-Add-LDFLAGS-variable-for-compiling-samhain_setpwd.patch
-diff --git a/recipes-ids/samhain/files/0009-fix-build-with-new-version-attr.patch b/meta-security/recipes-ids/samhain/files/0009-fix-build-with-new-version-attr.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0009-fix-build-with-new-version-attr.patch
-rename to meta-security/recipes-ids/samhain/files/0009-fix-build-with-new-version-attr.patch
-diff --git a/recipes-ids/samhain/files/0010-Fix-initializer-element-is-not-constant.patch b/meta-security/recipes-ids/samhain/files/0010-Fix-initializer-element-is-not-constant.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0010-Fix-initializer-element-is-not-constant.patch
-rename to meta-security/recipes-ids/samhain/files/0010-Fix-initializer-element-is-not-constant.patch
-diff --git a/recipes-ids/samhain/files/0011-not-run-test-on-host-since-we-are-doing-cross-compil.patch b/meta-security/recipes-ids/samhain/files/0011-not-run-test-on-host-since-we-are-doing-cross-compil.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0011-not-run-test-on-host-since-we-are-doing-cross-compil.patch
-rename to meta-security/recipes-ids/samhain/files/0011-not-run-test-on-host-since-we-are-doing-cross-compil.patch
-diff --git a/recipes-ids/samhain/files/0012-Don-t-expose-configure-args.patch b/meta-security/recipes-ids/samhain/files/0012-Don-t-expose-configure-args.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0012-Don-t-expose-configure-args.patch
-rename to meta-security/recipes-ids/samhain/files/0012-Don-t-expose-configure-args.patch
-diff --git a/recipes-ids/samhain/files/0013-yulerc-set-SetLockfilePath-to-run-yule.pid.patch b/meta-security/recipes-ids/samhain/files/0013-yulerc-set-SetLockfilePath-to-run-yule.pid.patch
-similarity index 100%
-rename from recipes-ids/samhain/files/0013-yulerc-set-SetLockfilePath-to-run-yule.pid.patch
-rename to meta-security/recipes-ids/samhain/files/0013-yulerc-set-SetLockfilePath-to-run-yule.pid.patch
-diff --git a/recipes-ids/samhain/files/run-ptest b/meta-security/recipes-ids/samhain/files/run-ptest
-similarity index 100%
-rename from recipes-ids/samhain/files/run-ptest
-rename to meta-security/recipes-ids/samhain/files/run-ptest
-diff --git a/recipes-ids/samhain/files/samhain-client.default b/meta-security/recipes-ids/samhain/files/samhain-client.default
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-client.default
-rename to meta-security/recipes-ids/samhain/files/samhain-client.default
-diff --git a/recipes-ids/samhain/files/samhain-client.init b/meta-security/recipes-ids/samhain/files/samhain-client.init
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-client.init
-rename to meta-security/recipes-ids/samhain/files/samhain-client.init
-diff --git a/recipes-ids/samhain/files/samhain-server-volatiles b/meta-security/recipes-ids/samhain/files/samhain-server-volatiles
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-server-volatiles
-rename to meta-security/recipes-ids/samhain/files/samhain-server-volatiles
-diff --git a/recipes-ids/samhain/files/samhain-server-volatiles.conf b/meta-security/recipes-ids/samhain/files/samhain-server-volatiles.conf
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-server-volatiles.conf
-rename to meta-security/recipes-ids/samhain/files/samhain-server-volatiles.conf
-diff --git a/recipes-ids/samhain/files/samhain-server.default b/meta-security/recipes-ids/samhain/files/samhain-server.default
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-server.default
-rename to meta-security/recipes-ids/samhain/files/samhain-server.default
-diff --git a/recipes-ids/samhain/files/samhain-server.init b/meta-security/recipes-ids/samhain/files/samhain-server.init
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-server.init
-rename to meta-security/recipes-ids/samhain/files/samhain-server.init
-diff --git a/recipes-ids/samhain/files/samhain-standalone.default b/meta-security/recipes-ids/samhain/files/samhain-standalone.default
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-standalone.default
-rename to meta-security/recipes-ids/samhain/files/samhain-standalone.default
-diff --git a/recipes-ids/samhain/files/samhain-standalone.init b/meta-security/recipes-ids/samhain/files/samhain-standalone.init
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain-standalone.init
-rename to meta-security/recipes-ids/samhain/files/samhain-standalone.init
-diff --git a/recipes-ids/samhain/files/samhain.service b/meta-security/recipes-ids/samhain/files/samhain.service
-similarity index 100%
-rename from recipes-ids/samhain/files/samhain.service
-rename to meta-security/recipes-ids/samhain/files/samhain.service
-diff --git a/recipes-ids/samhain/samhain-client.bb b/meta-security/recipes-ids/samhain/samhain-client.bb
-similarity index 100%
-rename from recipes-ids/samhain/samhain-client.bb
-rename to meta-security/recipes-ids/samhain/samhain-client.bb
-diff --git a/recipes-ids/samhain/samhain-server.bb b/meta-security/recipes-ids/samhain/samhain-server.bb
-similarity index 100%
-rename from recipes-ids/samhain/samhain-server.bb
-rename to meta-security/recipes-ids/samhain/samhain-server.bb
-diff --git a/recipes-ids/samhain/samhain-standalone.bb b/meta-security/recipes-ids/samhain/samhain-standalone.bb
-similarity index 100%
-rename from recipes-ids/samhain/samhain-standalone.bb
-rename to meta-security/recipes-ids/samhain/samhain-standalone.bb
-diff --git a/recipes-ids/samhain/samhain.inc b/meta-security/recipes-ids/samhain/samhain.inc
-similarity index 100%
-rename from recipes-ids/samhain/samhain.inc
-rename to meta-security/recipes-ids/samhain/samhain.inc
-diff --git a/recipes-ids/suricata/files/0001-Skip-pkg-Makefile-from-using-its-own-rust-steps.patch b/meta-security/recipes-ids/suricata/files/0001-Skip-pkg-Makefile-from-using-its-own-rust-steps.patch
-similarity index 100%
-rename from recipes-ids/suricata/files/0001-Skip-pkg-Makefile-from-using-its-own-rust-steps.patch
-rename to meta-security/recipes-ids/suricata/files/0001-Skip-pkg-Makefile-from-using-its-own-rust-steps.patch
-diff --git a/recipes-ids/suricata/files/run-ptest b/meta-security/recipes-ids/suricata/files/run-ptest
-similarity index 100%
-rename from recipes-ids/suricata/files/run-ptest
-rename to meta-security/recipes-ids/suricata/files/run-ptest
-diff --git a/recipes-ids/suricata/files/suricata.service b/meta-security/recipes-ids/suricata/files/suricata.service
-similarity index 100%
-rename from recipes-ids/suricata/files/suricata.service
-rename to meta-security/recipes-ids/suricata/files/suricata.service
-diff --git a/recipes-ids/suricata/files/suricata.yaml b/meta-security/recipes-ids/suricata/files/suricata.yaml
-similarity index 100%
-rename from recipes-ids/suricata/files/suricata.yaml
-rename to meta-security/recipes-ids/suricata/files/suricata.yaml
-diff --git a/recipes-ids/suricata/files/tmpfiles.suricata b/meta-security/recipes-ids/suricata/files/tmpfiles.suricata
-similarity index 100%
-rename from recipes-ids/suricata/files/tmpfiles.suricata
-rename to meta-security/recipes-ids/suricata/files/tmpfiles.suricata
-diff --git a/recipes-ids/suricata/files/volatiles.03_suricata b/meta-security/recipes-ids/suricata/files/volatiles.03_suricata
-similarity index 100%
-rename from recipes-ids/suricata/files/volatiles.03_suricata
-rename to meta-security/recipes-ids/suricata/files/volatiles.03_suricata
-diff --git a/recipes-ids/suricata/python3-suricata-update_1.3.8.bb b/meta-security/recipes-ids/suricata/python3-suricata-update_1.3.8.bb
-similarity index 100%
-rename from recipes-ids/suricata/python3-suricata-update_1.3.8.bb
-rename to meta-security/recipes-ids/suricata/python3-suricata-update_1.3.8.bb
-diff --git a/recipes-ids/suricata/suricata-crates.inc b/meta-security/recipes-ids/suricata/suricata-crates.inc
-similarity index 100%
-rename from recipes-ids/suricata/suricata-crates.inc
-rename to meta-security/recipes-ids/suricata/suricata-crates.inc
-diff --git a/recipes-ids/suricata/suricata.inc b/meta-security/recipes-ids/suricata/suricata.inc
-similarity index 100%
-rename from recipes-ids/suricata/suricata.inc
-rename to meta-security/recipes-ids/suricata/suricata.inc
-diff --git a/recipes-ids/suricata/suricata_8.0.8.bb b/meta-security/recipes-ids/suricata/suricata_8.0.8.bb
-similarity index 100%
-rename from recipes-ids/suricata/suricata_8.0.8.bb
-rename to meta-security/recipes-ids/suricata/suricata_8.0.8.bb
-diff --git a/recipes-kernel/linux/files/lkrg.cfg b/meta-security/recipes-kernel/linux/files/lkrg.cfg
-similarity index 100%
-rename from recipes-kernel/linux/files/lkrg.cfg
-rename to meta-security/recipes-kernel/linux/files/lkrg.cfg
-diff --git a/recipes-kernel/linux/files/lkrg.scc b/meta-security/recipes-kernel/linux/files/lkrg.scc
-similarity index 100%
-rename from recipes-kernel/linux/files/lkrg.scc
-rename to meta-security/recipes-kernel/linux/files/lkrg.scc
-diff --git a/recipes-kernel/linux/linux-yocto-rt_%.bbappend b/meta-security/recipes-kernel/linux/linux-yocto-rt_%.bbappend
-similarity index 100%
-rename from recipes-kernel/linux/linux-yocto-rt_%.bbappend
-rename to meta-security/recipes-kernel/linux/linux-yocto-rt_%.bbappend
-diff --git a/recipes-kernel/linux/linux-yocto_%.bbappend b/meta-security/recipes-kernel/linux/linux-yocto_%.bbappend
-similarity index 100%
-rename from recipes-kernel/linux/linux-yocto_%.bbappend
-rename to meta-security/recipes-kernel/linux/linux-yocto_%.bbappend
-diff --git a/recipes-kernel/linux/linux-yocto_security.inc b/meta-security/recipes-kernel/linux/linux-yocto_security.inc
-similarity index 100%
-rename from recipes-kernel/linux/linux-yocto_security.inc
-rename to meta-security/recipes-kernel/linux/linux-yocto_security.inc
-diff --git a/recipes-kernel/lkrg/lkrg-module_0.9.7.bb b/meta-security/recipes-kernel/lkrg/lkrg-module_0.9.7.bb
-similarity index 100%
-rename from recipes-kernel/lkrg/lkrg-module_0.9.7.bb
-rename to meta-security/recipes-kernel/lkrg/lkrg-module_0.9.7.bb
-diff --git a/recipes-mac/AppArmor/apparmor_4.0.3.bb b/meta-security/recipes-mac/AppArmor/apparmor_4.0.3.bb
-similarity index 100%
-rename from recipes-mac/AppArmor/apparmor_4.0.3.bb
-rename to meta-security/recipes-mac/AppArmor/apparmor_4.0.3.bb
-diff --git a/recipes-mac/AppArmor/files/0001-Makefile-fix-hardcoded-installation-directories.patch b/meta-security/recipes-mac/AppArmor/files/0001-Makefile-fix-hardcoded-installation-directories.patch
-similarity index 100%
-rename from recipes-mac/AppArmor/files/0001-Makefile-fix-hardcoded-installation-directories.patch
-rename to meta-security/recipes-mac/AppArmor/files/0001-Makefile-fix-hardcoded-installation-directories.patch
-diff --git a/recipes-mac/AppArmor/files/0001-Makefile.am-suppress-perllocal.pod.patch b/meta-security/recipes-mac/AppArmor/files/0001-Makefile.am-suppress-perllocal.pod.patch
-similarity index 100%
-rename from recipes-mac/AppArmor/files/0001-Makefile.am-suppress-perllocal.pod.patch
-rename to meta-security/recipes-mac/AppArmor/files/0001-Makefile.am-suppress-perllocal.pod.patch
-diff --git a/recipes-mac/AppArmor/files/0001-fail.py-handle-missing-cgitb.patch b/meta-security/recipes-mac/AppArmor/files/0001-fail.py-handle-missing-cgitb.patch
-similarity index 100%
-rename from recipes-mac/AppArmor/files/0001-fail.py-handle-missing-cgitb.patch
-rename to meta-security/recipes-mac/AppArmor/files/0001-fail.py-handle-missing-cgitb.patch
-diff --git a/recipes-mac/AppArmor/files/crosscompile_perl_bindings.patch b/meta-security/recipes-mac/AppArmor/files/crosscompile_perl_bindings.patch
-similarity index 100%
-rename from recipes-mac/AppArmor/files/crosscompile_perl_bindings.patch
-rename to meta-security/recipes-mac/AppArmor/files/crosscompile_perl_bindings.patch
-diff --git a/recipes-mac/AppArmor/files/run-ptest b/meta-security/recipes-mac/AppArmor/files/run-ptest
-similarity index 100%
-rename from recipes-mac/AppArmor/files/run-ptest
-rename to meta-security/recipes-mac/AppArmor/files/run-ptest
-diff --git a/recipes-mac/ccs-tools/README b/meta-security/recipes-mac/ccs-tools/README
-similarity index 100%
-rename from recipes-mac/ccs-tools/README
-rename to meta-security/recipes-mac/ccs-tools/README
-diff --git a/recipes-mac/ccs-tools/ccs-tools_1.8.14.bb b/meta-security/recipes-mac/ccs-tools/ccs-tools_1.8.14.bb
-similarity index 100%
-rename from recipes-mac/ccs-tools/ccs-tools_1.8.14.bb
-rename to meta-security/recipes-mac/ccs-tools/ccs-tools_1.8.14.bb
-diff --git a/recipes-mac/smack/mmap-smack-test/mmap.c b/meta-security/recipes-mac/smack/mmap-smack-test/mmap.c
-similarity index 100%
-rename from recipes-mac/smack/mmap-smack-test/mmap.c
-rename to meta-security/recipes-mac/smack/mmap-smack-test/mmap.c
-diff --git a/recipes-mac/smack/mmap-smack-test_1.0.bb b/meta-security/recipes-mac/smack/mmap-smack-test_1.0.bb
-similarity index 100%
-rename from recipes-mac/smack/mmap-smack-test_1.0.bb
-rename to meta-security/recipes-mac/smack/mmap-smack-test_1.0.bb
-diff --git a/recipes-mac/smack/smack-test/notroot.py b/meta-security/recipes-mac/smack/smack-test/notroot.py
-similarity index 100%
-rename from recipes-mac/smack/smack-test/notroot.py
-rename to meta-security/recipes-mac/smack/smack-test/notroot.py
-diff --git a/recipes-mac/smack/smack-test/smack_test_file_access.sh b/meta-security/recipes-mac/smack/smack-test/smack_test_file_access.sh
-similarity index 100%
-rename from recipes-mac/smack/smack-test/smack_test_file_access.sh
-rename to meta-security/recipes-mac/smack/smack-test/smack_test_file_access.sh
-diff --git a/recipes-mac/smack/smack-test/test_privileged_change_self_label.sh b/meta-security/recipes-mac/smack/smack-test/test_privileged_change_self_label.sh
-similarity index 100%
-rename from recipes-mac/smack/smack-test/test_privileged_change_self_label.sh
-rename to meta-security/recipes-mac/smack/smack-test/test_privileged_change_self_label.sh
-diff --git a/recipes-mac/smack/smack-test/test_smack_onlycap.sh b/meta-security/recipes-mac/smack/smack-test/test_smack_onlycap.sh
-similarity index 100%
-rename from recipes-mac/smack/smack-test/test_smack_onlycap.sh
-rename to meta-security/recipes-mac/smack/smack-test/test_smack_onlycap.sh
-diff --git a/recipes-mac/smack/smack-test_1.0.bb b/meta-security/recipes-mac/smack/smack-test_1.0.bb
-similarity index 100%
-rename from recipes-mac/smack/smack-test_1.0.bb
-rename to meta-security/recipes-mac/smack/smack-test_1.0.bb
-diff --git a/recipes-mac/smack/smack/run-ptest b/meta-security/recipes-mac/smack/smack/run-ptest
-similarity index 100%
-rename from recipes-mac/smack/smack/run-ptest
-rename to meta-security/recipes-mac/smack/smack/run-ptest
-diff --git a/recipes-mac/smack/smack/smack_generator_make_fixup.patch b/meta-security/recipes-mac/smack/smack/smack_generator_make_fixup.patch
-similarity index 100%
-rename from recipes-mac/smack/smack/smack_generator_make_fixup.patch
-rename to meta-security/recipes-mac/smack/smack/smack_generator_make_fixup.patch
-diff --git a/recipes-mac/smack/smack_1.3.1.bb b/meta-security/recipes-mac/smack/smack_1.3.1.bb
-similarity index 100%
-rename from recipes-mac/smack/smack_1.3.1.bb
-rename to meta-security/recipes-mac/smack/smack_1.3.1.bb
-diff --git a/recipes-mac/smack/tcp-smack-test/tcp_client.c b/meta-security/recipes-mac/smack/tcp-smack-test/tcp_client.c
-similarity index 100%
-rename from recipes-mac/smack/tcp-smack-test/tcp_client.c
-rename to meta-security/recipes-mac/smack/tcp-smack-test/tcp_client.c
-diff --git a/recipes-mac/smack/tcp-smack-test/tcp_server.c b/meta-security/recipes-mac/smack/tcp-smack-test/tcp_server.c
-similarity index 100%
-rename from recipes-mac/smack/tcp-smack-test/tcp_server.c
-rename to meta-security/recipes-mac/smack/tcp-smack-test/tcp_server.c
-diff --git a/recipes-mac/smack/tcp-smack-test/test_smack_tcp_sockets.sh b/meta-security/recipes-mac/smack/tcp-smack-test/test_smack_tcp_sockets.sh
-similarity index 100%
-rename from recipes-mac/smack/tcp-smack-test/test_smack_tcp_sockets.sh
-rename to meta-security/recipes-mac/smack/tcp-smack-test/test_smack_tcp_sockets.sh
-diff --git a/recipes-mac/smack/tcp-smack-test_1.0.bb b/meta-security/recipes-mac/smack/tcp-smack-test_1.0.bb
-similarity index 100%
-rename from recipes-mac/smack/tcp-smack-test_1.0.bb
-rename to meta-security/recipes-mac/smack/tcp-smack-test_1.0.bb
-diff --git a/recipes-mac/smack/udp-smack-test/test_smack_udp_sockets.sh b/meta-security/recipes-mac/smack/udp-smack-test/test_smack_udp_sockets.sh
-similarity index 100%
-rename from recipes-mac/smack/udp-smack-test/test_smack_udp_sockets.sh
-rename to meta-security/recipes-mac/smack/udp-smack-test/test_smack_udp_sockets.sh
-diff --git a/recipes-mac/smack/udp-smack-test/udp_client.c b/meta-security/recipes-mac/smack/udp-smack-test/udp_client.c
-similarity index 100%
-rename from recipes-mac/smack/udp-smack-test/udp_client.c
-rename to meta-security/recipes-mac/smack/udp-smack-test/udp_client.c
-diff --git a/recipes-mac/smack/udp-smack-test/udp_server.c b/meta-security/recipes-mac/smack/udp-smack-test/udp_server.c
-similarity index 100%
-rename from recipes-mac/smack/udp-smack-test/udp_server.c
-rename to meta-security/recipes-mac/smack/udp-smack-test/udp_server.c
-diff --git a/recipes-mac/smack/udp-smack-test_1.0.bb b/meta-security/recipes-mac/smack/udp-smack-test_1.0.bb
-similarity index 100%
-rename from recipes-mac/smack/udp-smack-test_1.0.bb
-rename to meta-security/recipes-mac/smack/udp-smack-test_1.0.bb
-diff --git a/recipes-perl/perl/files/libwhisker2.patch b/meta-security/recipes-perl/perl/files/libwhisker2.patch
-similarity index 100%
-rename from recipes-perl/perl/files/libwhisker2.patch
-rename to meta-security/recipes-perl/perl/files/libwhisker2.patch
-diff --git a/recipes-perl/perl/lib-perl_0.63.bb b/meta-security/recipes-perl/perl/lib-perl_0.63.bb
-similarity index 100%
-rename from recipes-perl/perl/lib-perl_0.63.bb
-rename to meta-security/recipes-perl/perl/lib-perl_0.63.bb
-diff --git a/recipes-perl/perl/libwhisker2-perl_2.5.bb b/meta-security/recipes-perl/perl/libwhisker2-perl_2.5.bb
-similarity index 100%
-rename from recipes-perl/perl/libwhisker2-perl_2.5.bb
-rename to meta-security/recipes-perl/perl/libwhisker2-perl_2.5.bb
-diff --git a/recipes-scanners/arpwatch/arpwatch_3.3.bb b/meta-security/recipes-scanners/arpwatch/arpwatch_3.3.bb
-similarity index 100%
-rename from recipes-scanners/arpwatch/arpwatch_3.3.bb
-rename to meta-security/recipes-scanners/arpwatch/arpwatch_3.3.bb
-diff --git a/recipes-scanners/arpwatch/files/arpwatch.conf b/meta-security/recipes-scanners/arpwatch/files/arpwatch.conf
-similarity index 100%
-rename from recipes-scanners/arpwatch/files/arpwatch.conf
-rename to meta-security/recipes-scanners/arpwatch/files/arpwatch.conf
-diff --git a/recipes-scanners/arpwatch/files/arpwatch.default b/meta-security/recipes-scanners/arpwatch/files/arpwatch.default
-similarity index 100%
-rename from recipes-scanners/arpwatch/files/arpwatch.default
-rename to meta-security/recipes-scanners/arpwatch/files/arpwatch.default
-diff --git a/recipes-scanners/arpwatch/files/arpwatch_init b/meta-security/recipes-scanners/arpwatch/files/arpwatch_init
-similarity index 100%
-rename from recipes-scanners/arpwatch/files/arpwatch_init
-rename to meta-security/recipes-scanners/arpwatch/files/arpwatch_init
-diff --git a/recipes-scanners/arpwatch/files/host_contam_fix.patch b/meta-security/recipes-scanners/arpwatch/files/host_contam_fix.patch
-similarity index 100%
-rename from recipes-scanners/arpwatch/files/host_contam_fix.patch
-rename to meta-security/recipes-scanners/arpwatch/files/host_contam_fix.patch
-diff --git a/recipes-scanners/buck-security/buck-security_0.7.bb b/meta-security/recipes-scanners/buck-security/buck-security_0.7.bb
-similarity index 100%
-rename from recipes-scanners/buck-security/buck-security_0.7.bb
-rename to meta-security/recipes-scanners/buck-security/buck-security_0.7.bb
-diff --git a/recipes-scanners/checksec/checksec_2.6.0.bb b/meta-security/recipes-scanners/checksec/checksec_2.6.0.bb
-similarity index 100%
-rename from recipes-scanners/checksec/checksec_2.6.0.bb
-rename to meta-security/recipes-scanners/checksec/checksec_2.6.0.bb
-diff --git a/recipes-scanners/clamav/clamav-crates.inc b/meta-security/recipes-scanners/clamav/clamav-crates.inc
-similarity index 100%
-rename from recipes-scanners/clamav/clamav-crates.inc
-rename to meta-security/recipes-scanners/clamav/clamav-crates.inc
-diff --git a/recipes-scanners/clamav/clamav-git-crates.inc b/meta-security/recipes-scanners/clamav/clamav-git-crates.inc
-similarity index 100%
-rename from recipes-scanners/clamav/clamav-git-crates.inc
-rename to meta-security/recipes-scanners/clamav/clamav-git-crates.inc
-diff --git a/recipes-scanners/clamav/clamav_1.5.4.bb b/meta-security/recipes-scanners/clamav/clamav_1.5.4.bb
-similarity index 100%
-rename from recipes-scanners/clamav/clamav_1.5.4.bb
-rename to meta-security/recipes-scanners/clamav/clamav_1.5.4.bb
-diff --git a/recipes-scanners/clamav/files/0001-Use-non-deprecated-OpenSSL-accessors-for-ASN1_STRING.patch b/meta-security/recipes-scanners/clamav/files/0001-Use-non-deprecated-OpenSSL-accessors-for-ASN1_STRING.patch
-similarity index 100%
-rename from recipes-scanners/clamav/files/0001-Use-non-deprecated-OpenSSL-accessors-for-ASN1_STRING.patch
-rename to meta-security/recipes-scanners/clamav/files/0001-Use-non-deprecated-OpenSSL-accessors-for-ASN1_STRING.patch
-diff --git a/recipes-scanners/clamav/files/clamav-freshclam.service b/meta-security/recipes-scanners/clamav/files/clamav-freshclam.service
-similarity index 100%
-rename from recipes-scanners/clamav/files/clamav-freshclam.service
-rename to meta-security/recipes-scanners/clamav/files/clamav-freshclam.service
-diff --git a/recipes-scanners/clamav/files/clamav-milter.conf.sample b/meta-security/recipes-scanners/clamav/files/clamav-milter.conf.sample
-similarity index 100%
-rename from recipes-scanners/clamav/files/clamav-milter.conf.sample
-rename to meta-security/recipes-scanners/clamav/files/clamav-milter.conf.sample
-diff --git a/recipes-scanners/clamav/files/clamav.service b/meta-security/recipes-scanners/clamav/files/clamav.service
-similarity index 100%
-rename from recipes-scanners/clamav/files/clamav.service
-rename to meta-security/recipes-scanners/clamav/files/clamav.service
-diff --git a/recipes-scanners/clamav/files/clamd.conf b/meta-security/recipes-scanners/clamav/files/clamd.conf
-similarity index 100%
-rename from recipes-scanners/clamav/files/clamd.conf
-rename to meta-security/recipes-scanners/clamav/files/clamd.conf
-diff --git a/recipes-scanners/clamav/files/freshclam-native.conf b/meta-security/recipes-scanners/clamav/files/freshclam-native.conf
-similarity index 100%
-rename from recipes-scanners/clamav/files/freshclam-native.conf
-rename to meta-security/recipes-scanners/clamav/files/freshclam-native.conf
-diff --git a/recipes-scanners/clamav/files/freshclam.conf b/meta-security/recipes-scanners/clamav/files/freshclam.conf
-similarity index 100%
-rename from recipes-scanners/clamav/files/freshclam.conf
-rename to meta-security/recipes-scanners/clamav/files/freshclam.conf
-diff --git a/recipes-scanners/clamav/files/tmpfiles.clamav b/meta-security/recipes-scanners/clamav/files/tmpfiles.clamav
-similarity index 100%
-rename from recipes-scanners/clamav/files/tmpfiles.clamav
-rename to meta-security/recipes-scanners/clamav/files/tmpfiles.clamav
-diff --git a/recipes-scanners/clamav/files/volatiles.03_clamav b/meta-security/recipes-scanners/clamav/files/volatiles.03_clamav
-similarity index 100%
-rename from recipes-scanners/clamav/files/volatiles.03_clamav
-rename to meta-security/recipes-scanners/clamav/files/volatiles.03_clamav
-diff --git a/recipes-scanners/rootkits/chkrootkit_0.58b.bb b/meta-security/recipes-scanners/rootkits/chkrootkit_0.58b.bb
-similarity index 100%
-rename from recipes-scanners/rootkits/chkrootkit_0.58b.bb
-rename to meta-security/recipes-scanners/rootkits/chkrootkit_0.58b.bb
-diff --git a/recipes-scanners/rootkits/files/0001-Fix-building-with-gcc-15.patch b/meta-security/recipes-scanners/rootkits/files/0001-Fix-building-with-gcc-15.patch
-similarity index 100%
-rename from recipes-scanners/rootkits/files/0001-Fix-building-with-gcc-15.patch
-rename to meta-security/recipes-scanners/rootkits/files/0001-Fix-building-with-gcc-15.patch
-diff --git a/recipes-scanners/rootkits/files/musl_fix.patch b/meta-security/recipes-scanners/rootkits/files/musl_fix.patch
-similarity index 100%
-rename from recipes-scanners/rootkits/files/musl_fix.patch
-rename to meta-security/recipes-scanners/rootkits/files/musl_fix.patch
-diff --git a/recipes-security/Firejail/firejail/exclude_seccomp_util_compiles.patch b/meta-security/recipes-security/Firejail/firejail/exclude_seccomp_util_compiles.patch
-similarity index 100%
-rename from recipes-security/Firejail/firejail/exclude_seccomp_util_compiles.patch
-rename to meta-security/recipes-security/Firejail/firejail/exclude_seccomp_util_compiles.patch
-diff --git a/recipes-security/Firejail/firejail_0.9.72.bb b/meta-security/recipes-security/Firejail/firejail_0.9.72.bb
-similarity index 100%
-rename from recipes-security/Firejail/firejail_0.9.72.bb
-rename to meta-security/recipes-security/Firejail/firejail_0.9.72.bb
-diff --git a/recipes-security/aircrack-ng/aircrack-ng/0001-Remove-build-directory-reference.patch b/meta-security/recipes-security/aircrack-ng/aircrack-ng/0001-Remove-build-directory-reference.patch
-similarity index 100%
-rename from recipes-security/aircrack-ng/aircrack-ng/0001-Remove-build-directory-reference.patch
-rename to meta-security/recipes-security/aircrack-ng/aircrack-ng/0001-Remove-build-directory-reference.patch
-diff --git a/recipes-security/aircrack-ng/aircrack-ng_1.7.bb b/meta-security/recipes-security/aircrack-ng/aircrack-ng_1.7.bb
-similarity index 100%
-rename from recipes-security/aircrack-ng/aircrack-ng_1.7.bb
-rename to meta-security/recipes-security/aircrack-ng/aircrack-ng_1.7.bb
-diff --git a/recipes-security/chipsec/chipsec_1.13.16.bb b/meta-security/recipes-security/chipsec/chipsec_1.13.16.bb
-similarity index 100%
-rename from recipes-security/chipsec/chipsec_1.13.16.bb
-rename to meta-security/recipes-security/chipsec/chipsec_1.13.16.bb
-diff --git a/recipes-security/cryptmount/cryptmount_6.2.0.bb b/meta-security/recipes-security/cryptmount/cryptmount_6.2.0.bb
-similarity index 100%
-rename from recipes-security/cryptmount/cryptmount_6.2.0.bb
-rename to meta-security/recipes-security/cryptmount/cryptmount_6.2.0.bb
-diff --git a/recipes-security/ding-libs/ding-libs_0.7.0.bb b/meta-security/recipes-security/ding-libs/ding-libs_0.7.0.bb
-similarity index 100%
-rename from recipes-security/ding-libs/ding-libs_0.7.0.bb
-rename to meta-security/recipes-security/ding-libs/ding-libs_0.7.0.bb
-diff --git a/recipes-security/ecryptfs-utils/ecryptfs-utils_111.bb b/meta-security/recipes-security/ecryptfs-utils/ecryptfs-utils_111.bb
-similarity index 100%
-rename from recipes-security/ecryptfs-utils/ecryptfs-utils_111.bb
-rename to meta-security/recipes-security/ecryptfs-utils/ecryptfs-utils_111.bb
-diff --git a/recipes-security/ecryptfs-utils/files/0001-avoid-race-condition.patch b/meta-security/recipes-security/ecryptfs-utils/files/0001-avoid-race-condition.patch
-similarity index 100%
-rename from recipes-security/ecryptfs-utils/files/0001-avoid-race-condition.patch
-rename to meta-security/recipes-security/ecryptfs-utils/files/0001-avoid-race-condition.patch
-diff --git a/recipes-security/ecryptfs-utils/files/define_musl_sword_type.patch b/meta-security/recipes-security/ecryptfs-utils/files/define_musl_sword_type.patch
-similarity index 100%
-rename from recipes-security/ecryptfs-utils/files/define_musl_sword_type.patch
-rename to meta-security/recipes-security/ecryptfs-utils/files/define_musl_sword_type.patch
-diff --git a/recipes-security/ecryptfs-utils/files/ecryptfs-utils-CVE-2016-6224.patch b/meta-security/recipes-security/ecryptfs-utils/files/ecryptfs-utils-CVE-2016-6224.patch
-similarity index 100%
-rename from recipes-security/ecryptfs-utils/files/ecryptfs-utils-CVE-2016-6224.patch
-rename to meta-security/recipes-security/ecryptfs-utils/files/ecryptfs-utils-CVE-2016-6224.patch
-diff --git a/recipes-security/ecryptfs-utils/files/ecryptfs.service b/meta-security/recipes-security/ecryptfs-utils/files/ecryptfs.service
-similarity index 100%
-rename from recipes-security/ecryptfs-utils/files/ecryptfs.service
-rename to meta-security/recipes-security/ecryptfs-utils/files/ecryptfs.service
-diff --git a/recipes-security/fscrypt/fscrypt_1.1.0.bb b/meta-security/recipes-security/fscrypt/fscrypt_1.1.0.bb
-similarity index 100%
-rename from recipes-security/fscrypt/fscrypt_1.1.0.bb
-rename to meta-security/recipes-security/fscrypt/fscrypt_1.1.0.bb
-diff --git a/recipes-security/fscryptctl/fscryptctl_1.1.0.bb b/meta-security/recipes-security/fscryptctl/fscryptctl_1.1.0.bb
-similarity index 100%
-rename from recipes-security/fscryptctl/fscryptctl_1.1.0.bb
-rename to meta-security/recipes-security/fscryptctl/fscryptctl_1.1.0.bb
-diff --git a/recipes-security/glome/glome_git.bb b/meta-security/recipes-security/glome/glome_git.bb
-similarity index 100%
-rename from recipes-security/glome/glome_git.bb
-rename to meta-security/recipes-security/glome/glome_git.bb
-diff --git a/recipes-security/google-authenticator-libpam/google-authenticator-libpam_1.11.bb b/meta-security/recipes-security/google-authenticator-libpam/google-authenticator-libpam_1.11.bb
-similarity index 100%
-rename from recipes-security/google-authenticator-libpam/google-authenticator-libpam_1.11.bb
-rename to meta-security/recipes-security/google-authenticator-libpam/google-authenticator-libpam_1.11.bb
-diff --git a/recipes-security/isic/files/configure_fix.patch b/meta-security/recipes-security/isic/files/configure_fix.patch
-similarity index 100%
-rename from recipes-security/isic/files/configure_fix.patch
-rename to meta-security/recipes-security/isic/files/configure_fix.patch
-diff --git a/recipes-security/isic/files/isic-0.07-make.patch b/meta-security/recipes-security/isic/files/isic-0.07-make.patch
-similarity index 100%
-rename from recipes-security/isic/files/isic-0.07-make.patch
-rename to meta-security/recipes-security/isic/files/isic-0.07-make.patch
-diff --git a/recipes-security/isic/files/isic-0.07-netinet.patch b/meta-security/recipes-security/isic/files/isic-0.07-netinet.patch
-similarity index 100%
-rename from recipes-security/isic/files/isic-0.07-netinet.patch
-rename to meta-security/recipes-security/isic/files/isic-0.07-netinet.patch
-diff --git a/recipes-security/isic/isic_0.07.bb b/meta-security/recipes-security/isic/isic_0.07.bb
-similarity index 100%
-rename from recipes-security/isic/isic_0.07.bb
-rename to meta-security/recipes-security/isic/isic_0.07.bb
-diff --git a/recipes-security/krill/files/0001-Disable-abort-on-panic.patch b/meta-security/recipes-security/krill/files/0001-Disable-abort-on-panic.patch
-similarity index 100%
-rename from recipes-security/krill/files/0001-Disable-abort-on-panic.patch
-rename to meta-security/recipes-security/krill/files/0001-Disable-abort-on-panic.patch
-diff --git a/recipes-security/krill/files/0002-Update-crate-dependencies.patch b/meta-security/recipes-security/krill/files/0002-Update-crate-dependencies.patch
-similarity index 100%
-rename from recipes-security/krill/files/0002-Update-crate-dependencies.patch
-rename to meta-security/recipes-security/krill/files/0002-Update-crate-dependencies.patch
-diff --git a/recipes-security/krill/krill-crates.inc b/meta-security/recipes-security/krill/krill-crates.inc
-similarity index 100%
-rename from recipes-security/krill/krill-crates.inc
-rename to meta-security/recipes-security/krill/krill-crates.inc
-diff --git a/recipes-security/krill/krill_0.16.0.bb b/meta-security/recipes-security/krill/krill_0.16.0.bb
-similarity index 100%
-rename from recipes-security/krill/krill_0.16.0.bb
-rename to meta-security/recipes-security/krill/krill_0.16.0.bb
-diff --git a/recipes-security/libgssglue/files/run-ptest b/meta-security/recipes-security/libgssglue/files/run-ptest
-similarity index 100%
-rename from recipes-security/libgssglue/files/run-ptest
-rename to meta-security/recipes-security/libgssglue/files/run-ptest
-diff --git a/recipes-security/libgssglue/libgssglue_0.9.bb b/meta-security/recipes-security/libgssglue/libgssglue_0.9.bb
-similarity index 100%
-rename from recipes-security/libgssglue/libgssglue_0.9.bb
-rename to meta-security/recipes-security/libgssglue/libgssglue_0.9.bb
-diff --git a/recipes-security/ncrack/ncrack/0001-fix-ftbfs-with-OpenSSL-4.patch b/meta-security/recipes-security/ncrack/ncrack/0001-fix-ftbfs-with-OpenSSL-4.patch
-similarity index 100%
-rename from recipes-security/ncrack/ncrack/0001-fix-ftbfs-with-OpenSSL-4.patch
-rename to meta-security/recipes-security/ncrack/ncrack/0001-fix-ftbfs-with-OpenSSL-4.patch
-diff --git a/recipes-security/ncrack/ncrack_0.7.bb b/meta-security/recipes-security/ncrack/ncrack_0.7.bb
-similarity index 100%
-rename from recipes-security/ncrack/ncrack_0.7.bb
-rename to meta-security/recipes-security/ncrack/ncrack_0.7.bb
-diff --git a/recipes-security/opendnssec/files/0001-Fix-implicit-function-declarations.patch b/meta-security/recipes-security/opendnssec/files/0001-Fix-implicit-function-declarations.patch
-similarity index 100%
-rename from recipes-security/opendnssec/files/0001-Fix-implicit-function-declarations.patch
-rename to meta-security/recipes-security/opendnssec/files/0001-Fix-implicit-function-declarations.patch
-diff --git a/recipes-security/opendnssec/files/0001-include-utilities.h.patch b/meta-security/recipes-security/opendnssec/files/0001-include-utilities.h.patch
-similarity index 100%
-rename from recipes-security/opendnssec/files/0001-include-utilities.h.patch
-rename to meta-security/recipes-security/opendnssec/files/0001-include-utilities.h.patch
-diff --git a/recipes-security/opendnssec/files/0002-reorder-header-files-and-include-time.h.patch b/meta-security/recipes-security/opendnssec/files/0002-reorder-header-files-and-include-time.h.patch
-similarity index 100%
-rename from recipes-security/opendnssec/files/0002-reorder-header-files-and-include-time.h.patch
-rename to meta-security/recipes-security/opendnssec/files/0002-reorder-header-files-and-include-time.h.patch
-diff --git a/recipes-security/opendnssec/files/libdns_conf_fix.patch b/meta-security/recipes-security/opendnssec/files/libdns_conf_fix.patch
-similarity index 100%
-rename from recipes-security/opendnssec/files/libdns_conf_fix.patch
-rename to meta-security/recipes-security/opendnssec/files/libdns_conf_fix.patch
-diff --git a/recipes-security/opendnssec/files/libxml2_conf.patch b/meta-security/recipes-security/opendnssec/files/libxml2_conf.patch
-similarity index 100%
-rename from recipes-security/opendnssec/files/libxml2_conf.patch
-rename to meta-security/recipes-security/opendnssec/files/libxml2_conf.patch
-diff --git a/recipes-security/opendnssec/opendnssec_2.1.14.bb b/meta-security/recipes-security/opendnssec/opendnssec_2.1.14.bb
-similarity index 100%
-rename from recipes-security/opendnssec/opendnssec_2.1.14.bb
-rename to meta-security/recipes-security/opendnssec/opendnssec_2.1.14.bb
-diff --git a/recipes-security/redhat-security/files/find-chroot-py.sh b/meta-security/recipes-security/redhat-security/files/find-chroot-py.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-chroot-py.sh
-rename to meta-security/recipes-security/redhat-security/files/find-chroot-py.sh
-diff --git a/recipes-security/redhat-security/files/find-chroot.sh b/meta-security/recipes-security/redhat-security/files/find-chroot.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-chroot.sh
-rename to meta-security/recipes-security/redhat-security/files/find-chroot.sh
-diff --git a/recipes-security/redhat-security/files/find-elf4tmp.sh b/meta-security/recipes-security/redhat-security/files/find-elf4tmp.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-elf4tmp.sh
-rename to meta-security/recipes-security/redhat-security/files/find-elf4tmp.sh
-diff --git a/recipes-security/redhat-security/files/find-execstack.sh b/meta-security/recipes-security/redhat-security/files/find-execstack.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-execstack.sh
-rename to meta-security/recipes-security/redhat-security/files/find-execstack.sh
-diff --git a/recipes-security/redhat-security/files/find-hidden-exec.sh b/meta-security/recipes-security/redhat-security/files/find-hidden-exec.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-hidden-exec.sh
-rename to meta-security/recipes-security/redhat-security/files/find-hidden-exec.sh
-diff --git a/recipes-security/redhat-security/files/find-nodrop-groups.sh b/meta-security/recipes-security/redhat-security/files/find-nodrop-groups.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-nodrop-groups.sh
-rename to meta-security/recipes-security/redhat-security/files/find-nodrop-groups.sh
-diff --git a/recipes-security/redhat-security/files/find-sh4errors.sh b/meta-security/recipes-security/redhat-security/files/find-sh4errors.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-sh4errors.sh
-rename to meta-security/recipes-security/redhat-security/files/find-sh4errors.sh
-diff --git a/recipes-security/redhat-security/files/find-sh4tmp.sh b/meta-security/recipes-security/redhat-security/files/find-sh4tmp.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/find-sh4tmp.sh
-rename to meta-security/recipes-security/redhat-security/files/find-sh4tmp.sh
-diff --git a/recipes-security/redhat-security/files/lib-bin-check.sh b/meta-security/recipes-security/redhat-security/files/lib-bin-check.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/lib-bin-check.sh
-rename to meta-security/recipes-security/redhat-security/files/lib-bin-check.sh
-diff --git a/recipes-security/redhat-security/files/rpm-chksec.sh b/meta-security/recipes-security/redhat-security/files/rpm-chksec.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/rpm-chksec.sh
-rename to meta-security/recipes-security/redhat-security/files/rpm-chksec.sh
-diff --git a/recipes-security/redhat-security/files/rpm-drop-groups.sh b/meta-security/recipes-security/redhat-security/files/rpm-drop-groups.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/rpm-drop-groups.sh
-rename to meta-security/recipes-security/redhat-security/files/rpm-drop-groups.sh
-diff --git a/recipes-security/redhat-security/files/selinux-check-devices.sh b/meta-security/recipes-security/redhat-security/files/selinux-check-devices.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/selinux-check-devices.sh
-rename to meta-security/recipes-security/redhat-security/files/selinux-check-devices.sh
-diff --git a/recipes-security/redhat-security/files/selinux-ls-unconfined.sh b/meta-security/recipes-security/redhat-security/files/selinux-ls-unconfined.sh
-similarity index 100%
-rename from recipes-security/redhat-security/files/selinux-ls-unconfined.sh
-rename to meta-security/recipes-security/redhat-security/files/selinux-ls-unconfined.sh
-diff --git a/recipes-security/redhat-security/redhat-security_1.0.bb b/meta-security/recipes-security/redhat-security/redhat-security_1.0.bb
-similarity index 100%
-rename from recipes-security/redhat-security/redhat-security_1.0.bb
-rename to meta-security/recipes-security/redhat-security/redhat-security_1.0.bb
-diff --git a/recipes-security/sshguard/sshguard_2.5.1.bb b/meta-security/recipes-security/sshguard/sshguard_2.5.1.bb
-similarity index 100%
-rename from recipes-security/sshguard/sshguard_2.5.1.bb
-rename to meta-security/recipes-security/sshguard/sshguard_2.5.1.bb
-diff --git a/scripts/ci-cleanup.sh b/meta-security/scripts/ci-cleanup.sh
-similarity index 100%
-rename from scripts/ci-cleanup.sh
-rename to meta-security/scripts/ci-cleanup.sh
-diff --git a/scripts/upload-error-report b/meta-security/scripts/upload-error-report
-similarity index 100%
-rename from scripts/upload-error-report
-rename to meta-security/scripts/upload-error-report
+@@ -56,7 +56,8 @@ local_conf_header:
+     TEST_QEMUBOOT_TIMEOUT = "1500"
+     PACKAGE_CLASSES = "package_ipk"
+ 
+-    DISTRO_FEATURES:append = " security pam apparmor smack ima tpm tpm2"
++    DISTRO_FEATURES:append = " pam apparmor smack"
++    OE_FRAGMENTS += "meta-security/security meta-integrity/ima meta-tpm/tpm meta-tpm/tpm2"
+     DISTRO_FEATURES:remove = "ptest"
+     MACHINE_FEATURES:append = " tpm tpm2"
+ 
+diff --git a/meta-hardening/conf/layer.conf b/meta-hardening/conf/layer.conf
+index ef61466..fd4038b 100644
+--- a/meta-hardening/conf/layer.conf
++++ b/meta-hardening/conf/layer.conf
+@@ -1,15 +1,9 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH .= ":${LAYERDIR}"
++LAYERNAME = "meta-hardening"
+ 
+-# We have a recipes directory, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbappend"
++# This should only be incremented on significant changes that will
++# cause compatibility issues with other layers
++LAYERVERSION = "1"
+ 
+-BBFILE_COLLECTIONS += "harden-layer"
+-BBFILE_PATTERN_harden-layer = "^${LAYERDIR}/"
+-BBFILE_PRIORITY_harden-layer = "6"
++LAYERSERIES_COMPAT = "garburn"
+ 
+-LAYERSERIES_COMPAT_harden-layer = "blacksail"
+-
+-LAYERDEPENDS_harden-layer = "core openembedded-layer"
+-
+-WARN_QA:append:harden-layer = " patch-status missing-metadata"
++LAYERDEPENDS = "oe-core meta-oe"
+diff --git a/meta-hardening/conf/layervars.conf b/meta-hardening/conf/layervars.conf
+new file mode 100644
+index 0000000..8b570fa
+--- /dev/null
++++ b/meta-hardening/conf/layervars.conf
+@@ -0,0 +1,3 @@
++# Variables applied to recipes from this layer only.
++
++WARN_QA:append = " missing-metadata"
+diff --git a/meta-integrity/README.md b/meta-integrity/README.md
+index 9dcd518..52d9348 100644
+--- a/meta-integrity/README.md
++++ b/meta-integrity/README.md
+@@ -3,22 +3,30 @@ integrity layer.
+ 
+ 
+ The bbappend files for some recipes (e.g. linux-yocto) in this layer need
+-to have 'integrity' in DISTRO_FEATURES to have effect.
+-To enable them, add in configuration file the following line.
++to have 'ima' in DISTRO_FEATURES to have effect.
++To enable them, you can select the 'meta-integrity/ima' configuration
++fragment with 'bitbake-config-build enable-fragment' if using
++bitbake-setup.  Otherwise, you can add the fragment to your local
++configuration with the line:
+ 
+-  DISTRO_FEATURES:append = " integrity"
++  OE_FRAGMENTS += "meta-integrity/ima"
+ 
+-If meta-integrity is included, but integrity is not enabled as a
+-distro feature a warning is printed at parse time:
++If for some reason you cannot use the configuration fragment, you can fall
++back to adding the distro feature directly in your local configuration:
+ 
+-    You have included the meta-integritry layer, but
+-    'integrity' has not been enabled in your DISTRO_FEATURES. Some bbappend files
+-    and preferred version setting may not take effect.
++  DISTRO_FEATURES:append = " ima"
+ 
+-If you know what you are doing, this warning can be disabled by setting the following
+-variable in your configuration:
++If meta-integrity is included, but the 'ima' fragment is not enabled, a
++warning is printed at parse time:
++
++  WARNING: Layer meta-integrity recommends one of the fragments
++    {'meta-integrity/ima'} to be enabled but none are
++
++If you know what you are doing, this warning can be disabled by setting the
++following variable in your configuration:
++
++  LAYER_FRAGMENTS_OPTED_OUT = "meta-integrity/ima"
+ 
+-  SKIP_META_INTEGRITY_SANITY_CHECK = 1
+ 
+ Dependencies
+ ============
+@@ -32,10 +40,6 @@ This layer depends on:
+     layers: meta
+     branch: master
+ 
+-    URI: git://github.com/01org/meta-security/meta-integrate
+-    layers: security-framework
+-    branch: master
+-
+ 
+ Patches
+ =======
+@@ -91,11 +95,11 @@ Adding the layer only enables IMA (see below regarding EVM) during
+ compilation of the Linux kernel. To also activate it when building
+ the image, enable image signing in the local.conf like this:
+ 
+-    DISTRO_FEATURES:append = " integrity ima"
++    OE_FRAGMENTS += "meta-integrity/ima"
+ 
+     IMAGE_CLASSES += "ima-evm-rootfs"
+ 
+-    IMA_EVM_KEY_DIR = "${INTEGRITY_BASE}/data/debug-keys"
++    IMA_EVM_KEY_DIR = "${LAYERDIR_meta-integrity}/data/debug-keys"
+     IMA_EVM_PRIVKEY = "${IMA_EVM_KEY_DIR}/privkey_ima.pem"
+     IMA_EVM_EVMCTL_KEY_PASSWORD = "<optional private key password>"
+     IMA_EVM_PRIVKEY_KEYID_OPT = "<options to use while signing>"
+@@ -104,7 +108,7 @@ the image, enable image signing in the local.conf like this:
+     IMA_EVM_ROOT_CA = "${IMA_EVM_KEY_DIR}/ima-local-ca.pem"
+ 
+     # The following policy enforces IMA & EVM signatures
+-    IMA_EVM_POLICY = "${INTEGRITY_BASE}/recipes-security/ima_policy_appraise_all/files/ima_policy_appraise_all"
++    IMA_EVM_POLICY = "${LAYERDIR_meta-integrity}/recipes-security/ima_policy_appraise_all/files/ima_policy_appraise_all"
+ 
+ This uses the default keys provided in the "data" directory of the layer.
+ Because everyone has access to these private keys, such an image
+@@ -131,11 +135,11 @@ for that are included in the layer. This is also how the
+     # only creating new certificates does. Most likely the default
+     # attributes for these certificates need to be adapted; modify
+     # the scripts as needed.
+-    # $INTEGRITY_BASE/scripts/ima-gen-local-ca.sh
+-    # $INTEGRITY_BASE/scripts/ima-gen-CA-signed.sh
++    # meta-integrity/scripts/ima-gen-local-ca.sh
++    # meta-integrity/scripts/ima-gen-CA-signed.sh
+ 
+     # 2. Keys signed by an existing CA.
+-    # $INTEGRITY_BASE/scripts/ima-gen-CA-signed.sh <CA.pem> <CA.priv>
++    # meta-integrity/scripts/ima-gen-CA-signed.sh <CA.pem> <CA.priv>
+     exit
+ 
+ The ``ima-gen-local-ca.sh`` and ``ima-gen.sh`` scripts create a root CA
+@@ -148,9 +152,6 @@ into the kernel explicitly in a local.conf with:
+ 
+     IMA_EVM_ROOT_CA = "<path to .x509 file, for example the ima-local-ca.x509 created by ima-gen-local-ca.sh>"
+ 
+-
+-
+-
+ To use the personal keys, override the default IMA_EVM_KEY_DIR in your
+ local.conf and/or override the individual variables from
+ ima-evm-rootfs.bbclass:
+@@ -160,6 +161,7 @@ ima-evm-rootfs.bbclass:
+ 
+ By default, the entire file system gets signed.
+ 
++
+ 2. Usage
+ ========
+ 
+@@ -189,7 +191,7 @@ IMA policy loading became broken in systemd 2.18. The modified systemd
+ changes. To activate policy loading via systemd, place a policy file
+ in `/etc/ima/ima-policy`, for example with:
+ 
+-    IMA_EVM_POLICY = "${INTEGRITY_BASE}/data/ima_policy_simple"
++    IMA_EVM_POLICY = "${LAYERDIR_meta-integrity}/data/ima_policy_simple"
+ 
+ To check that measuring works, look at `/sys/kernel/security/ima/ascii_runtime_measurements`
+ 
+@@ -221,12 +223,14 @@ executing the file is no longer allowed:
+ Enabling the audit kernel subsystem may help to debug appraisal
+ issues. Enable it by adding a kernel configuration fragment and
+ changing your local.conf:
++
+     SRC_URI:append:pn-linux-yocto = " file://audit.cfg"
+     CORE_IMAGE_EXTRA_INSTALL += "auditd"
+ 
+ Then boot with "ima_appraise=log ima_appraise_tcb integrity_audit=1".
+ For example, for QEMU by changing variable QB_KERNEL_CMDLINE_APPEND
+ in your local.conf:
++
+     QB_KERNEL_CMDLINE_APPEND:remove:pn-integrity-image-minimal = "ima_policy=tcb ima_appraise=fix"
+     QB_KERNEL_CMDLINE_APPEND:append:pn-integrity-image-minimal = " ima_appraise=log ima_appraise_tcb integrity_audit=1"
+ 
+diff --git a/meta-integrity/classes/ima-evm-rootfs.bbclass b/meta-integrity/classes/ima-evm-rootfs.bbclass
+index 14639cf..df15351 100644
+--- a/meta-integrity/classes/ima-evm-rootfs.bbclass
++++ b/meta-integrity/classes/ima-evm-rootfs.bbclass
+@@ -1,7 +1,7 @@
+ # No default! Either this or IMA_EVM_PRIVKEY/IMA_EVM_X509 have to be
+ # set explicitly in a local.conf before activating ima-evm-rootfs.
+ # To use the insecure (because public) example keys, use
+-# IMA_EVM_KEY_DIR = "${INTEGRITY_BASE}/data/debug-keys"
++# IMA_EVM_KEY_DIR = "${LAYERDIR_meta-integrity}/data/debug-keys"
+ IMA_EVM_KEY_DIR ?= "IMA_EVM_KEY_DIR_NOT_SET"
+ 
+ # Private key for IMA signing. The default is okay when
+diff --git a/meta-integrity/classes/kernel-modsign.bbclass b/meta-integrity/classes/kernel-modsign.bbclass
+index d3aa7fb..f542ec1 100644
+--- a/meta-integrity/classes/kernel-modsign.bbclass
++++ b/meta-integrity/classes/kernel-modsign.bbclass
+@@ -1,7 +1,7 @@
+ # No default! Either this or MODSIGN_PRIVKEY/MODSIGN_X509 have to be
+ # set explicitly in a local.conf before activating kernel-modsign.
+ # To use the insecure (because public) example keys, use
+-# MODSIGN_KEY_DIR = "${INTEGRITY_BASE}/data/debug-keys"
++# MODSIGN_KEY_DIR = "${LAYERDIR_meta-integrity}/data/debug-keys"
+ MODSIGN_KEY_DIR ??= "MODSIGN_KEY_DIR_NOT_SET"
+ 
+ # Private key for modules signing. The default is okay when
+diff --git a/meta-integrity/classes/sanity-meta-integrity.bbclass b/meta-integrity/classes/sanity-meta-integrity.bbclass
+deleted file mode 100644
+index 6ba7e3f..0000000
+--- a/meta-integrity/classes/sanity-meta-integrity.bbclass
++++ /dev/null
+@@ -1,10 +0,0 @@
+-addhandler integrity_bbappend_distrocheck
+-integrity_bbappend_distrocheck[eventmask] = "bb.event.SanityCheck"
+-python integrity_bbappend_distrocheck() {
+-    skip_check = e.data.getVar('SKIP_META_INTEGRITY_SANITY_CHECK') == "1"
+-    if 'integrity' not in e.data.getVar('DISTRO_FEATURES').split() and not skip_check:
+-        bb.warn("You have included the meta-integrity layer, but \
+-'integrity' has not been enabled in your DISTRO_FEATURES. Some bbappend files \
+-and preferred version setting may not take effect. See the meta-integrity README \
+-for details on enabling integrity support.")
+-}
+diff --git a/meta-integrity/conf/fragments/ima.conf b/meta-integrity/conf/fragments/ima.conf
+new file mode 100644
+index 0000000..4655795
+--- /dev/null
++++ b/meta-integrity/conf/fragments/ima.conf
+@@ -0,0 +1,6 @@
++BB_CONF_FRAGMENT_SUMMARY = "IMA support"
++BB_CONF_FRAGMENT_DESCRIPTION = "Adds the ima DISTRO_FEATURE."
++
++# Enable with OE_FRAGMENTS += "meta-integrity/ima".
++
++DISTRO_FEATURES:append = " ima"
+diff --git a/meta-integrity/conf/fragments/modsign.conf b/meta-integrity/conf/fragments/modsign.conf
+new file mode 100644
+index 0000000..de9cef6
+--- /dev/null
++++ b/meta-integrity/conf/fragments/modsign.conf
+@@ -0,0 +1,6 @@
++BB_CONF_FRAGMENT_SUMMARY = "Kernel module signing support"
++BB_CONF_FRAGMENT_DESCRIPTION = "Adds the modsign DISTRO_FEATURE."
++
++# Enable with OE_FRAGMENTS += "meta-integrity/modsign".
++
++DISTRO_FEATURES:append = " modsign"
+diff --git a/meta-integrity/conf/layer.conf b/meta-integrity/conf/layer.conf
+index e5bdc89..1412608 100644
+--- a/meta-integrity/conf/layer.conf
++++ b/meta-integrity/conf/layer.conf
+@@ -1,39 +1,13 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH =. "${LAYERDIR}:"
++LAYERNAME = "meta-integrity"
+ 
+-# We have a packages directory, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
+-            ${LAYERDIR}/recipes-*/*/*.bbappend"
++# This should only be incremented on significant changes that will
++# cause compatibility issues with other layers
++LAYERVERSION = "1"
+ 
+-BBFILE_COLLECTIONS += "integrity"
+-BBFILE_PATTERN_integrity := "^${LAYERDIR}/"
+-BBFILE_PRIORITY_integrity = "6"
++LAYERSERIES_COMPAT = "garburn"
+ 
+-# Set a variable to get to the top of the metadata location. Needed
+-# for finding scripts (when following the README.md instructions) and
+-# default debug keys (in ima-evm-rootfs.bbclass).
+-INTEGRITY_BASE := '${LAYERDIR}'
++LAYERDEPENDS = "oe-core meta-oe"
+ 
+-# We must not export this path to all shell scripts (as in "export
+-# INTEGRITY_BASE"), because that causes problems with sstate (becames
+-# dependent on location of the layer). Exporting it to just the
+-# interactive shell is enough.
+-OE_TERMINAL_EXPORTS += "INTEGRITY_BASE"
+-
+-LAYERSERIES_COMPAT_integrity = "blacksail"
+-# ima-evm-utils depends on keyutils from meta-oe
+-LAYERDEPENDS_integrity = "core openembedded-layer"
+-
+-BBLAYERS_LAYERINDEX_NAME_integrity = "meta-integrity"
+-
+-# Sanity check for meta-integrity layer.
+-# Setting SKIP_META_INTEGRITY_SANITY_CHECK to "1" would skip the bbappend files check.
+-INHERIT += "sanity-meta-integrity"
+-
+-BBFILES_DYNAMIC += " \
+-networking-layer:${LAYERDIR}/dynamic-layers/meta-networking/recipes-*/*/*.bbappend \
+-"
++LAYER_FRAGMENT_RECOMMENDS_ANY = "meta-integrity/ima"
+ 
+ addpylib ${LAYERDIR}/lib oeqa
+-
+-WARN_QA:append:integrity = " patch-status missing-metadata"
+diff --git a/meta-integrity/conf/layervars.conf b/meta-integrity/conf/layervars.conf
+new file mode 100644
+index 0000000..8b570fa
+--- /dev/null
++++ b/meta-integrity/conf/layervars.conf
+@@ -0,0 +1,3 @@
++# Variables applied to recipes from this layer only.
++
++WARN_QA:append = " missing-metadata"
+diff --git a/meta-integrity/lib/oeqa/runtime/cases/ima.py b/meta-integrity/lib/oeqa/runtime/cases/ima.py
+index 23d9b6a..3660b74 100644
+--- a/meta-integrity/lib/oeqa/runtime/cases/ima.py
++++ b/meta-integrity/lib/oeqa/runtime/cases/ima.py
+@@ -27,7 +27,7 @@ class IMACheck(OERuntimeTestCase):
+ 
+ 
+     @OETestDepends(['ssh.SSHTest.test_ssh'])
+-    @skipIfNotFeature('integrity','Test requires "integrity" in DISTRO_FEATURES')
++    @skipIfNotFeature('ima','Test requires "ima" in DISTRO_FEATURES')
+     def test_ima_enabled(self):
+         ''' Test if IMA policy is loaded before systemd starts'''
+ 
+diff --git a/meta-integrity/recipes-kernel/linux/linux-yocto%.bbappend b/meta-integrity/recipes-kernel/linux/linux-yocto%.bbappend
+index 9c599aa..b566301 100644
+--- a/meta-integrity/recipes-kernel/linux/linux-yocto%.bbappend
++++ b/meta-integrity/recipes-kernel/linux/linux-yocto%.bbappend
+@@ -1,3 +1,3 @@
+ FILESEXTRAPATHS:prepend := "${THISDIR}/linux:"
+ 
+-require ${@bb.utils.contains_any('DISTRO_FEATURES', 'integrity ', 'linux_ima.inc', '', d)}
++require ${@bb.utils.contains_any('DISTRO_FEATURES', 'ima', 'linux_ima.inc', '', d)}
+diff --git a/meta-parsec/conf/layer.conf b/meta-parsec/conf/layer.conf
+index 994cae4..95ff191 100644
+--- a/meta-parsec/conf/layer.conf
++++ b/meta-parsec/conf/layer.conf
+@@ -1,18 +1,11 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH .= ":${LAYERDIR}"
++LAYERNAME = "meta-parsec"
+ 
+-# We have a recipes directory, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbappend"
++# This should only be incremented on significant changes that will
++# cause compatibility issues with other layers
++LAYERVERSION = "1"
+ 
+-BBFILE_COLLECTIONS += "parsec-layer"
+-BBFILE_PATTERN_parsec-layer = "^${LAYERDIR}/"
+-BBFILE_PRIORITY_parsec-layer = "5"
++LAYERSERIES_COMPAT = "garburn"
+ 
+-LAYERSERIES_COMPAT_parsec-layer = "blacksail"
+-
+-LAYERDEPENDS_parsec-layer = "core"
+-BBLAYERS_LAYERINDEX_NAME_parsec-layer = "meta-parsec"
++LAYERDEPENDS = "oe-core"
+ 
+ addpylib ${LAYERDIR}/lib oeqa
+-
+-WARN_QA:append:parsec-layer = " patch-status missing-metadata"
+diff --git a/meta-parsec/conf/layervars.conf b/meta-parsec/conf/layervars.conf
+new file mode 100644
+index 0000000..8b570fa
+--- /dev/null
++++ b/meta-parsec/conf/layervars.conf
+@@ -0,0 +1,3 @@
++# Variables applied to recipes from this layer only.
++
++WARN_QA:append = " missing-metadata"
+diff --git a/meta-security/README.md b/meta-security/README.md
+new file mode 100644
+index 0000000..26c9f5f
+--- /dev/null
++++ b/meta-security/README.md
+@@ -0,0 +1,106 @@
++Master-next: [pipeline status](https://gitlab.com/ygreky/meta-security/-/pipelines)
++Master: [pipeline status](https://gitlab.com/ygreky/meta-security/-/pipelines)
++
++Meta-security
++=============
++
++The bbappend files for some recipes (e.g. linux-yocto) in this layer need
++to have 'security' in DISTRO_FEATURES to have effect.
++To enable them, you can select the 'meta-security/security' configuration
++fragment with 'bitbake-config-build enable-fragment' if using
++bitbake-setup.  Otherwise, you can add the fragment to your local
++configuration with the line:
++
++  OE_FRAGMENTS += "meta-security/security"
++
++If for some reason you cannot use the configuration fragment, you can fall
++back to adding the distro feature directly in your local configuration:
++
++  DISTRO_FEATURES:append = " security"
++
++If meta-security is included, but the 'security' fragment is not enabled,
++a warning is printed at parse time:
++
++  WARNING: Layer meta-security recommends one of the fragments
++    {'meta-security/security'} to be enabled but none are
++
++If you know what you are doing, this warning can be disabled by setting the
++following variable in your configuration:
++
++  LAYER_FRAGMENTS_OPTED_OUT = "meta-security/security"
++
++This layer provides security tools, hardening tools for Linux kernels
++and libraries for implementing security mechanisms.
++
++Dependencies
++============
++
++This layer depends on:
++
++  URI: https://git.openembedded.org/openembedded-core
++  branch: [same one as checked out for this layer]
++
++  URI: https://git.openembedded.org/meta-openembedded
++  branch: [same one as checked out for this layer]
++
++Adding the security layer to your build
++========================================
++
++In order to use this layer, you need to make the build system aware of
++it.
++
++Assuming the security layer exists at the top-level of your
++yocto build tree, you can add it to the build system by adding the
++location of the security layer to bblayers.conf, along with any
++other layers needed. e.g.:
++
++  BBLAYERS ?= " \
++    /path/to/oe-core/meta \
++    /path/to/meta-openembedded/meta-oe \
++    /path/to/layer/meta-security/meta-security"
++
++Optional Dynamic layer dependancy
++======================================
++
++  URI: https://git.openembedded.org/meta-openembedded/meta-oe
++
++  URI: https://git.openembedded.org/meta-openembedded/meta-perl
++
++  URI: https://git.openembedded.org/meta-openembedded/meta-python
++
++  BBLAYERS += "/path/to/layer/meta-openembedded/meta-oe"
++  BBLAYERS += "/path/to/layer/meta-openembedded/meta-perl"
++  BBLAYERS += "/path/to/layer/meta-openembedded/meta-python"
++
++This will activate the dynamic-layer mechanism.
++
++
++
++Maintenance
++======================================
++
++Send pull requests, patches, comments or questions to yocto-patches@lists.yoctoproject.org  
++
++When sending single patches, please using something like:
++'git send-email -1 --to yocto-patches@lists.yoctoproject.org --subject-prefix=meta-security][PATCH'
++
++These values can be set as defaults for this repository:
++
++$ git config sendemail.to yocto-patches@lists.yoctoproject.org
++$ git config format.subjectPrefix meta-security][PATCH
++
++Now you can just do 'git send-email origin/master' to send all local patches.
++
++For pull requests, please use create-pull-request and send-pull-request. 
++
++Maintainers:
++Scott Murray <scott.murray@konsulko.com>
++Marta Rybczynska <rybczynska@gmail.com>
++
++
++License
++=======
++
++All metadata is MIT licensed unless otherwise stated. Source code included
++in tree for individual recipes is under the LICENSE stated in each recipe
++(.bb file) unless otherwise stated.
+diff --git a/meta-security/classes/sanity-meta-security.bbclass b/meta-security/classes/sanity-meta-security.bbclass
+deleted file mode 100644
+index f9e2698..0000000
+--- a/meta-security/classes/sanity-meta-security.bbclass
++++ /dev/null
+@@ -1,10 +0,0 @@
+-addhandler security_bbappend_distrocheck
+-security_bbappend_distrocheck[eventmask] = "bb.event.SanityCheck"
+-python security_bbappend_distrocheck() {
+-    skip_check = e.data.getVar('SKIP_META_SECURITY_SANITY_CHECK') == "1"
+-    if 'security' not in e.data.getVar('DISTRO_FEATURES').split() and not skip_check:
+-        bb.warn("You have included the meta-security layer, but \
+-'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files \
+-and preferred version setting may not take effect. See the meta-security README \
+-for details on enabling security support.")
+-}
+diff --git a/meta-security/conf/fragments/security.conf b/meta-security/conf/fragments/security.conf
+new file mode 100644
+index 0000000..4afc1f1
+--- /dev/null
++++ b/meta-security/conf/fragments/security.conf
+@@ -0,0 +1,6 @@
++BB_CONF_FRAGMENT_SUMMARY = "Security support"
++BB_CONF_FRAGMENT_DESCRIPTION = "Adds the security DISTRO_FEATURE."
++
++# Enable with OE_FRAGMENTS += "meta-security/meta-security".
++
++DISTRO_FEATURES:append = " security"
+diff --git a/meta-security/conf/layer.conf b/meta-security/conf/layer.conf
+index af9b105..b4ad19a 100644
+--- a/meta-security/conf/layer.conf
++++ b/meta-security/conf/layer.conf
+@@ -1,31 +1,13 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH .= ":${LAYERDIR}"
++LAYERNAME = "meta-security"
+ 
+-# We have recipes-* directories, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
+-	${LAYERDIR}/recipes-*/*/*.bbappend"
++# This should only be incremented on significant changes that will
++# cause compatibility issues with other layers
++LAYERVERSION = "1"
+ 
+-BBFILE_COLLECTIONS += "security"
+-BBFILE_PATTERN_security = "^${LAYERDIR}/"
+-BBFILE_PRIORITY_security = "8"
++LAYERSERIES_COMPAT = "garburn"
+ 
+-LAYERSERIES_COMPAT_security = "blacksail"
++LAYERDEPENDS = "oe-core meta-oe"
+ 
+-LAYERDEPENDS_security = "core openembedded-layer"
+-
+-BBFILES_DYNAMIC += " \
+-  perl-layer:${LAYERDIR}/dynamic-layers/meta-perl/recipes-*/*/*.bb \
+-  perl-layer:${LAYERDIR}/dynamic-layers/meta-perl/recipes-*/*/*.bbappend \
+-  meta-python:${LAYERDIR}/dynamic-layers/meta-python/recipes-*/*/*.bb \
+-  meta-python:${LAYERDIR}/dynamic-layers/meta-python/recipes-*/*/*.bbappend \
+-  networking-layer:${LAYERDIR}/dynamic-layers/networking-layer/recipes-*/*/*.bb \
+-  networking-layer:${LAYERDIR}/dynamic-layers/networking-layer/recipes-*/*/*.bbappend \
+-"
+-
+-# Sanity check for meta-security layer.
+-# Setting SKIP_META_SECURITY_SANITY_CHECK to "1" would skip the bbappend files check.
+-INHERIT += "sanity-meta-security"
++LAYER_FRAGMENT_RECOMMENDS_ANY = "meta-security/security"
+ 
+ addpylib ${LAYERDIR}/lib oeqa
+-
+-WARN_QA:append:security = " patch-status missing-metadata"
+diff --git a/meta-security/conf/layervars.conf b/meta-security/conf/layervars.conf
+new file mode 100644
+index 0000000..8b570fa
+--- /dev/null
++++ b/meta-security/conf/layervars.conf
+@@ -0,0 +1,3 @@
++# Variables applied to recipes from this layer only.
++
++WARN_QA:append = " missing-metadata"
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend b/meta-security/dynamic-recipes/meta-oe-networking/recipes-core/packagegroup/packagegroup-core-security.bbappend
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-core/packagegroup/packagegroup-core-security.bbappend
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-core/packagegroup/packagegroup-core-security.bbappend
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/drop_ntpdate_chk.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/drop_ntpdate_chk.patch
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/drop_ntpdate_chk.patch
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/fix-ldblibdir.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix-ldblibdir.patch
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/fix-ldblibdir.patch
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix_gid.patch b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/fix_gid.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/fix_gid.patch
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/fix_gid.patch
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/musl_fixup.patch b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/musl_fixup.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/musl_fixup.patch
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/musl_fixup.patch
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/no_gen.patch b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/no_gen.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/no_gen.patch
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/no_gen.patch
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/sssd.conf b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/sssd.conf
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/files/sssd.conf
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/files/sssd.conf
+diff --git a/meta-security/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb b/meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/sssd_2.13.2.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/networking-layer/recipes-security/sssd/sssd_2.13.2.bb
+rename to meta-security/dynamic-recipes/meta-oe-networking/recipes-security/sssd/sssd_2.13.2.bb
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend b/meta-security/dynamic-recipes/meta-oe-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-core/packagegroup/packagegroup-core-security.bbappend
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb b/meta-security/dynamic-recipes/meta-oe-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-scanners/checksecurity/checksecurity_2.0.16.bb
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-scanners/checksecurity/files/check-setuid-use-more-portable-find-args.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/bastille_3.2.1.bb b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/bastille_3.2.1.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/bastille_3.2.1.bb
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/bastille_3.2.1.bb
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/API.pm b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/API.pm
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/API.pm
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/API.pm
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/AccountPermission.pm b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/AccountPermission.pm
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/AccountPermission.pm
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/AccountPermission.pm
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/FileContent.pm b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/FileContent.pm
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/FileContent.pm
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/FileContent.pm
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/HPSpecific.pm b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/HPSpecific.pm
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/HPSpecific.pm
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/HPSpecific.pm
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/Miscellaneous.pm b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/Miscellaneous.pm
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/Miscellaneous.pm
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/Miscellaneous.pm
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/ServiceAdmin.pm
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/ServiceAdmin.pm
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/ServiceAdmin.pm
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/accept_os_flag_in_backend.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/allow_os_with_assess.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/allow_os_with_assess.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/allow_os_with_assess.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/call_output_config.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/call_output_config.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/call_output_config.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/call_output_config.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/config b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/config
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/config
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/config
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/do_not_apply_config.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/do_not_apply_config.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/do_not_apply_config.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/edit_usage_message.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/edit_usage_message.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/edit_usage_message.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/edit_usage_message.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/find_existing_config.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/find_existing_config.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/find_existing_config.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/find_existing_config.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fix_missing_use_directives.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_missing_use_directives.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fix_missing_use_directives.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fix_number_of_modules.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_number_of_modules.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fix_number_of_modules.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_version_parse.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fix_version_parse.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fix_version_parse.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fix_version_parse.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fixed_defined_warnings.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/fixed_defined_warnings.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/fixed_defined_warnings.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/organize_distro_discovery.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/organize_distro_discovery.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/organize_distro_discovery.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/remove_questions_text_file_references.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/set_required_questions.py b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/set_required_questions.py
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/set_required_questions.py
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/set_required_questions.py
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/simplify_B_place.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/simplify_B_place.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/simplify_B_place.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/simplify_B_place.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/upgrade_options_processing.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/bastille/files/upgrade_options_processing.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/bastille/files/upgrade_options_processing.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/nikto/files/location.patch b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/nikto/files/location.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/nikto/files/location.patch
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/nikto/files/location.patch
+diff --git a/meta-security/dynamic-layers/meta-perl/recipes-security/nikto/nikto_2.1.6.bb b/meta-security/dynamic-recipes/meta-oe-perl/recipes-security/nikto/nikto_2.1.6.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-perl/recipes-security/nikto/nikto_2.1.6.bb
+rename to meta-security/dynamic-recipes/meta-oe-perl/recipes-security/nikto/nikto_2.1.6.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend b/meta-security/dynamic-recipes/meta-oe-python/recipes-core/packagegroup/packagegroup-core-security.bbappend
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-core/packagegroup/packagegroup-core-security.bbappend
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-core/packagegroup/packagegroup-core-security.bbappend
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-flask-script_2.0.6.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-flask-script_2.0.6.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-flask-script_2.0.6.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-json2html_1.3.0.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-json2html_1.3.0.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-json2html_1.3.0.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-pyinotify/0001-Make-asyncore-support-optional-for-Python-3.patch
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-pyinotify_0.9.6.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-segno_1.5.2.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-segno_1.5.2.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-segno_1.5.2.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-xmldiff_2.7.0.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-devtools/python/python3-yamlpath_3.8.2.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch b/meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/files/0001-fail2ban-use-putao.unittest.TestRunner-for-ptest-out.patch
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/initd b/meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/files/initd
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/initd
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/files/initd
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/run-ptest b/meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/files/run-ptest
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/files/run-ptest
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/files/run-ptest
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/python3-fail2ban_git.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-security/fail2ban/python3-fail2ban_git.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-security/fail2ban/python3-fail2ban_git.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-security/mfa/python3-privacyidea_3.9.1.bb
+diff --git a/meta-security/dynamic-layers/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb b/meta-security/dynamic-recipes/meta-oe-python/recipes-security/python/python3-oauth2client_4.1.3.bb
+similarity index 100%
+rename from meta-security/dynamic-layers/meta-python/recipes-security/python/python3-oauth2client_4.1.3.bb
+rename to meta-security/dynamic-recipes/meta-oe-python/recipes-security/python/python3-oauth2client_4.1.3.bb
+diff --git a/meta-tpm/README.md b/meta-tpm/README.md
+index 523b284..f52d5af 100644
+--- a/meta-tpm/README.md
++++ b/meta-tpm/README.md
+@@ -2,22 +2,34 @@ meta-tpm layer
+ ==============
+ 
+ The bbappend files for some recipes (e.g. linux-yocto) in this layer need
+-to have 'tpm' in DISTRO_FEATURES to have effect.
+-To enable them, add in configuration file the following line.
++to have 'tpm' or 'tpm2' in DISTRO_FEATURES to have effect.  In general, it
++is likely that you want 'tpm2' for newer TPM 2.0 support.
++To enable them, you can select either the 'meta-tpm/tpm' or 'meta-tpm/tpm2'
++configuration fragments (or both) with 'bitbake-config-build enable-fragment'
++if using bitbake-setup.  Otherwise, you can add the fragments to your local
++configuration with the line:
+ 
+-  DISTRO_FEATURES:append = " tpm"
++  OE_FRAGMENTS += "meta-tpm/tpm"
+ 
+-If meta-tpm is included, but tpm is not enabled as a
+-distro feature a warning is printed at parse time:
++or:
+ 
+-    You have included the meta-tpm layer, but
+-    'tpm' has not been enabled in your DISTRO_FEATURES. Some bbappend files
+-    and preferred version setting may not take effect.
++  OE_FRAGMENTS += "meta-tpm/tpm2"
+ 
+-If you know what you are doing, this warning can be disabled by setting the following
+-variable in your configuration:
++If for some reason you cannot use the configuration fragments, you can fall
++back to adding the distro features directly in your local configuration, e.g.:
+ 
+-  SKIP_META_TPM_SANITY_CHECK = 1
++  DISTRO_FEATURES:append = " tpm2"
++
++If meta-tpm is included, but neither fragment is enabled, a warning is printed
++at parse time:
++
++  WARNING: Layer meta-tpm recommends one of the fragments
++    {'meta-tpm/tpm2', 'meta-tpm/tpm'} to be enabled but none are
++
++If you know what you are doing, this warning can be disabled by setting the
++following variable in your configuration:
++
++  LAYER_FRAGMENTS_OPTED_OUT = "meta-tpm/tpm meta-tpm/tpm2"
+ 
+ 
+ This layer contains base TPM recipes.
+diff --git a/meta-tpm/classes/sanity-meta-tpm.bbclass b/meta-tpm/classes/sanity-meta-tpm.bbclass
+deleted file mode 100644
+index 1ab03c8..0000000
+--- a/meta-tpm/classes/sanity-meta-tpm.bbclass
++++ /dev/null
+@@ -1,12 +0,0 @@
+-addhandler tpm_machinecheck
+-tpm_machinecheck[eventmask] = "bb.event.SanityCheck"
+-python tpm_machinecheck() {
+-    skip_check = e.data.getVar('SKIP_META_TPM_SANITY_CHECK') == "1"
+-    if 'tpm' not in e.data.getVar('DISTRO_FEATURES').split() and \
+-       'tpm2' not in e.data.getVar('DISTRO_FEATURES').split() and \
+-       not skip_check:
+-        bb.warn("You have included the meta-tpm layer, but \
+-'tpm or tpm2' has not been enabled in your DISTRO_FEATURES. Some bbappend files \
+-and preferred version setting may not take effect. See the meta-tpm README \
+-for details on enabling tpm support.")
+-}
+diff --git a/meta-tpm/conf/fragments/tpm.conf b/meta-tpm/conf/fragments/tpm.conf
+new file mode 100644
+index 0000000..23c0efd
+--- /dev/null
++++ b/meta-tpm/conf/fragments/tpm.conf
+@@ -0,0 +1,6 @@
++BB_CONF_FRAGMENT_SUMMARY = "TPM support"
++BB_CONF_FRAGMENT_DESCRIPTION = "Adds the tpm DISTRO_FEATURE."
++
++# Enable with OE_FRAGMENTS += "meta-tpm/tpm".
++
++DISTRO_FEATURES:append = " tpm"
+diff --git a/meta-tpm/conf/fragments/tpm2.conf b/meta-tpm/conf/fragments/tpm2.conf
+new file mode 100644
+index 0000000..306d563
+--- /dev/null
++++ b/meta-tpm/conf/fragments/tpm2.conf
+@@ -0,0 +1,6 @@
++BB_CONF_FRAGMENT_SUMMARY = "TPM 2.0 support"
++BB_CONF_FRAGMENT_DESCRIPTION = "Adds the tpm2 DISTRO_FEATURE."
++
++# Enable with OE_FRAGMENTS += "meta-tpm/tpm2".
++
++DISTRO_FEATURES:append = " tpm2"
+diff --git a/meta-tpm/conf/layer.conf b/meta-tpm/conf/layer.conf
+index b376a93..43dc94b 100644
+--- a/meta-tpm/conf/layer.conf
++++ b/meta-tpm/conf/layer.conf
+@@ -1,30 +1,13 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH .= ":${LAYERDIR}"
++LAYERNAME = "meta-tpm"
+ 
+-# We have a recipes directory, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbappend"
++# This should only be incremented on significant changes that will
++# cause compatibility issues with other layers
++LAYERVERSION = "1"
+ 
+-BBFILE_COLLECTIONS += "tpm-layer"
+-BBFILE_PATTERN_tpm-layer = "^${LAYERDIR}/"
+-BBFILE_PRIORITY_tpm-layer = "6"
++LAYERSERIES_COMPAT = "garburn"
+ 
+-LAYERSERIES_COMPAT_tpm-layer = "blacksail"
++LAYERDEPENDS = "oe-core meta-oe meta-oe-python"
+ 
+-LAYERDEPENDS_tpm-layer = " \
+-    core \
+-    openembedded-layer \
+-    meta-python \
+-"
+-BBLAYERS_LAYERINDEX_NAME_tpm-layer = "meta-tpm"
+-
+-# Sanity check for meta-integrity layer.
+-# Setting SKIP_META_TPM_SANITY_CHECK to "1" would skip the bbappend files check.
+-INHERIT += "sanity-meta-tpm"
+-
+-BBFILES_DYNAMIC += " \
+-networking-layer:${LAYERDIR}/dynamic-layers/meta-networking/recipes-*/*/*.bbappend \
+-"
++LAYER_FRAGMENT_RECOMMENDS_ANY = "meta-tpm/tpm meta-tpm/tpm2"
+ 
+ addpylib ${LAYERDIR}/lib oeqa
+-
+-WARN_QA:append:layer-tpm-layer = " patch-status missing-metadata"
+diff --git a/meta-tpm/conf/layervars.conf b/meta-tpm/conf/layervars.conf
+new file mode 100644
+index 0000000..8b570fa
+--- /dev/null
++++ b/meta-tpm/conf/layervars.conf
+@@ -0,0 +1,3 @@
++# Variables applied to recipes from this layer only.
++
++WARN_QA:append = " missing-metadata"
 -- 
 2.56.1
 
