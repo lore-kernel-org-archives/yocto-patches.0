@@ -1,147 +1,188 @@
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2469.1796950626293087409
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6558.1796970864944517684
  for <yocto-patches@lists.yoctoproject.org>;
- Thu, 10 Dec 2026 16:57:06 -0800
+ Thu, 10 Dec 2026 22:34:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=UgaCiydb;
- spf=pass (domain: gmail.com, ip: 209.85.167.54, mailfrom: martin.jansa@gmail.com)
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be4fea434bso70454e87.1
-        for <yocto-patches@lists.yoctoproject.org>; Thu, 10 Dec 2026 16:57:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796950624; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kGPO4W9dZhnfZLcGNCfjC/Vfa8exGY+ty3U2Oo3q4iX7lhrfP15veK+Hle4O2PxWKB
-         ekATygHQmkfHxPBiqMhWh4viU2/hBWkY/O9b41UlJSrsr1MwA9zZj/k0eQvTmzdDnW3H
-         R6nHDjP6jRkNAem4qh9SsX9m7bXNa/dA+ECzzyYNuttLoXcEkIe+PtVcx87HUZIXTrrj
-         QHT0f914ZL5dTXdjEdE9YhjcDfEDPIHPYMvWM7uMQz80oFldaUGenffbWxzWCVtvksYE
-         UJEyN8oH6wKvnoEelETh30GZvrw00Ph05xy1bhaRJYT+s07QVB/7HiXlPs5nQltY1367
-         vlDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UUmAoC+41Jeh5YHtm11i1DbQibNuj4VTL2m+y+EQFGI=;
-        fh=JMtymSlwhdUKoDWcchYMlv9/GepYmsumj/nbjj+KoCs=;
-        b=aqziSQyJnwnA4QqyagcTFnMpp1gRrgTbyrNPAQVXuWIyf4aqShrCyMkNuDTOufXaJ0
-         +UMg4xalZ/3Kga7XvxTCVAzB48O6FuMaApD0ALP7+9C4z9VGMFJouENO9rKYbSodvh85
-         OR65A2QXDIlnwn4qJ0TmXJODvLE430mLjn3Hs5H6rNlXZG+oF0glKKUctu2JOt45kWnI
-         v0ddRi2mRSrWwXYRBTAvMjKVYyv+GrpOF780PB0xAACWFEcXBphQqlfOBv20seMVE5GG
-         fb2OTflqoLkX419lJOywVds+z84qBjnuUq803wP+tLlXUmneJkXnmNNcK98XK3kdt7rI
-         1W0A==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796950624; x=1797555424; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UUmAoC+41Jeh5YHtm11i1DbQibNuj4VTL2m+y+EQFGI=;
-        b=UgaCiydbulriQbI89m9O30etI3mCmz8aGFGA0iSWKvb+QnkmBLOsKh8CucDLHAr1EQ
-         MGQpSht9lx3RnIomkRoGEBrMydaADvXYXVWwM60LPPOTHR6DeDHi//D8P9AOmwfmhrWw
-         sBWtSrEz1emUDlJnxZ1IOUoRWeuXJbdoeabYmALQjiBvAL6PSy0K+vDrDN87/cKLFYOr
-         11D3Sc7FeHc2RkEMUglmzoaAuniypRJ2j0KwYmikoqblPhDazs7JmJoJ6CAYEWBEB/TL
-         pDPQn4RXcSVdZX/KyGVOJFDRiCkEiSX0WNdaXmo6w3jqwYTQ7/MPud+pede+hNOfKfW3
-         0ZQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796950624; x=1797555424;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UUmAoC+41Jeh5YHtm11i1DbQibNuj4VTL2m+y+EQFGI=;
-        b=wFR+rzIDQuhKmFFLskJlEPmsfe1BK/eCynM+lejP4Tf6SaqjHUbaWD5HwYms2CDKX8
-         HaobH+jXKDUkv71KanbtMWTyuLcSdFb6+CLzC3hXzzkgMR8Gc52K82esGj8T7kqXOAc4
-         iuxWbFHEUpFR6mRDIZDZKpEv7Dngsl38S8dDwkSlWzAzr4n4CaUlxs93tL3stnD/pf1f
-         hUM9uyq9SujHayPmGIAZQWVUJZhqySC+jaUo3iGVveOvYyLCXb41hrfKEVWeEaLGWQyE
-         Dz70PpKVXGomw3vXyw/3PjRHNopCpALowIeSQupVmvfl9GR8jf7m4+xIeo3ncN+3HxhT
-         pVqQ==
-X-Gm-Message-State: AB4q+uEACETyLwC9+LzWuDrR3V2ih8O/W1bgcBMS7+OQ0NQ1+5Rkegah
-	aHhbkN2q6xOi+5hVWw3xrjVjAt8B6DZfLaZJKKq8QdaU0Iy8OI3eAsHaLvlVjs67y51sS5HbUtO
-	9zVQ1OE9t+uUPc+3301FpPoCmePlr1lw=
-X-Gm-Gg: AZFdTZcVC4LHPVemuyBpePkjHIk1uHkZz0CHumecCBBP/iWUoD8KjKlZqJYnstqSiwn
-	iF9UBxPizCjDqbQaGbYlvQ+342m4Jka6mcfkrKJ35mWJdluVaavd+C4joTFfKMDgLcm+kJ0OtMI
-	qMXM8UV4m6koPXHF4Bds9qU91m/8SVK2fjx3AuRc8DG0zx0qhfWSvET+3mOc87FCnMx63LzCIRW
-	FRMHAI2FEOOZAim5c+nYDFruk/ZjmgHMUVHZ1/B8G8XSBKnOk8bwbtNylLDU2kafbrsOp8TLEHh
-	nefu7NRnw9YuSBc88vtk7khzR9fScUt7+HVjWmsySemKHVRTOTre241f8IpopMiqnYOkD7IZgeG
-	iIXoKsjmFCMEv3aa0VNRKGXXDlgT4EazrrFnh15Y47ORtuZXLfvM8GusjfGp2Uw8K0C0vSDD8Od
-	9ERJwORuTmdqKmRWiSWA==
-X-Received: by 2002:a05:6512:1083:b0:5c1:5b12:1f87 with SMTP id
- 2adb3069b0e04-5c50745ab43mr51947e87.26.1796950624147; Thu, 10 Dec 2026
- 16:57:04 -0800 (PST)
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=WKq7isus;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.168.131, mailfrom: sasikuma@qualcomm.com)
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB6KCmZ1135189
+	for <yocto-patches@lists.yoctoproject.org>; Fri, 11 Dec 2026 06:34:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=Rc/cCZcBrGcj7mKKkf0uevcFX7Bisn5PTIL
+	nNVJY/rM=; b=WKq7isusFyCL1q17GBLpf8s3HDmhG+LXS9tVh/9YUg+ZjMOCkES
+	PpCbIWHMpe7MBkV43qnGBAOkJbclXO9y7Q4v9+JolwDlrcZKZtq2+cVsXbSgRxoq
+	IbX9xHlpZSm1rj4O348qvn5APyVt11HkSnIrMBZHzS3VsutH61dyZXgKamks+He/
+	LftYmawj0mcyz8pDGynkZNsU0oU5Mud+K4jY8IJ9YwTYoJsy3Cg0K5Ft923MonTP
+	xExS60WDYJGx3NnR9bVioB77ArBCdMAhajFiVG9X8K1WAppfaZ3PJZQeFXSMKoKe
+	O5FUxlMIfvkE1L1ByEXL4Vs8Iu9Ba6uvV9A==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf01m9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <yocto-patches@lists.yoctoproject.org>; Fri, 11 Dec 2026 06:34:23 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB6YL1P3657293;
+	Fri, 11 Dec 2026 06:34:21 GMT
+Received: from hu-devc-hyd-u24-a.qualcomm.com ([10.213.102.143])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB6YKxl3657287
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 06:34:21 +0000 (GMT)
+Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4060212)
+	id 8027622C32; Fri, 11 Dec 2026 11:58:17 +0530 (+0530)
+From: Sasi Kumar Maddineni <sasikuma@qti.qualcomm.com>
+To: yocto-patches@lists.yoctoproject.org
+Cc: Sasi Kumar Maddineni <sasikuma@qti.qualcomm.com>
+Subject: [meta-security][PATCH] dm-verity-image-initramfs: split verity support into reusable include
+Date: Fri, 11 Dec 2026 11:58:12 +0530
+Message-ID: <20261211062812.3309493-1-sasikuma@qti.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-References: <cover.1796870940.git.scott.murray@konsulko.com>
- <9b3065dd5e9c84b471f9c4c01379b1f38e466661.1796870940.git.scott.murray@konsulko.com>
- <d98e707e6e0e44e91926ae612d357f1d206c0eab.camel@linuxfoundation.org>
- <CA+chaQfUXCotUSMXZLLqGkya3=ypLWTVFqi0OsvDA5aXJDNfwQ@mail.gmail.com> <1dc98031-92bf-45af-d006-f01d5f732b16@konsulko.com>
-In-Reply-To: <1dc98031-92bf-45af-d006-f01d5f732b16@konsulko.com>
-From: Martin Jansa <martin.jansa@gmail.com>
-Date: Fri, 11 Dec 2026 01:56:51 +0100
-X-Gm-Features: Aa3M54paoGIWLEM2THs936-Da9SV6xXaI_fyU_dS77wX-QLd5jqRei43wX1pND8
-Message-ID: <CA+chaQeQ1WtUrty5YpUKXqju4SM7YU67ZBLyM4UrK2pTdv9wfw@mail.gmail.com>
-Subject: Re: [yocto-patches] [meta-security][PATCH 3/4] Updates for new layer format
-To: Scott Murray <scott.murray@konsulko.com>
-Cc: yocto-patches@lists.yoctoproject.org, 
-	Jose Quaresma <jose.quaresma@oss.qualcomm.com>, 
-	Marta Rybczynska <marta.rybczynska@ygreky.com>, richard.purdie@linuxfoundation.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfX8A8QHK1Tuzzt
+ xYVAlHxORj4ltSqKlbLfM1X2X5Wt1ya9tK7V/Ne4mJxzeBcVc/vQI9k1PK440y2wRmpKLk8oiVS
+ eMUVUWQEiHRu1eOW9wZK7lv5UeoMLqg=
+X-Proofpoint-ORIG-GUID: n-C13mdMnEBnvg9K5jPYsxyZ9Ppdwjb5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfX/43TPKMawehj
+ uioU5o4ZXr379ZOmsHFiIvIBGt138f+drBFcEVVzA5hgLUElptVU/H0Zw/Uu8WkpsBniDX0mufe
+ vqwk6RBGROvY1c+Y7TxMz7NPiI2aNLPuie3HYchb4zsvXIeBFao8ZFb8ET0faltNp/iSdT1dBPO
+ c1/M1212XGlEb0rW9HWDewUSOfmiqbqBCZpimdTRIzzAopzS6bVAatLW81C+ms6OmHii30wNa2P
+ yuYdy7KefazQlbpL+DbKCwztmBkQQJQdq4vDUanhpNspFdnk7oRa/O4ChjdXOOlalGCgxIZwiCv
+ sOHzLfPLsaqX/Cv1R/ymeeB1m9rJnaCeHmTQZssFaMrgyo/uhvk8YUA5+wHkGszOJLAX6Z7jRSS
+ HJa1O8dZt7jDuMYGO2IAOhExZL1M3DUWeJVkOQxvuSXrI1kJDkhOxaoAL72C78WIlF7cDL+E8n7
+ pb2e2bwUuRAp1nsT8xg==
+X-Proofpoint-GUID: n-C13mdMnEBnvg9K5jPYsxyZ9Ppdwjb5
+X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1b996f cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8 a=zJdDGsJtMFeq-JHiMeAA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1011 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110024
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 11 Dec 2026 00:57:15 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5738
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 11 Dec 2026 06:34:29 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5739
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, Dec 11, 2026 at 1:18=E2=80=AFAM Scott Murray <scott.murray@konsulko=
-.com> wrote:
->
-> On Thu, 10 Dec 2026, Martin Jansa via yocto-patches wrote:
->
-> > On Thu, Dec 10, 2026 at 1:08=E2=80=AFPM Richard Purdie via yocto-patche=
-s
-> > <richard.purdie=3Dlinuxfoundation.org@lists.yoctoproject.org> wrote:
-> > >
-> > > On Wed, 2026-12-09 at 22:28 -0500, Scott Murray via yocto-patches wro=
-te:
-> > > > diff --git a/meta-hardening/conf/layer.conf b/meta-hardening/conf/l=
-ayer.conf
-> > > > index ef61466..fd4038b 100644
-> > > > --- a/meta-hardening/conf/layer.conf
-> > > > +++ b/meta-hardening/conf/layer.conf
-> > > > @@ -1,15 +1,9 @@
-> > > > -# We have a conf and classes directory, add to BBPATH
-> > > > -BBPATH .=3D ":${LAYERDIR}"
-> > > > +LAYERNAME =3D "meta-hardening"
-> > >
-> > > I appreciate this is a taste thing but the hope was layers might go f=
-or
-> > > "meta-security-hardening" so that if someone comes across this as a
-> > > dependency, they have a better hint where it might come from.
-> > >
-> > > I just wanted to mention it as it is rare we get an opportunity to
-> > > consider this...
-> >
-> > And it was like that in RFC version of this patch still in master-next:
-> > https://git.yoctoproject.org/meta-security/diff/meta-hardening/conf/lay=
-er.conf?h=3Dmaster-next&id=3D49a6885877299919baa3c4a1fa656a31ca93f28d
-> >
-> > so people depending on one of these layers might have already migrated
-> > their setup to use these names.
->
-> If that has impacted someone, I would appreciate an indication that their
-> expectations of the master-next branch are that stringent so I know to
-> avoid using it in the future.  I have only been pushing to it to save
-> people the time to apply the patches to test, but if it's going to be hel=
-d
-> to a higher standard than other project's master-next branches, I will
-> take more care, and likely stop using it altogether, tbh.
+The dm-verity runtime packages, roothash deployment and verity-image
+rebuild dependency were embedded in dm-verity-image-initramfs.bb, so
+they
+could only be used via meta-security's own initramfs image. Distros that
+ship their own initramfs recipe (e.g. Qualcomm Linux / meta-qcom) could
+not reuse this logic.
 
-Hi Scott,
+Move it into a reusable include, dm-verity-initramfs-deploy.inc, which
+appends the required verity packages (cryptsetup, dmverity/udev modules,
+lvm2, util-linux-mount), deploys the roothash env and adds the rebuild
+dependency. dm-verity-image-initramfs.bb now just requires it, so the
+produced image is unchanged. Any initramfs image recipe can now enable
+dm-verity by requiring this include.
 
-I didn't mean it as expectation of the master-next branch. I just
-wasn't aware of the reason for the rename between RFC and current
-master (until the reply from Marta). I'm sorry if it sounded
-differently and I have appreciated when you pushed master-next with
-the layer.conf changes.
+Signed-off-by: Sasi Kumar Maddineni <sasikuma@qti.qualcomm.com>
+---
+ .../recipes-core/dm-verity-image-initramfs.bb | 23 ++++++++
+ .../dm-verity-initramfs-deploy.inc            | 54 +++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 meta-security/recipes-core/dm-verity-image-initramfs.bb
+ create mode 100644 meta-security/recipes-core/dm-verity-initramfs-deploy.inc
 
-I don't have strong preference either way for LAYERNAMES (other than
-that consistency is "nice"), we're using only apparmor recipe from the
-main meta-security layer, so this change didn't even affect our
-builds.
+diff --git a/meta-security/recipes-core/dm-verity-image-initramfs.bb b/meta-security/recipes-core/dm-verity-image-initramfs.bb
+new file mode 100644
+index 0000000..3847d3b
+--- /dev/null
++++ b/meta-security/recipes-core/dm-verity-image-initramfs.bb
+@@ -0,0 +1,23 @@
++DESCRIPTION = "Simple initramfs image for mounting the rootfs over the verity device mapper."
++
++inherit core-image
++
++# Generic initramfs base. The dm-verity runtime packages (cryptsetup,
++# initramfs-module-dmverity, initramfs-module-udev, lvm2, udev,
++# util-linux-mount) are appended by dm-verity-initramfs-deploy.inc.
++PACKAGE_INSTALL = " \
++    base-files \
++    base-passwd \
++    busybox \
++"
++
++# We want a clean, minimal image.
++IMAGE_FEATURES = ""
++IMAGE_LINGUAS = ""
++
++IMAGE_NAME_SUFFIX ?= ""
++
++IMAGE_FSTYPES = "${INITRAMFS_FSTYPES}"
++
++# dm-verity runtime packages + roothash deploy + verity-image rebuild dep.
++require dm-verity-initramfs-deploy.inc
+diff --git a/meta-security/recipes-core/dm-verity-initramfs-deploy.inc b/meta-security/recipes-core/dm-verity-initramfs-deploy.inc
+new file mode 100644
+index 0000000..a26d09a
+--- /dev/null
++++ b/meta-security/recipes-core/dm-verity-initramfs-deploy.inc
+@@ -0,0 +1,54 @@
++# SPDX-License-Identifier: MIT
++#
++# Reusable include for initramfs IMAGE recipes that need dm-verity rootfs
++# support. Extracted from dm-verity-image-initramfs.bb so that distros which
++# ship their OWN initramfs image recipe (e.g. Qualcomm Linux / meta-qcom) can
++# gain full dm-verity support by simply requiring this file.
++#
++# It appends the verity runtime packages the dm-verity initramfs path needs
++# (so a reusing distro does not have to enumerate them), deploys the generated
++# roothash into the initramfs, and ties the initramfs rebuild to the verity
++# rootfs image:
++#
++#   cryptsetup                - provides veritysetup
++#   initramfs-module-dmverity - the init.d/80-dmverity hook
++#   initramfs-module-udev,udev- start udev so /dev/disk/by-* and /dev/mapper
++#                               nodes/symlinks are populated
++#   lvm2                      - libdevmapper + device-mapper udev rules needed
++#                               to create and expose the verity mapper device
++#   util-linux-mount          - mount(8) for the verity rootfs
++#
++# The consuming image must set DM_VERITY_IMAGE / DM_VERITY_IMAGE_TYPE and
++# inherit an image class (e.g. core-image). The 80-dmverity hook reads the
++# deployed roothash from ${datadir}/misc/dm-verity.env at boot.
++
++# Verity runtime packages (appended so this composes with the image's own
++# PACKAGE_INSTALL instead of overwriting it).
++PACKAGE_INSTALL:append = " \
++    cryptsetup \
++    initramfs-module-dmverity \
++    initramfs-module-udev \
++    lvm2 \
++    udev \
++    util-linux-mount \
++"
++
++# Rebuild this initramfs whenever the verity rootfs image is (re)built.
++python __anonymous() {
++    verity_image = d.getVar('DM_VERITY_IMAGE')
++    verity_type = d.getVar('DM_VERITY_IMAGE_TYPE')
++
++    if verity_image and verity_type:
++        dep = ' %s:do_image_%s' % (verity_image, verity_type.replace('-', '_'))
++        d.appendVarFlag('do_image', 'depends', dep)
++}
++
++# Ensure dm-verity.env is updated also when rebuilding DM_VERITY_IMAGE.
++do_image[nostamp] = "1"
++
++deploy_verity_hash() {
++    install -D -m 0644 \
++        ${STAGING_VERITY_DIR}/${DM_VERITY_IMAGE}.${DM_VERITY_IMAGE_TYPE}.verity.env \
++        ${IMAGE_ROOTFS}${datadir}/misc/dm-verity.env
++}
++IMAGE_PREPROCESS_COMMAND += "deploy_verity_hash "
+-- 
+2.43.0
 
-Cheers,
