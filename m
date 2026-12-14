@@ -1,95 +1,89 @@
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.72939.1797247206890885279
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.79771.1797267189894126272
  for <yocto-patches@lists.yoctoproject.org>;
- Mon, 14 Dec 2026 03:20:07 -0800
+ Mon, 14 Dec 2026 08:53:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=fOO9KRv7;
- spf=pass (domain: gmail.com, ip: 209.85.208.42, mailfrom: martin.jansa@gmail.com)
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c3755fe72aso1990575a12.2
-        for <yocto-patches@lists.yoctoproject.org>; Mon, 14 Dec 2026 03:20:06 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=gFMTuIdL;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.42, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so29897755e9.3
+        for <yocto-patches@lists.yoctoproject.org>; Mon, 14 Dec 2026 08:53:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797247205; x=1797852005; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eHew+VFZ6H4vxSQ/qEQKK2Q1g2oqSaQ4KlM8VlA1s4g=;
-        b=fOO9KRv7DRmOb64+iZ/7RXIpSMWh7/wVKykNCXluVoDFSvqUKVz0eW+seAdfjSjJpL
-         FiexjOspIKKMjmFs7k1oyp6hdNA4+5y5AQbYJQ9qAC2Jx4PXmvqU8YWQjcid0t6HgRQk
-         B/DZnzBTb8PuYEfXI2UMYG1M51XL2euYQp+VmjTwT60UfZop90fHMUWOSFElRdcObhF6
-         j808VzxOjRAcTIEnpoMKlhLn5D+VvwGxwa7rRfAQ7TZRwMIGl8COXwn7ypTOkF9fXGeb
-         9uhumlIwczUjJedgdMBEjifgM56OZAfrEq9KyZWUuUooFU/GTJDW7oGp7d36bvxvyMtJ
-         kp/w==
+        d=linuxfoundation.org; s=google; t=1797267188; x=1797871988; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FVtx/D/FKQmTDNdrCzi+HckL9VQFEAg/OOhy9cLyClU=;
+        b=gFMTuIdL5UHGniHhg6TSZ4LM/6jApMfdvK4Bt5xlwGHwcEsqsW2Wf+0fKNtyZDmnCi
+         gQub4JySr2hQgyoifc6vlAWJ2zNZpEvVuzSZ1np5r77ytRv1OmFjEW6BCEHT8eWgB0Wj
+         lvTZy7akWUYzjmNphaYKBdyOaN3xnPoge9xj4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247205; x=1797852005;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eHew+VFZ6H4vxSQ/qEQKK2Q1g2oqSaQ4KlM8VlA1s4g=;
-        b=KOvKounilMOPR6n/f7Aitb69h3bHpNP4dwycUmo85z6fwzFUNBDasYDO/c7aq4WgcU
-         W54UKcR9oN9p9I5g4K6eKU2WcFsbuoFrDLKvhaYCi9Xr+uU4abBkIrznaNgunUzrwK9g
-         OhddHQDB04Zj8wSgdyr5B4hISkVgf47LmGq/Z5419exelDX+V8AZzjW0iKWA8BRilQk0
-         jy11qZOmoygjwYbsKAQkqMjczD9COXSGiClKhvPkf/Ijld8wv8uUo8BHzC+yl2qSM4Hb
-         rOOhDt9CdYhZ0lLCLwROaNNSOkTP5yW5GVfTzaBzJJRtf0pS0uTlQwgwXqoPORNuGw8F
-         MCCg==
-X-Gm-Message-State: AB4q+uF4iphz2PmhPaSyUR2Z6Yvrj3j+jK/IyNMJMa312tMWIoV8Q7D3
-	69kPktY3MZrrGQf/fWn8XKS7UTInjjwujGODvet5LBId9ATnw/MCiBkJPOJKyfBd
-X-Gm-Gg: AZFdTZelRS0oT/P2PUkkgY/sFZ99v5TNwZVjy305aIMnRqWSD509GHA+kExDgCC0uWW
-	TnveioTqpFwwJK3XA7GAXJ+miuJzpvIk8s7hj0chvjuVYp8M5sA/4fM212f8HB3gT+3OgEU4nMt
-	ZK5lSoBFhAxcldwOduC0YBqPjgluIZf0A+idyy5hJLqAQsjhblzixTlzT0Q98Z8sYjglZWMNg1P
-	X2V6/J+eVWxITtXJIwewkaefkSVjNSD5bnxCC92el2UPVcQxaj5Up4y/LCklnQGz65t8Vj2odVs
-	FiyY33WWjeRclNZddpUT0i7LYqOtNys1LGE8y7bEg8E/BHR0R8HuFUcJ61pw5GCveiARolz7yeZ
-	A0c9XxinxpkKCh8zgkkAfFQm3bRhDMNTXX1S+4dMZP8JseYibt+JkNKMT74kiiNc9qoKJKiYzSs
-	LDnAaL2C38jrU0b5Mzf26yfapphh1IRcjr27qChoOTVVW669gBXT+nz7vY4AFmk3VM1J5eKBJSf
-	YHJmI9olYlj06u9hF5nHpjRJd2xL/W1P6jXdpusuWggbjSkiDgMyIuXwl8nVvyOaP0awLNVINEn
-	H5nmkFfERIoEgol4tjH6MnZYZm37gJjIitDRGNWc8xS60V6rItglxoPFJ/KXbhFdfcIzj/cCDsp
-	9YMc6G1wjyg==
-X-Received: by 2002:a05:6402:1595:b0:6c6:ca26:f2e7 with SMTP id 4fb4d7f45d1cf-6c6ca26f4b5mr561022a12.3.1797247205249;
-        Mon, 14 Dec 2026 03:20:05 -0800 (PST)
-Return-Path: <martin.jansa@gmail.com>
-Received: from localhost ([109.238.212.54])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d6439a1sm10945218f8f.54.2026.12.14.03.20.04
+        d=1e100.net; s=20260707; t=1797267188; x=1797871988;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FVtx/D/FKQmTDNdrCzi+HckL9VQFEAg/OOhy9cLyClU=;
+        b=v5/icihgVLyLDuyf3a+wDK83CQa7C4ej30SOQ8pC1ujkn4VDxHffWQypCb52EvpuHV
+         awQ6JJzj5g4oxA6tgLYUV8wgPLTmaF1Y2XIkhy+Gh4fv8fLcbmrSaWKD5ZRNfO8/XeYS
+         pLxBucxkecwjyDDxtim22SV/4FHrSUPsBrfHwRpnJBRB4y9HVpyDcvgBlWznD0pXnGWD
+         uu9ImjT6lqhXVjobd6PA/uYEas+tIwqLim8fkZO3vix886Aod7dk3XUbsEuREtczD4I7
+         EXvwdLcro6/saD1CLdrdQglDwVsH5cvzS2jdEzc6+t9zqzmhlJmFYdpLFkV3ucwHm1Bw
+         bWhQ==
+X-Gm-Message-State: APuU4Z/u+EF43m7dq3TRiP40PF1wXI/WIqVcR0ezwzTGCsAla9qmdLsx
+	34Je7vavF0VviPxggRQGIHOoZmRQRGpS6S+KfqUJokcM7RlF+4Bo1aGEbGcy2Txy/Tt38J7YbYc
+	Dre3ISYY=
+X-Gm-Gg: AZFdTZfh4NV+RKdVRhAb7a1YI00mwSLQlPeL5MELXjlxqCBkgHlJlloebLf3YxTMfAI
+	WufvttQYQh+sEQhdPjIZxtSqNQZCNv+I5B0gX2wP57bgmZoFbIRr+RTjruhrqg+CfnpBuHCHZ1Y
+	p8SCg/nV77joORE5FLHcX5qsVOmevaTCKhcRrBzwk1n+ONiKjNh7mE7qbIcCXkAdIRU2Fu4ak15
+	xfC7EH0kh+Fj57qtc8/lRBRMkyr2bicO7OI0wQ7dhkNI8MjiiOvEonDs+7MkwlMRsVLNAyJgshK
+	J/3FBmhTs8OKe5TUMcotCglqIVkoVve/F31L/eNsgARnrHNuryhSInBJZwBXwlsbF1n9syDuTd/
+	WvnB5efijn4jtjZ0CRuSMibPxnGSZ2OVLV4oNNadCP4Ahkq9EJlhxDLgQVqHGDHZ89FwP4O7Ati
+	nLilqwBsANBRTo8YJxsHUtObK/o/HucI3lePjYDdll52mGIvlUStMUHfwxclUjHjyO4rdPHvOBt
+	DbNOrLKaKwO04BtFL+ex5qnAqhqKBgXk9CnU2J7eCQrSWacdIFjwr6YeSGtsPCYUSiQLTu/Lvs5
+	gbD68PVCB1ka7raA3DAfY5ivyL1DtxJq8EeuL0z6dWztYXsBIFSdAALO
+X-Received: by 2002:a05:600c:8283:b0:4bc:8888:bef2 with SMTP id 5b1f17b1804b1-4bc88d50b0dmr94492475e9.30.1797267188062;
+        Mon, 14 Dec 2026 08:53:08 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm329858435e9.1.2026.12.14.08.53.07
+        for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:20:04 -0800 (PST)
-From: martin.jansa@gmail.com
+        Mon, 14 Dec 2026 08:53:07 -0800 (PST)
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: yocto-patches@lists.yoctoproject.org
-Cc: hongxu.jia@windriver.com,
-	jiahongxujia@163.com,
-	hongxujia83@gmail.com,
-	Martin Jansa <martin2.jansa@lgepartner.com>
-Subject: [meta-tensorflow][PATCH 2/2] bazel-native: add unzip-native dependency
-Date: Mon, 14 Dec 2026 12:19:58 +0100
-Message-ID: <20261214111958.1651726-2-martin.jansa@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214111958.1651726-1-martin.jansa@gmail.com>
-References: <20261214111958.1651726-1-martin.jansa@gmail.com>
+Subject: [yocto-autobuilder2] [PATCH] config: Move meta-ti to a-full triggering
+Date: Mon, 14 Dec 2026 16:53:06 +0000
+Message-ID: <20261214165306.666308-1-richard.purdie@linuxfoundation.org>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 14 Dec 2026 11:20:12 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5750
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 14 Dec 2026 16:53:19 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5751
 Content-Type: text/plain; charset="utf-8"
 
-From: Martin Jansa <martin2.jansa@lgepartner.com>
-
-oe-core no longer uses unzip-native for unpacking zip files after:
-https://git.openembedded.org/openembedded-core/commit/?id=d12283e5ee0d7fbe0ff05a9ffa59e99993bfcd3e
-but bazel calls it explicitly from PATH as in:
-recipes-devtools/bazel/files/0001-fix-unzip-command-not-found.patch
-
-Signed-off-by: Martin Jansa <martin2.jansa@lgepartner.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- recipes-devtools/bazel/bazel-native_7.7.0.bb | 1 +
- 1 file changed, 1 insertion(+)
+ config.py | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/recipes-devtools/bazel/bazel-native_7.7.0.bb b/recipes-devtools/bazel/bazel-native_7.7.0.bb
-index 28f2aca..77d9b43 100644
---- a/recipes-devtools/bazel/bazel-native_7.7.0.bb
-+++ b/recipes-devtools/bazel/bazel-native_7.7.0.bb
-@@ -22,6 +22,7 @@ CCACHE_DISABLE = "1"
- 
- DEPENDS = "coreutils-native \
-            zip-native \
-+           unzip-native \
-            openjdk-21-native \
-           "
- 
+diff --git a/config.py b/config.py
+index de494b70..8a269e0f 100644
+--- a/config.py
++++ b/config.py
+@@ -108,7 +108,7 @@ trigger_builders_wait_full = trigger_builders_wait_shared + [
+     "qemux86-world-alt",
+     "oe-selftest-debian", "oe-selftest-fedora",
+     "qemux86-64-ptest", "qemux86-64-ltp", "qemuarm64-ptest", "qemuarm64-ltp",
+-    "meta-intel", "meta-arm", "meta-aws", "meta-virt", "meta-qcom",
++    "meta-intel", "meta-arm", "meta-aws", "meta-virt", "meta-qcom", "meta-ti",
+     "qemuarmv5",
+     "qemuarm-tc", "qemuarm64-tc", "qemux86-tc", "qemux86-64-tc",
+     "qemuriscv64-tc", "qemuriscv64-ptest",
+@@ -165,8 +165,6 @@ builders_others = [
+     "oe-selftest-ubuntu", "oe-selftest-centos", "oe-selftest-opensuse",
+     "non-gpl3",
+     "meta-webosose",
+-    "meta-qcom",
+-    "meta-ti",
+     "vcontainer-tarball",
+     "vcontainer-tests",
+     "containers-library",
