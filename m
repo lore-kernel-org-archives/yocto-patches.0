@@ -1,60 +1,158 @@
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.96058.1797323458344675191
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.97713.1797333486380900531
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 00:31:00 -0800
+ Tue, 15 Dec 2026 03:18:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=g1LZRJgm;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-256628-202612150830558b965be112000207c0-mwpafo@rts-flowmailer.siemens.com)
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 202612150830558b965be112000207c0
-        for <yocto-patches@lists.yoctoproject.org>;
-        Tue, 15 Dec 2026 09:30:55 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=rvpuMffnxCBsha+jte4bmlpxbwjAeKNTR9pUgxF8+a8=;
- b=g1LZRJgm7z+M0KbI28DWCikgzPRaj+wpsIG1o/H0yKT6B16m4qLdynd1clyEh9m/TlM2hF
- zu2198UK/7+7ALBmgXZAIpGYvsytxQP3xeIrduo72a9qVnR+fWiY6U1GMG/5DjgS240ni9Au
- DTxzET87OCAYZJ3Wfgo3L1DR2rqlNiTusyFPOl+O0sJUaTuwDPRyTILQlrSoQAU/+0Nkd9wr
- hEGYLmyEWzpDfYdiRuDAxGhbYqJLW2yDJs00ltWd/LXv7TWhwsuCvzflNERUdVifVVNqnMyw
- PSnG6rxf+7PCzgfZd8HLSmaHZl0NIfl1Ykwoye4TnArtM2P9h6CbQWWA==;
-From: Peter Marko <peter.marko@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Rir4qr/g;
+ spf=pass (domain: gmail.com, ip: 209.85.221.49, mailfrom: martin.jansa@gmail.com)
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so516233f8f.0
+        for <yocto-patches@lists.yoctoproject.org>; Tue, 15 Dec 2026 03:18:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797333485; x=1797938285; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BZOcpdT294suXG7a8HsX/1YXIZjzc74Hj+yaZ/kZ26Q=;
+        b=Rir4qr/gIgYm1rS+zCB1nV84HTsVmQMNhaTDunDlg5nAKeSR9TYG3LGiSqsZbsI5oH
+         cbP0Iat6mXkNll2kERSG0ZbGuB9pLOPBO3T44qoiKRBcwRiGGuPJG0/Xcjw5i0pTxWRi
+         dENqZBcVYMBV1BXZOIZNqGqwnxuBmF49CwdJbSi1O1jkLHJob1aERsifzysx6faTzskF
+         GoXSnuPEBbuK9RSdICKb1EJsTdECaTvmv8AqDS1F8seTF1yK+nSYWZ3VNI0Qw7Fj+hJT
+         WEuiXpLmrE9mVFJnoD8YzDPCfJ7MwVebtf8rh2FL88s/IZvyIpw4vjNlxFJx0Ul8e5nR
+         yh7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333485; x=1797938285;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BZOcpdT294suXG7a8HsX/1YXIZjzc74Hj+yaZ/kZ26Q=;
+        b=aRwXfTkRR0GvqUXQhYPQOs8k0rlQeTzGJYc7WyatnfUrvIKitaHAEDt7BViWY659I0
+         vI5pCaNco1BUE9e4yhM/htLxr+AYnEC956OCpw/ocY3BW7hqcveS56+880RjSaZMjUnP
+         xNn6GLRE9ZmuVCyARL1qNxDbRZQ5gJ8c1joGhC08gdDF23I4GBaRx6IZrbgCbhoKKK8a
+         jW8rLfCXmhC4A9TfJKmCYLcj3Rma+bH4z9M9q9DMoaG8FNsrIzQuANPVcKGmpJQjMl53
+         2DzVnVG9ky2NIJXD4YAMK7hqUObltzPLJkwKrONG7evjjyzmWFSEiCkG7AWpTB84YmNn
+         2dwQ==
+X-Gm-Message-State: AB4q+uEgtBC+5C1vhna6hbWvKrd8sXJo6wWItPCv4L401jxRHmF3k5iR
+	kkEKdRgXygV+ooYJ8Y0bg5oeo6dDbRm/SCqX1R78zsmd3Z/Jjq002SfDZrLbARty
+X-Gm-Gg: AZFdTZda+Ey7ZgnNNxAS7MA2Tajo3CqfZV/0bwX5rqg58glwbZZgfdriHGmbZyzyy+b
+	ZbDcRlC+roQVnhbMJsm/XQNcp6JsaemMdpc9EDIhlpAMdXDlLJL3StkAXgE3XqvwueSG5JjjJ+A
+	Y0gI/ObMIj0hvRxmrpMKdAoGdU0LASO1utUTVk60PDbHqXDEwE5xo6Kl/wBvDDNPisdThuFvYuR
+	bZIiu/5DUTKePV0cqcs5UZrW1H4IDSZED7RI/tNx/rTMEeYhe0EnqVgUiEzbtaH4C5+zuivUc75
+	4333ZpnYtnB7iozR7sJ0B178O6+VoO91TdOXaCAuL61qCVJs8bPiIYibFiRysEqYAmRigxWRRw1
+	uM4vP18S8I5Ks/ASVB/5YRFx4d6weRknb69aWuIOCKewKioYNmFVtTb7cG3sA4aABUQ0mKDE5eN
+	NrZyORSDShVZ3O6Bp5PUf4I0URkDkaI4ozZiPZ0VRr4pCQoo3w6jD6h1YBNgSanzkomUIZfkWmy
+	n1w9utPraFrwldalNEmVOD+w9Xl+cOh4gd2aJFWyRYOv8T17zeih1P8mU6oWVtUaPEgsB4UIOSA
+	qOI8Z1M1mLcPQ2tJDi7ecpGZLhQhAeRRSrDVwZhBcaJ7fMp1SSD53wjolUDXXXLRmD2tIo79uf6
+	DD7/Yj8IAm4zDik1PdCuWl+X0cTpOqIo=
+X-Received: by 2002:a5d:5f09:0:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4e9243aa7eamr3316108f8f.14.1797333484609;
+        Tue, 15 Dec 2026 03:18:04 -0800 (PST)
+Return-Path: <martin.jansa@gmail.com>
+Received: from localhost ([109.238.212.54])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f5815sm2893565f8f.24.2026.12.15.03.18.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:18:04 -0800 (PST)
+From: martin.jansa@gmail.com
 To: yocto-patches@lists.yoctoproject.org
-Cc: Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Peter Marko <peter.marko@siemens.com>
-Subject: [yocto-autobuilder-helper][PATCH] config: migrate SBOM_CVE_CHECK_SHOW_WARNINGS to boolean
-Date: Tue, 15 Dec 2026 09:30:40 +0100
-Message-ID: <20261215083040.1876941-1-peter.marko@siemens.com>
+Cc: hongxu.jia@windriver.com,
+	jiahongxujia@163.com,
+	hongxujia83@gmail.com,
+	Martin Jansa <martin.jansa@gmail.com>
+Subject: [meta-tensorflow][PATCH] Use booleans for variables and varflags which need them
+Date: Tue, 15 Dec 2026 12:18:01 +0100
+Message-ID: <20261215111801.2979248-1-martin.jansa@gmail.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 15 Dec 2026 08:31:07 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5754
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 15 Dec 2026 11:18:15 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5755
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+From: Martin Jansa <martin.jansa@gmail.com>
 
-OE-core has migrated this variable to boolean, so currenty metrics job
-if failing with:
-Exception: bb.data_smart.BoolValueError: Variable SBOM_CVE_CHECK_SHOW_WARNINGS should hold a boolean value and must be set to True or False, it is set to '0'
+CCACHE_DISABLE variable
+noexec, network varflags
 
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Signed-off-by: Martin Jansa <martin.jansa@gmail.com>
 ---
- config.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ classes/bazel-base.bbclass                           | 2 +-
+ recipes-devtools/bazel/bazel-native_7.7.0.bb         | 4 ++--
+ recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb | 6 +++---
+ recipes-devtools/python/python3-keras_3.13.2.bb      | 2 +-
+ recipes-devtools/python/python3-mldtypes_0.5.4.bb    | 2 +-
+ 5 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/config.json b/config.json
-index df14083..e30ae75 100644
---- a/config.json
-+++ b/config.json
-@@ -1344,7 +1344,7 @@
-             "extravars" : [
-                 "OE_FRAGMENTS += 'oe-core/yocto/sbom-cve-check'",
-                 "INHERIT += 'sbom-cve-check-recipe'",
--                "SBOM_CVE_CHECK_SHOW_WARNINGS = '0'",
-+                "SBOM_CVE_CHECK_SHOW_WARNINGS = False",
-                 "BB_DISKMON_DIRS = ''",
-                 "LICENSE_FLAGS_ACCEPTED = 'commercial'",
-                 "BB_SERVER_TIMEOUT = '0'"
+diff --git a/classes/bazel-base.bbclass b/classes/bazel-base.bbclass
+index dd24d3c..4637fdf 100644
+--- a/classes/bazel-base.bbclass
++++ b/classes/bazel-base.bbclass
+@@ -8,7 +8,7 @@ BAZEL_MEM ??= "HOST_RAM*.25"
+ 
+ TS_DL_DIR ??= "${DL_DIR}"
+ 
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
+ 
+ export HOSTTOOLS_DIR
+ 
+diff --git a/recipes-devtools/bazel/bazel-native_7.7.0.bb b/recipes-devtools/bazel/bazel-native_7.7.0.bb
+index 77d9b43..630a4c9 100644
+--- a/recipes-devtools/bazel/bazel-native_7.7.0.bb
++++ b/recipes-devtools/bazel/bazel-native_7.7.0.bb
+@@ -18,7 +18,7 @@ inherit python3native
+ 
+ INHIBIT_SYSROOT_STRIP = "1"
+ 
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
+ 
+ DEPENDS = "coreutils-native \
+            zip-native \
+@@ -40,7 +40,7 @@ EXTRA_BAZEL_ARGS = " \
+     ${@oe.utils.conditional("BAZEL_MEM", "", "", "--local_resources=memory=${BAZEL_MEM}", d )} \
+ "
+ 
+-do_compile[network] = "1"
++do_compile[network] = True
+ do_compile () {
+     BAZEL_DEV_VERSION_OVERRIDE="7.7.0" \
+     BAZEL_WRKDIR="${BAZEL_DIR}" \
+diff --git a/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb b/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
+index 5c2b6ba..46e27a2 100644
+--- a/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
++++ b/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
+@@ -10,9 +10,9 @@ SRC_URI = " \
+ 
+ S = "${UNPACKDIR}/jdk-21.0.2"
+ 
+-do_patch[noexec] = "1"
+-do_configure[noexec] = "1"
+-do_compile[noexec] = "1"
++do_patch[noexec] = True
++do_configure[noexec] = True
++do_compile[noexec] = True
+ 
+ do_install () {
+ 	install -d ${D}${libdir}/jvm/openjdk-21-native
+diff --git a/recipes-devtools/python/python3-keras_3.13.2.bb b/recipes-devtools/python/python3-keras_3.13.2.bb
+index 6bc8adb..b88a5fc 100644
+--- a/recipes-devtools/python/python3-keras_3.13.2.bb
++++ b/recipes-devtools/python/python3-keras_3.13.2.bb
+@@ -33,6 +33,6 @@ RDEPENDS:${PN} = " \
+     python3-numpy \
+ "
+ 
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
+ 
+ BBCLASSEXTEND = "native"
+diff --git a/recipes-devtools/python/python3-mldtypes_0.5.4.bb b/recipes-devtools/python/python3-mldtypes_0.5.4.bb
+index b7dcd2a..acabf69 100644
+--- a/recipes-devtools/python/python3-mldtypes_0.5.4.bb
++++ b/recipes-devtools/python/python3-mldtypes_0.5.4.bb
+@@ -26,6 +26,6 @@ RDEPENDS:${PN} = " \
+     python3-numpy \
+ "
+ 
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
+ 
+ BBCLASSEXTEND = "native"
