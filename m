@@ -1,251 +1,103 @@
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5598.1797405329589707401
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5907.1797407405359061990
  for <yocto-patches@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 23:15:29 -0800
+ Tue, 15 Dec 2026 23:50:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=X95VGTPe;
- spf=pass (domain: gmail.com, ip: 209.85.208.179, mailfrom: martin.jansa@gmail.com)
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b023d545d6so14237371fa.3
-        for <yocto-patches@lists.yoctoproject.org>; Tue, 15 Dec 2026 23:15:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797405328; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VYnL7deviuyvWnx9K+3m83X6c3kb5kZgaB9+QK8/yKxvN7bu2vUB5X6wZWoLlSq30e
-         2ovBPNzFrSfD3En3IzgiD4C3l2bIUXNZDPdNdNdXTzxbNnvc0/NfZXcHQXP0cEp1aW99
-         5J88mydYTXCs+drya9eNL2towKHgZbW1mApprxtVZIf1JZKEdSzF9l8aVndMD1tLAFog
-         szwRjHM462GvLZeIWAvyjCr+W7xRBKQKHDqWSNnmtdHKdIhSreKwkKS62rJ521cPI/6L
-         eOmrSUIoApoQ4fyYYcMRsqAMKUw3g+Z0KEWzTJY6v2CsQ8LIGPQKvvQfuh6QkPqQyOlc
-         RsEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=o1aTw4XkBj0bIog84/r2FrhwOwkUND2zt4IIB51cqSk=;
-        fh=GPL7q7xHtflrmQEeVgPxhHYvnQ8gPucm7tYukBtX75U=;
-        b=ddzGuj8HpSixKAQf+Pzx6d4OfIQ8rYPhvdvqH8UVBtMxRFjjMtj4TPNijhXKLNQNp5
-         vpgr+Dbdunj3hIb8i/2ySJX2fvkpQ5hHHX5EFG2wYylZhWkQvGS02+N2I3qPb5qa+Rjw
-         Lt2aqhV6fX61gGliBGauQi4+Jz89msb/4pnNtQl6z8OM6T7pGDJot8HFP07ZtkkyYisj
-         o0g3LdUnGE9KsfBGd0oIEElw7FpReIRNL6w1yEFVlVP9pNY1QURwpWpYOhO/zL3c0Kqm
-         Db8xWxjcYaF3FzWV8fLKNftMOUxvmLdkFS5Q4tphQcvww6ialiXdlTUWjyopOiz2qcok
-         yNKg==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797405328; x=1798010128; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o1aTw4XkBj0bIog84/r2FrhwOwkUND2zt4IIB51cqSk=;
-        b=X95VGTPe4/7ughMYJjVcx+boTJ10T+PPC8iQ4LozKHvT30nWWtMKdYUaTeHuLlJKOY
-         oiTGuyA0rPtxYQD2BfemBjvdjK6L69hbNS7RnDqzU+t4SmSfiwg+uFLDqbQZP5ZaRukH
-         xRCTyyZQUK6Jg5FkKqpGBvRaA2zNelWshyGuZpSig8qlDPNZxdN8g6ZMa4nhpaKqvTSC
-         IIm13+8D+5P0PN/V5HMLoHbvrefvVhfZ4V5/XULboOrWcMdNpssYd3Uoatp3DJg8d7Un
-         C8WY9sNp++6sZ28/7TnZi+OPdTNPuVJz9weUd53yyBahwb6jl8EFGFAdE8VkfhgQqY58
-         8zbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405328; x=1798010128;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o1aTw4XkBj0bIog84/r2FrhwOwkUND2zt4IIB51cqSk=;
-        b=rlBYUgkRwYMBICiol8weTnOtTV/i6L1LUJM9+FIxfowtRe/kcbhYpJXdpJGQ73rnyR
-         ADujG2jcqNCLoLH19WGM2X7RZqPZBsIKmAYLcadEpYWqr/q6muLPMAVJ3ZnPdINPMOb+
-         ka6cB0h2tBK3LZY3/gUaLijIAy5X8MpqWW5D+HRb/pemL6YATKcn+StUUXMIPg4wLQ7J
-         TVC8F0tGwAaLZv3lQOJDiOohZnH6KDcRtMDss/kLKZb8KdESAAVC0CcXC8bGgc17282o
-         ROfGIUTI7og/a5j3HgwuS59IVPNQpwYuKCS4Y7dyf7ns/t/LLo2l/qwvsBv3lJW4DkDu
-         wv1g==
-X-Gm-Message-State: AB4q+uE+6IA0XWQRs6z+/G086ZOh2bdRtpuM1zP2zHCU9wT4vLstrjV6
-	hVd8HnxQyANaFdZOBvTnFveDCsHeKUSMYcZnqIGixAMuV0UGcBb/YhmW2/2Q5kw8RpAGnniRaMp
-	FVzlGHLrTRpK2dD5D93uI+ppjMyqQYdl9FUjlqZ8=
-X-Gm-Gg: AZFdTZcLpkvl7rBHQWdBOESUy6puGdT0sTqNtfmLveXiL2+1sPczNNULv6JhS+x3s7A
-	NJnU7UZHBuwh+/EkDcMKRuE3R5/CUINtClNhBE2oTY9Oen8zHLuR87MN3uQIf9vUu5HIcuW2Y28
-	HBEfWAwSk7hnsFVODhAH0imIAvw3s2zq1y8COVFR7XJORiHr+r/3WNGMLNawB8yA4jqnVYctijk
-	gaf7EN51Pm/zS9cWkkkTkFev2AF5DEFFhyt4cp2oUHV0vWYS8No4kE2eXqUg2mnN++Zoqnd7O89
-	/TldTJCcP2YdiH1xZw42PbCh8ClBa1V99Y19to83QWb+YJuMy5b72wTBYNoH2Otcvnp1+wIsDBi
-	7NW1XmVRIkWQvG4hXMatUaeCDeB8Lu07tQYgknZzZexUsTg0eIuA+X4E6voNK3rOztokQuymlqR
-	0Q4GEe+/B/KCPMu24nLQ3SMrmFrOUzuS1vWBdQVyQ=
-X-Received: by 2002:a05:651c:a150:b0:3ab:ac4c:186d with SMTP id
- 38308e7fff4ca-3ba082b2dd9mr3423681fa.13.1797405327430; Tue, 15 Dec 2026
- 23:15:27 -0800 (PST)
-MIME-Version: 1.0
-References: <18F17634AE8F6331.537320@lists.yoctoproject.org>
-In-Reply-To: <18F17634AE8F6331.537320@lists.yoctoproject.org>
-From: Martin Jansa <martin.jansa@gmail.com>
-Date: Wed, 16 Dec 2026 08:15:14 +0100
-X-Gm-Features: Aa3M54pCHFioiiy_gNO1T62IGwo3cI0SgZF755MM2JGqgxjS82gC8c-dodwoA5M
-Message-ID: <CA+chaQez=S01G00=OfMXMLs-1HRj67iY83BX4ekwDXC0jqjAYQ@mail.gmail.com>
-Subject: Re: [yocto-patches] [meta-tensorflow][PATCH v2] Use booleans for
- variables and varflags which need them
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=j9RwytWk;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.180.131, mailfrom: wenwfu@qualcomm.com)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG2U0SX1861654
+	for <yocto-patches@lists.yoctoproject.org>; Wed, 16 Dec 2026 07:50:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=Fu1992XMJJpYUvkr+1FZnAOOoiqjv+cIVHw
+	xEY6B8fI=; b=j9RwytWkcLlavgMh/8sgiUav0u6DzoN5rFk6JUrXNGunYOS0lFP
+	qsryIrd6DJ4EVYiLfSLCvt4d1gVFFUKOLg67uZP8trpgql1fmR+zdeSmTL21403e
+	iA7TV2bmo6EzU7niEzf697oe/eNyCyBVNY6odcTfZq0ojjfMDx12RFl/WmSssknO
+	R9FlcvUW7tGgbFpbdvMSPZL767r4D6NMuiq9/U3JYolRbGXihCXrX+Wc6bpOP/20
+	xc7n/tQdTzOVmsHYUhAvs170AKC4w0kJr+Je1Z00tuLJhvwtpHYCv+ZH6TePxURU
+	u7jV3avSC1FnUe21aOJMZ+wab5VqSqijtKQ==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcftkg0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <yocto-patches@lists.yoctoproject.org>; Wed, 16 Dec 2026 07:50:03 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7o1Sn3745797;
+	Wed, 16 Dec 2026 07:50:01 GMT
+Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BG7o0MX3745783
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:50:01 +0000 (GMT)
+Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
+	id B94CA3F2; Wed, 16 Dec 2026 15:50:00 +0800 (CST)
+From: Wenwen Fu <wenwfu@qti.qualcomm.com>
 To: yocto-patches@lists.yoctoproject.org
-Cc: hongxu.jia@windriver.com, jiahongxujia@163.com, hongxujia83@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>
+Subject: [meta-selinux][PATCH] refpolicy: quote CUSTOM_BUILDOPT on the make command line
+Date: Wed, 16 Dec 2026 15:49:58 +0800
+Message-ID: <20261216074958.3718069-1-wenwfu@qti.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b2242ac cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=hmarl2bx2q7suD7KgDIA:9
+X-Proofpoint-GUID: AM0-G3dMNYAlT3igxRcFHDv9WM76yCJf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfX5G5ep7IsFfAz
+ td6KIRzHp2+m+4bVbAvkwH24QzLhn+QareRDwMTffI45QriNHjQdJIcLg79SRsPKnuY/3Vngh+w
+ lObsl8Uq6fLL3oLIGO1r8v4s1pIkKbimyg5ROLPJHWaTrbTnv2b1gr0+ShNbD31sKDwwPEfqYKX
+ 2BHwqehuH0W2itM0QXzhK9uQx7SqqCAJxSFslo0/FVYaaZnBtSMHqPcZ94a6hZv++kGoq6V4aP4
+ MeDKbwFQm/iTGFp2xlesybT9PHxKeUqGekaAUX0kvrSSyfFiGKA7U39zuVX9Dct+9neGVtxVqW+
+ hU7Jxf5L2agd5dQ+paSzZi/oPlE0OMTzCUymc8nzvmndxqu577QRxVExcheYtC8MxhBqFF7YBs5
+ oV75Mpb73XUsqsm0sZVK0R6HHQQD/on6pW9GksNTuGv5mV8cKy5uJS3MGF/FU3CgrdPOhKmD+Pi
+ K3BHAmb0BLuWFqDJF5w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfX7iuv7KMJfHqi
+ Gyb8OZftjQ9fcnfI0hD5ubg1Qmxy6AwB4ZdperG855JAgHJlMxNNDsKaKKhh+NdIjAR/u0oAX+A
+ kX6fuRfjpFCUkkhaGhwFzkj36gSL0oc=
+X-Proofpoint-ORIG-GUID: AM0-G3dMNYAlT3igxRcFHDv9WM76yCJf
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160030
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 16 Dec 2026 07:15:36 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5761
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 16 Dec 2026 07:50:09 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5762
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for merging them, I might send another one for new variables
-merged last night to master.
+POLICY_CUSTOM_BUILDOPT takes a space-separated list of refpolicy build
+options, but EXTRA_OEMAKE passes it to make unquoted. With more than one
+option the shell splits the value: make receives only the first option
+in CUSTOM_BUILDOPT, treats the rest as goals and stops with
+"No rule to make target".
 
-Can you please create a blacksail branch from
-a32e7e7c39659163ea5efe504a08105c11d53912 which was the last revision
-still compatible with blacksail release (before layer.conf format
-changes and these variable migrations)?
+Quote the value so that every option reaches the refpolicy Makefile.
 
-Cheers,
+Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
+---
+ recipes-security/refpolicy/refpolicy_common.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-On Tue, Dec 15, 2026 at 4:14=E2=80=AFPM Martin Jansa via yocto-patches
-<martin.jansa=3Dgmail.com@lists.yoctoproject.org> wrote:
->
-> From: Martin Jansa <martin.jansa@gmail.com>
->
-> CCACHE_DISABLE, INHIBIT_SYSROOT_STRIP variables
-> noexec, network varflags
->
-> Signed-off-by: Martin Jansa <martin.jansa@gmail.com>
-> ---
-> v2: squashed with the other patch for INHIBIT_SYSROOT_STRIP which
->     was initially missed because it doesn't cause parsing failure
->     but fails much later when building it. Also add few more missed
->     network varflags which also didn't trigger fatal parsing error.
->
->  classes/bazel-base.bbclass                           | 2 +-
->  classes/bazel.bbclass                                | 2 +-
->  recipes-devtools/bazel/bazel-native_7.7.0.bb         | 6 +++---
->  recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb | 8 ++++----
->  recipes-devtools/python/python3-keras_3.13.2.bb      | 2 +-
->  recipes-devtools/python/python3-mldtypes_0.5.4.bb    | 2 +-
->  recipes-framework/tensorflow/tensorflow.inc          | 2 +-
->  7 files changed, 12 insertions(+), 12 deletions(-)
->
-> diff --git a/classes/bazel-base.bbclass b/classes/bazel-base.bbclass
-> index dd24d3c..4637fdf 100644
-> --- a/classes/bazel-base.bbclass
-> +++ b/classes/bazel-base.bbclass
-> @@ -8,7 +8,7 @@ BAZEL_MEM ??=3D "HOST_RAM*.25"
->
->  TS_DL_DIR ??=3D "${DL_DIR}"
->
-> -CCACHE_DISABLE =3D "1"
-> +CCACHE_DISABLE =3D True
->
->  export HOSTTOOLS_DIR
->
-> diff --git a/classes/bazel.bbclass b/classes/bazel.bbclass
-> index 9438a34..fcb3598 100644
-> --- a/classes/bazel.bbclass
-> +++ b/classes/bazel.bbclass
-> @@ -164,4 +164,4 @@ inherit unsupportarch
->
->  export YOCTO_NATIVE_SYSROOT =3D "${BAZEL_OUTPUTBASE_DIR}/external/yocto_=
-compiler/recipe-sysroot-native"
->
-> -do_compile[network] =3D "1"
-> +do_compile[network] =3D True
-> diff --git a/recipes-devtools/bazel/bazel-native_7.7.0.bb b/recipes-devto=
-ols/bazel/bazel-native_7.7.0.bb
-> index 77d9b43..5c72d0b 100644
-> --- a/recipes-devtools/bazel/bazel-native_7.7.0.bb
-> +++ b/recipes-devtools/bazel/bazel-native_7.7.0.bb
-> @@ -16,9 +16,9 @@ UPSTREAM_CHECK_REGEX =3D "releases/tag/v?(?P<pver>\d+(\=
-.\d+)+)$"
->
->  inherit python3native
->
-> -INHIBIT_SYSROOT_STRIP =3D "1"
-> +INHIBIT_SYSROOT_STRIP =3D True
->
-> -CCACHE_DISABLE =3D "1"
-> +CCACHE_DISABLE =3D True
->
->  DEPENDS =3D "coreutils-native \
->             zip-native \
-> @@ -40,7 +40,7 @@ EXTRA_BAZEL_ARGS =3D " \
->      ${@oe.utils.conditional("BAZEL_MEM", "", "", "--local_resources=3Dme=
-mory=3D${BAZEL_MEM}", d )} \
->  "
->
-> -do_compile[network] =3D "1"
-> +do_compile[network] =3D True
->  do_compile () {
->      BAZEL_DEV_VERSION_OVERRIDE=3D"7.7.0" \
->      BAZEL_WRKDIR=3D"${BAZEL_DIR}" \
-> diff --git a/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb b/recip=
-es-devtools/openjdk/openjdk-21-native_21.0.2.bb
-> index 5c2b6ba..d5603fb 100644
-> --- a/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
-> +++ b/recipes-devtools/openjdk/openjdk-21-native_21.0.2.bb
-> @@ -10,9 +10,9 @@ SRC_URI =3D " \
->
->  S =3D "${UNPACKDIR}/jdk-21.0.2"
->
-> -do_patch[noexec] =3D "1"
-> -do_configure[noexec] =3D "1"
-> -do_compile[noexec] =3D "1"
-> +do_patch[noexec] =3D True
-> +do_configure[noexec] =3D True
-> +do_compile[noexec] =3D True
->
->  do_install () {
->         install -d ${D}${libdir}/jvm/openjdk-21-native
-> @@ -20,7 +20,7 @@ do_install () {
->  }
->
->  inherit native
-> -INHIBIT_SYSROOT_STRIP =3D "1"
-> +INHIBIT_SYSROOT_STRIP =3D True
->
->  python __anonymous() {
->      if d.getVar("BUILD_ARCH") !=3D "x86_64":
-> diff --git a/recipes-devtools/python/python3-keras_3.13.2.bb b/recipes-de=
-vtools/python/python3-keras_3.13.2.bb
-> index 6bc8adb..b88a5fc 100644
-> --- a/recipes-devtools/python/python3-keras_3.13.2.bb
-> +++ b/recipes-devtools/python/python3-keras_3.13.2.bb
-> @@ -33,6 +33,6 @@ RDEPENDS:${PN} =3D " \
->      python3-numpy \
->  "
->
-> -CCACHE_DISABLE =3D "1"
-> +CCACHE_DISABLE =3D True
->
->  BBCLASSEXTEND =3D "native"
-> diff --git a/recipes-devtools/python/python3-mldtypes_0.5.4.bb b/recipes-=
-devtools/python/python3-mldtypes_0.5.4.bb
-> index b7dcd2a..acabf69 100644
-> --- a/recipes-devtools/python/python3-mldtypes_0.5.4.bb
-> +++ b/recipes-devtools/python/python3-mldtypes_0.5.4.bb
-> @@ -26,6 +26,6 @@ RDEPENDS:${PN} =3D " \
->      python3-numpy \
->  "
->
-> -CCACHE_DISABLE =3D "1"
-> +CCACHE_DISABLE =3D True
->
->  BBCLASSEXTEND =3D "native"
-> diff --git a/recipes-framework/tensorflow/tensorflow.inc b/recipes-framew=
-ork/tensorflow/tensorflow.inc
-> index 69bfefc..c73d5fa 100644
-> --- a/recipes-framework/tensorflow/tensorflow.inc
-> +++ b/recipes-framework/tensorflow/tensorflow.inc
-> @@ -64,7 +64,7 @@ export TS_DL_DIR
->
->  export PIP_CACHE_DIR =3D "${S}/.cache"
->
-> -do_compile[network] =3D "1"
-> +do_compile[network] =3D True
->
->  REMOVE_NVIDIA_FILE ?=3D "1"
->  remove_nvidia_files() {
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#5759): https://lists.yoctoproject.org/g/yocto-patches=
-/message/5759
-> Mute This Topic: https://lists.yoctoproject.org/mt/122775711/3617156
-> Group Owner: yocto-patches+owner@lists.yoctoproject.org
-> Unsubscribe: https://lists.yoctoproject.org/g/yocto-patches/leave/1338883=
-6/3617156/66960823/xyzzy [martin.jansa@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
->
+diff --git a/recipes-security/refpolicy/refpolicy_common.inc b/recipes-security/refpolicy/refpolicy_common.inc
+index c9d752b..7eeaa6f 100644
+--- a/recipes-security/refpolicy/refpolicy_common.inc
++++ b/recipes-security/refpolicy/refpolicy_common.inc
+@@ -133,7 +133,7 @@ EXTRA_OEMAKE = "NAME=${POLICY_NAME} \
+     DIRECT_INITRC=${POLICY_DIRECT_INITRC} \
+     SYSTEMD=${POLICY_SYSTEMD} \
+     MONOLITHIC=${POLICY_MONOLITHIC} \
+-    CUSTOM_BUILDOPT=${@d.getVar('POLICY_CUSTOM_BUILDOPT').strip()} \
++    CUSTOM_BUILDOPT='${@d.getVar('POLICY_CUSTOM_BUILDOPT').strip()}' \
+     QUIET=${POLICY_QUIET} \
+     MLS_SENS=${POLICY_MLS_SENS} \
+     MLS_CATS=${POLICY_MLS_CATS} \
+-- 
+2.43.0
+
