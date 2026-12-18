@@ -1,76 +1,69 @@
-Received: from cetc.com.cn (cetc.com.cn [220.181.39.39])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6445.1797581935245203038
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9561.1797597545606661088
  for <yocto-patches@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 00:18:55 -0800
+ Fri, 18 Dec 2026 04:39:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: cetc.com.cn, ip: 220.181.39.39, mailfrom: chenqi_hycx@cetc.com.cn)
-Received: from mail.cetc.com.cn (unknown [101.95.142.114])
-	by mtasvr (Coremail) with SMTP id _____wDnwbrB6yRrj2wBAA--.746S3;
-	Fri, 18 Dec 2026 16:16:02 +0800 (CST)
-Received: from chenqi-Redmi.. (unknown [101.95.142.114])
-	by front01 (Coremail) with SMTP id C6CowABHe9ZO7CRrGKQBAA--.3093S2;
-	Fri, 18 Dec 2026 16:18:47 +0800 (CST)
-From: chenqi_hycx@cetc.com.cn
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=a9ywAF4t;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 60859143D;
+	Fri, 18 Dec 2026 04:39:02 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 97FAA3F86F;
+	Fri, 18 Dec 2026 04:39:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797597545; bh=n9mJmWWyo9V00qbfD7DAFR8FE0wBv+16RiiO1GysY0Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=a9ywAF4tU3o+IEKHDmKy1OIFpMXExeWK9ijUROzIez1SFPZqZI3PrloPkAV32b23p
+	 +W//YTnhOeEEuLhQAQiTwIq0Hjw5HszLpiiCHvUg3Jof6CqX4D2MLswh52O9zxZRCx
+	 gScRZWHxOUJIh+r+ezJLAxe7pgSXSpnVH5WsIgE0=
+From: Ross Burton <ross.burton@arm.com>
 To: yocto-patches@lists.yoctoproject.org
-Cc: chen_q07@163.com
-Subject: [meta-selinux][PATCH] refpolicy: bzip2-replacement-native -> bzip2-native
-Date: Fri, 18 Dec 2026 16:18:22 +0800
-Message-ID: <20261218081822.1267174-1-chenqi_hycx@cetc.com.cn>
+Cc: twoerner@gmail.com
+Subject: [wic][PATCH 3/3] README: set git-send-email configuration as defaults for convenience
+Date: Fri, 18 Dec 2026 12:38:56 +0000
+Message-ID: <20261218123856.3020100-3-ross.burton@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218123856.3020100-1-ross.burton@arm.com>
+References: <20261218123856.3020100-1-ross.burton@arm.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: C6CowABHe9ZO7CRrGKQBAA--.3093S2
-X-CM-SenderInfo: xfkh015lbk5un06fv33fof0zgofq/1tbiAgYFCmsj4Q0XGAABsh
-X-CM-DELIVERINFO: =?B?pS27fqc9tbm9bwt5VqgwP2Pu2dSP9LtrOQxHOAXUJl/eWtrOBydmTZkAAV6p44o2Ir
-	PoOBuQz3erdT0CfPt0VmEH0CXoiLr/0chrPVoDLgLQq0IP85GEspoW92sh7sUMiMBJIiR2
-	ik7ic1/tYQdhntOnUMRhaZ1jUI41aLg6Wocj2+GVZEDbmQIuRAUebZ4x93Y78g==
-X-Coremail-Antispam: 1Uk129KBj9xXoW7Jw45tw1fGF48tryrXr17twc_yoWDurXEkr
-	4UZw12yF4rAF4rZ3WfAF1rAF4vva40kr4Yg34kKw17u3s8Jw4IkrWqq3WrGrWIqan0qr17
-	Ja9rWFyY9r1jvosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjgY5I8CrVACY4xI64kE6c02F40Ex7xfMxkIecxEwVAFwVW8ZbIjqfuFe4nv
-	WSU5nxnvy29KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20V
-	C2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2
-	F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjx
-	v20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2
-	z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYI
-	kI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
-	AwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI4
-	8JM4kE6xkIj40Ew7xC0wCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC
-	6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWw
-	C2zVAF1VAY17CE14v26r1Y6r17MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvjxUcNeODUUUU
+X-ARM-No-Footer: NoDisclaimer
+Content-Transfer-Encoding: quoted-printable
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 18 Dec 2026 08:19:01 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5777
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Fri, 18 Dec 2026 12:39:14 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5780
 Content-Type: text/plain; charset="utf-8"
 
-From: Chen Qi <chenqi_hycx@cetc.com.cn>
-
-bzip2-naitve is not in ASSUME_PROVIDED any more. We can and should
-use bzip2-native directly.
-
-Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
+Signed-off-by: Ross Burton <ross.burton@arm.com>
 ---
- recipes-security/refpolicy/refpolicy_common.inc | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ README.md | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/recipes-security/refpolicy/refpolicy_common.inc b/recipes-security/refpolicy/refpolicy_common.inc
-index cb0af1b..3762048 100644
---- a/recipes-security/refpolicy/refpolicy_common.inc
-+++ b/recipes-security/refpolicy/refpolicy_common.inc
-@@ -93,9 +93,7 @@ FILES:${PN}-dev =+ " \
-     ${sysconfdir}/selinux/sepolgen.conf \
-     "
- 
--EXTRANATIVEPATH += "bzip2-native"
--
--DEPENDS = "bzip2-replacement-native checkpolicy-native policycoreutils-native semodule-utils-native m4-native selint-native"
-+DEPENDS = "bzip2-native checkpolicy-native policycoreutils-native semodule-utils-native m4-native selint-native"
- 
- RDEPENDS:${PN}-dev = " \
-     python3-core \
--- 
+diff --git a/README.md b/README.md
+index c9c38eb..a77bcc8 100644
+--- a/README.md
++++ b/README.md
+@@ -76,10 +76,12 @@ The patches should be sent with the mailing list (yoc=
+to-patches@lists.yoctoproje
+ in the To: recipients and the maintainer address (twoerner@gmail.com) in=
+ Cc:
+ recipients.
+=20
+-When generating the patches manually, this will generate what's expected=
+:
++These can be set as defaults in the repository when using `git-send-emai=
+l`:
+=20
+ ```
+-git send-email -M -1 --to yocto-patches@lists.yoctoproject.org --cc twoe=
+rner@gmail.com --subject-prefix=3D'wic][PATCH'
++git config format.subjectPrefix wic][PATCH
++git config sendemail.to yocto-patches@lists.yoctoproject.org
++git config sendemail.cc twoerner@gmail.com
+ ```
+=20
+ Nothing, except running `b4 send` to actually send the patches, needs to=
+ be done
+--=20
 2.43.0
 
