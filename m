@@ -1,87 +1,123 @@
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.47706.1797849845917480443
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.72401.1797934329435565895
  for <yocto-patches@lists.yoctoproject.org>;
- Mon, 21 Dec 2026 02:44:06 -0800
+ Tue, 22 Dec 2026 02:12:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=DEQ89N9i;
- spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso12435e9.0
-        for <yocto-patches@lists.yoctoproject.org>; Mon, 21 Dec 2026 02:44:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797849844; x=1798454644; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WeziCCTFamOoxiEoTJH9G2VtJ4glhNF0xT//+Xb3vck=;
-        b=DEQ89N9izEbaoq5pfyVuv1xH8hsw70Y3aWhjNIs4hu+qCs44PU5FcO0AzoELn9nizh
-         LoDjWxi17k9OWRTS+tl4sqQgR99gAx52pF77/ur+u37l/fEgrqTnnCCQTDqsygHhDDge
-         1UwxcGqSWUSRx23lH0uyO0Uq1KHsMoNyL0NDTYZZZGW/0rK3f64iog2TP/HnNuai/nnx
-         dzuEop0aKoadvG5uwD1kM27tgaLvZROTSMQTkiTOcqCwB40FO0SAQAqMEgz2OQbDzpkV
-         j/4OxQsU/h4GuAHOyHB5Qg45EPNNMNbRfJfFT44Wmm3ENKhi/EZXmH28yzrMn398uLEc
-         QbZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797849844; x=1798454644;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WeziCCTFamOoxiEoTJH9G2VtJ4glhNF0xT//+Xb3vck=;
-        b=ZseTSjkJbvzv7vdsq48kOqFX5UtypOEtHN/dmyZXJ915AMV9mgD97btHbpWHml3Q43
-         637sQn1lHj9xqC7cJVq/1bsrZs/BXO9bsIt8wzSZIpefY5cuY1993/+Gttr4vGOx3LD/
-         ve5fOzqpCIX8hlqlP7+Pz0NvuD8sqv4FPDzZEh76xrj9kESGwRmg1B1lRRyJyErIyLrp
-         sr9SkTBxMmc/dO6Vq2V95SjfXMGBQy6VslmWZhkFkwR4A0UO0AZYX36DYbOkNMuywuTW
-         xtpoc8zUfuA8r/fJostFofGVWQ/kT1QnF/ve4d9Yoy/6783ghgrGTaeTulN9RnLWxdZ6
-         s1sg==
-X-Gm-Message-State: AB4q+uFeg7ERMCxsILa+GcTJhWuMbAtF5TS6kPV4LTBIORgcPnHQTug8
-	SaEbeot5SpdkXCyXFfcxTDKBucE9JAj+JNvAOD7KYltrHm3JTS7ZBHpPG/RzXTJNzNE7sZfIUcQ
-	yGS/TaqY=
-X-Gm-Gg: AZFdTZdzS1oyd6ZtA/jouSkhiz6lpyqUoJVCgZxUstFoDI78T4hAufFBnH4T/MWdafT
-	5LDHiSrtkpwlmZI3/ngr49Eh1/Z4Rtqw5UE1nOAoUW7wkUSXxHsSrlMZO21XSyDNnrVnJ6U4BpQ
-	9hhNqKWJKMDMQoN/d0uzxOfo3dHD0/QhL9ZJGf0EwvBZE2dQszfldHAVE/69WO6jUmzjPo+3YIa
-	KE2NDzpNWz/DaQjss+ylXqrH4R1W4khEEPCXfTGN2t5AdTD+wIRhENFDqP6TkOphqPKlSeOKfDr
-	WdGnz6sWJl0esPrO1hPrvbvgXKcmq37Plu+SvdAgKa9mJ5W36m6muG6R1iLqBvuK8RFGYB/1hUT
-	FVFxp7xVp3HPVgoWmJ0RAtb8zVYmIoCg/lCyV2kH/f+8Qgtb3EY6Fd03s9PWQP74ozLuXXJyF8K
-	CMBH58yXOXZ2z6j+P9eIgDT7lOxihycKua5at287zdiQ3KSEagGGnd1lfe0iLgck+s6bLLj5dfD
-	5gjcbrEZj8Tcwi9lJvqKO9sj0a8tpMGtPO9ufSfAGTRvyzmRD/pnwqfADMJVqherzbaICN9RxWb
-	u5rw+Z4iggjVEDSKggUIg4lJFnLWfyLVar8KoDARViskwNxk2OyXQRpT56o62QhYyoS+QA14ivW
-	NQUc9Y9W8ENzM/w/VKnOp4+1jpFYTl+3GXf4DS0bO77N9Ho6hzA==
-X-Received: by 2002:a05:600c:6703:b0:4bd:b781:bde9 with SMTP id 5b1f17b1804b1-4bdb781c06amr87448635e9.13.1797849844449;
-        Mon, 21 Dec 2026 02:44:04 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0307sm15852325f8f.43.2026.12.21.02.44.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:44:04 -0800 (PST)
-From: Yoann Congal <yoann.congal@smile.fr>
-To: yocto-patches@lists.yoctoproject.org
-Cc: Yoann Congal <yoann.congal@smile.fr>
-Subject: [yocto-autobuilder2][PATCH] schedulers: Use blacksail branch for meta-intel
-Date: Mon, 21 Dec 2026 11:43:36 +0100
-Message-ID: <20261221104335.596418-2-yoann.congal@smile.fr>
-X-Mailer: git-send-email 2.55.0
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=z8tUSVsd;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 2858D1A1BA8
+	for <yocto-patches@lists.yoctoproject.org>; Tue, 22 Dec 2026 10:12:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E92DF602E5;
+	Tue, 22 Dec 2026 10:12:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8ADE4103C1A89;
+	Tue, 22 Dec 2026 11:12:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797934326; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=fVUxGoiGIGeffaxiq8j9go2IrafGvUbimhOayQynCmg=;
+	b=z8tUSVsdh0izInFqhs5SXpBKVnsEtVNS+o5Ikwaw1gDiHlfOW0i3NUXBqjHZ0qcpNS/MC3
+	a2os5uGNCPRGJH4VGKiWT8DB0D8Q51JmVyDU0/Z2PYo+v+mEnQ7RWmPs0aVbZLVIUvOyO5
+	ec/lE6gy7PQVOLn6SuPZe+XhSIB5xkuN5nD/m2w2UGgAO2D861MYWCZX1GE5FTV4JlJxBL
+	lyLeqtFzN0iSIDW3g1c9aguQMrCJPuqZBJ5ZN5TYkZzuf/SsRzxtEgklDcLBZiO4apz9K8
+	CiEx8H/Ab+WDhIpvC/CzVSQcCLacM7CMCO5iG1ao4XT2kOvY4+4l27E+/iYV/Q==
+From: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Date: Tue, 22 Dec 2026 11:11:57 +0100
+Subject: [PATCH yocto-autobuilder-helper] config: Remove meta-clang
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 21 Dec 2026 10:44:12 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5789
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-mathieu-remove-meta-clang-v1-1-3922c58df0ce@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAOxMKmsC/x2MQQrDIBAAvxL23IVqMYF+pfRgda0LGsOqoSXk7
+ 5UeB2bmgErCVOE+HSC0c+WyDlCXCVy065uQ/WDQVz0rrTVm2yJTR6FcdsJMzaJLw0Qz+8WGmzJ
+ mCTD6TSjw5/9+wLe4VtD2Vl6dkyfBSGkjged5/gD09Wc5hQAAAA==
+X-Change-ID: 20261222-mathieu-remove-meta-clang-56d7af31557f
+To: yocto-patches@lists.yoctoproject.org
+Cc: Khem Raj <raj.khem@gmail.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797934324; l=3554;
+ i=mathieu.dubois-briand@bootlin.com; s=20241219; h=from:subject:message-id;
+ bh=OdshRf7ZFPMbhz9yIelyJymPR6dw9TfVLjOXaKq+brE=;
+ b=vcFGuUS2JltaDc99hkMGbUEtyzCXlulGMWUFsiihsV9mdiB+H/hQRR8xXQcfdhK1biGHDJQxE
+ 1pS2JQAGeojDy7iCo5rBL0jRJneDRb7/CAowDG7fo7Nl3CgnYGbuKwm
+X-Developer-Key: i=mathieu.dubois-briand@bootlin.com; a=ed25519;
+ pk=1PVTmzPXfKvDwcPUzG0aqdGoKZJA3b9s+3DqRlm0Lww=
+X-Last-TLS-Session-Version: TLSv1.3
+List-Id: <yocto-patches.lists.yoctoproject.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Tue, 22 Dec 2026 10:12:11 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5790
 
-From: Yoann Congal <yoann.congal@smile.fr>
+Meta-clang is no longer needed with the master branch of
+openembedded-core: remove the meta-clang builder configuration and
+remove meta-clang from the check-layer-nightly builder.
 
-meta-intel now has a blacksail branch use it.
-
-Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 ---
- schedulers.py | 1 +
- 1 file changed, 1 insertion(+)
+ config.json | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/schedulers.py b/schedulers.py
-index 99b7464..553e15d 100644
---- a/schedulers.py
-+++ b/schedulers.py
-@@ -78,6 +78,7 @@ branchdefaults = {
-         'branch_bitbake': '2.20',
-         'branch_meta-arm': 'blacksail',
-         'branch_meta-exein': 'blacksail',
-+        'branch_meta-intel': 'blacksail',
-         'branch_meta-mingw': 'blacksail',
-         'branch_meta-openembedded': 'blacksail',
-         'branch_meta-riscv': 'blacksail',
+diff --git a/config.json b/config.json
+index e30ae754e6c4..ae836adf4e63 100644
+--- a/config.json
++++ b/config.json
+@@ -1284,7 +1284,7 @@
+             }
+         },
+         "check-layer-nightly" : {
+-            "NEEDREPOS" : ["bitbake", "meta-agl", "meta-arm", "meta-aws", "meta-intel", "meta-ti", "meta-openembedded", "meta-virtualization", "meta-clang", "meta-exein", "meta-qcom", "meta-riscv", "meta-mingw"],
++            "NEEDREPOS" : ["bitbake", "meta-agl", "meta-arm", "meta-aws", "meta-intel", "meta-ti", "meta-openembedded", "meta-virtualization", "meta-exein", "meta-qcom", "meta-riscv", "meta-mingw"],
+             "step1" : {
+                 "shortname" : "Test meta-agl YP Compatibility",
+                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-agl/meta-agl-core ../meta-agl/meta-netboot --dependency ../meta-openembedded/meta-oe ../meta-openembedded/meta-networking ../meta-openembedded/meta-python --no-auto-dependency"]
+@@ -1315,25 +1315,21 @@
+                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-virtualization --dependency ../meta-openembedded/meta-oe ../meta-openembedded/meta-networking ../meta-openembedded/meta-python ../meta-openembedded/meta-filesystems --no-auto-dependency"]
+             },
+             "step8" : {
+-                "shortname" : "Test meta-clang YP Compatibility",
+-                "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-clang --no-auto-dependency"]
+-            },
+-            "step9" : {
+                 "shortname" : "Test meta-exein YP Compatibility",
+                 "extravars" : [
+                     "HOSTTOOLS:remove = 'clang llvm-strip'"
+                 ],
+                 "EXTRACMDS" : ["export PATH=$PATH:${SCRIPTSDIR}/exein-path-intercepts; yocto-check-layer-wrapper ../meta-exein --dependency ../meta-openembedded/meta-oe --no-auto-dependency"]
+             },
+-            "step10" : {
++            "step9" : {
+                 "shortname" : "Test meta-qcom YP Compatibility",
+                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-qcom --no-auto-dependency"]
+             },
+-            "step11" : {
++            "step10" : {
+                 "shortname" : "Test meta-riscv YP Compatibility",
+                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-riscv --no-auto-dependency"]
+             },
+-            "step12" : {
++            "step11" : {
+                 "shortname" : "Test meta-mingw YP Compatibility",
+                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-mingw --no-auto-dependency"]
+             }
+@@ -2080,11 +2076,6 @@
+             "revision" : "HEAD",
+             "no-layer-add" : true
+         },
+-        "meta-clang": {
+-            "url" : "https://github.com/kraj/meta-clang.git",
+-            "branch" : "master",
+-            "revision" : "HEAD"
+-        },
+         "meta-ti" : {
+             "url" : "ssh://git@push.yoctoproject.org/meta-ti",
+             "branch" : "master",
+
+---
+base-commit: e8616bfe9b139700e2901ff678b81d6b45bd9988
+change-id: 20261222-mathieu-remove-meta-clang-56d7af31557f
+
+Best regards,
+-- 
+Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+
