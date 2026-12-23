@@ -1,120 +1,112 @@
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10395.1798032848471609756
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11323.1798035805543603259
  for <yocto-patches@lists.yoctoproject.org>;
- Wed, 23 Dec 2026 05:34:08 -0800
+ Wed, 23 Dec 2026 06:23:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=PEyMT/hl;
- spf=pass (domain: gmail.com, ip: 209.85.219.52, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-91f0274f88cso20842286d6.0
-        for <yocto-patches@lists.yoctoproject.org>; Wed, 23 Dec 2026 05:34:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798032847; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MQsLZQJgaulMJZDcH3tgMfhMiiyBQHTK3JXzGZPL4ovzvcr0H4dATsBS5QpuEEGAJN
-         0zi/bRBdeuX7IS+7vvD6z8HAvVVoH5ollLQpOrsyPXmJ8IRKWIkM833OaV38ATbq+78W
-         POL+6oWqTKDbWON2H37ybRL1pxKQ6FJvMav5DBhPPydET+x1N1RhBHDdRcRPLJ5sn0er
-         AUqFbil+2mdnN5w/QoClzwO5+heSehR4mO2YHgTIH7uA+ethm2GfYhq0pWsyKRdCDccX
-         jl8rhcI/lfj5R+ZUkkdI+MtTTUVN4BEiEQp8e95nI/ShrGGjpoZ6AcBltB2wVmZ51SmS
-         iX/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=XZQrkGPCCf4FAhO0EC4G39LyD40F4uUU/rW6f2xvl0k=;
-        fh=U6S3SvbBV7p3WEa0MrPVr1P+sYcsK4vnTOe7HQ6taeI=;
-        b=j5Vg06FuO4RGNFGkmS4BY/6HnHSHYUfrAuZqXWykKs8V8+3KOp8ws6G1d/o0VJugrT
-         pM/IV/g9p6ZkzG1ltx0NjI9z1xDDIzTDehP0T57XByUVviEnStwFt5IfPjgqoTCmeUlV
-         Iwgxk4R0suO5oUuCgpLT9jY2DrquRS6M7LqidAJfoBI5TnzureWv+U349gnpccHPgBhO
-         tkaU/6JeyStT0i9cYIzNlx8iabaOC9DFu334KlM2VGV+k5yXcmNbJEwCf6r0M6KUQFvC
-         VNaIfM7S1Smfygtz+IuGT4/jWXA9KZyVtUw7XOiC7WkeOqCCtJJzwKzgoNMLOccxH0I2
-         uNjw==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=wnrxjy9M;
+ spf=pass (domain: gmail.com, ip: 209.85.128.53, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so15518655e9.0
+        for <yocto-patches@lists.yoctoproject.org>; Wed, 23 Dec 2026 06:23:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798032847; x=1798637647; darn=lists.yoctoproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XZQrkGPCCf4FAhO0EC4G39LyD40F4uUU/rW6f2xvl0k=;
-        b=PEyMT/hlKUMZAcx71wGdWt60Q/e/d9GAntQMt+MdoHwUorx8wP7qMawR9uWjejwLQc
-         GbpWIQ5cARHCDzeb6qJx/e6eiwIzRbj3cox/K8QYiWdM98W2bljwmOvIcQHXmvnHPAKv
-         N7d8u00rMDrcFgNMMcyzG9WOxHEPQmhIkREnHnWSUtKeJfmxANO7/Uc4pNWCLvEjnm7k
-         mOvgeeuZk/GZ3spryX6VMac2rTb1xRQqOhaiHCBnn6FziLyL8ykE1XXst+2YA0QeR14g
-         LhQzFBcOa+pjA67WhuQqBFy8mbEA0ZS/z1q+1DueSr9qHLxKBEktAIlCYvUhl38HkJgn
-         W7kA==
+        d=gmail.com; s=20260707; t=1798035804; x=1798640604; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SwNEFLWz6MPNxk+tfcgV+qVZlAtSQf52xX45SNkDlW4=;
+        b=wnrxjy9McrxwzZWHaIvEsEVtmeKzqDnDETTaIxh2hm6IHxmly5y9VRQNbQHyiPQWmQ
+         OniLRpwss5oFWkBI8zv3fwMARxNLnPnQgwGUmEr0xN90tUvfoLwPBCCYWxTf0bJcNUf3
+         aBwc5+Dk2KJOYvkrKHGtOPBKIl/fC4IUPIVwJ9OLdZjbn6w7zmqNeYqz+oA0xta1gQwX
+         brG68ORsThwlU47C8c6sKp9XgL6+wkvN1bvMbrmJzuCz9DnU46bWejv6kCl5cMG8EPLF
+         ueiCtlcix9yHbro8a0H8X/IaN9hsobTK8CDXHv+0cSrUN5XURN25rPJWy+0GuAZrCbEA
+         q6hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032847; x=1798637647;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XZQrkGPCCf4FAhO0EC4G39LyD40F4uUU/rW6f2xvl0k=;
-        b=bwnp/7xQw0s3rkOS/v6YxotWcZeRk6fvWvZKqtSt62N4fLeSnGZzOVaGwgDV8viMea
-         OuxKlHnZ5vLIKJtW+pjjnJzSG5K1oAvypGUEYj5+rJbs0Pxoir14G72mpibs8JBpi0zR
-         hlPYiwKxIuuvzfJENk1dr9g/wB9kBXd0Z7Hp08+OnpT4NULh2e4Kn57B/v6GnJ04LWKP
-         qA3nlEiGa6UOD2f3an56rFTG9eU6LvUxNaYnlSIPPqR7ZwmJrsy1dWueLbshh4OA043N
-         a83YTM77LwuFDH8sqoNjZ1A0U26ucDDHMr/rDbmIOJlYoejK6I3vO3JNt5O7Fe3Pv0XQ
-         KhHg==
-X-Gm-Message-State: AB4q+uHAn4MR/f5Eo3Hm8UJLoCs38jACWO7n3g/AF2lLuzAnveJ01Jvu
-	d/cfWoPHi4zwkUD3TT9G2lBlB8nxJgw+xKueIAZ/15gMjnXxKbWXwBhZuBn3PPN/vYK3+CAeYhT
-	sfS/2ccX0gv2gZF4z1JKqyTEYNgls5M5IJquI
-X-Gm-Gg: AZFdTZdnLgKl6lLyYJHxuJsyVWLo3KdOCEhrVgASuPqgZXjXiH8wulQXV2JVlGCtlAP
-	D0GFRjEOhAv1xUrn2Ixfzrt+6ef32RpvPUICpnWXkD1spXo82HDgTwRQT33O0oTDKUUxqMdui26
-	JMzVWw30nCxrKldTsrACYMCpew1WFZG79s3kbStxlP2moqa7ETXDXuREb3YdNFA03b4wzU5+qwJ
-	x5jrowMFqfh0AqTKG/7ySwyQggHqDoqD0elVuDdvfFQ5bz59E2zf7Y20DD4QBG1B5j2nPQOCuou
-	zVMsF5U+VqyblP2vAia1Do7EO85pDyQMa2jlEGH49FTJ7v7RguVZuUg/SbeVrW/E+pMoMJtzo5x
-	azt/quAzArPmLFC/qGSEFU7b/uuucZEWRW5boK0D5AWrecR4OWS6rmqQ5C450C2+a4piSpgg75l
-	0JP3fxFTQAKxt1ylIU
-X-Received: by 2002:a05:6214:8357:10b0:926:4bcc:c7f7 with SMTP id
- 6a1803df08f44-9264bccc94emr57333086d6.33.1798032847274; Wed, 23 Dec 2026
- 05:34:07 -0800 (PST)
-MIME-Version: 1.0
-References: <20261223-mathieu-build-history-bool-v1-1-e254178ed883@bootlin.com>
-In-Reply-To: <20261223-mathieu-build-history-bool-v1-1-e254178ed883@bootlin.com>
+        d=1e100.net; s=20260707; t=1798035804; x=1798640604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SwNEFLWz6MPNxk+tfcgV+qVZlAtSQf52xX45SNkDlW4=;
+        b=Woq+L+sKxNMNVX28q4qgJrdDKsVRUckP0gGz7UUMR0szlH1Ls3AI5UTBeznbUsP6eg
+         aoE2Yf9gTMYorAuJj6b/+o2fOnLP5fcqDKbi9bKW8I35tAudGFwR+hFUIMtAT5hGw9DC
+         mPAsLkCowYfZVKYkeELcP8J9FcAn4CSXdqnk/j/Ez6kByw0Yory7bCgRZnMB9Fh/kuOv
+         0PVxUJEaTU4C4arhwjb60hmSAKkZVALG4tdkIS2OCz4zWJyltlZqrWMv2V0GQkhym8hj
+         CitCck3TT2KK87OzAFxa1GJhty0fwUKeU8YYZiA5gxwPgSnPr6DMjxkpClzEI1fYjwnX
+         CSuQ==
+X-Gm-Message-State: AB4q+uG0LExedPkKd1BLXupAzT6PyQ9YLnSUvaHWg7GItloep8midz9t
+	UUJ8yBr7uqTFFp0eGZ3f1YgPgfHZ0I6ft54Abmi3q6L9nyryiFcr1RttmXynbXKF
+X-Gm-Gg: AZFdTZflG+0oykDYrEsMs7kn4/BDHP002qyCEVMtqe74VrcAQ49/hdFuAtOvjOFqbs5
+	qoFUYbVUG8LwZDSm55ZCbD+7BcvAPCFIfQ2Xzn+Bk3m4Wswn2o01wEocvR0TFwclYR5kgFIGPjG
+	Dt2AlkxHI10JU+kEt0ECxCs69nwgB92enSHV/PvD7/rVKVXnFPEQCILECJq1pugMj+i+vFys8BZ
+	J8f47YiUx57Gz67ZlN2xMXIZHXUxsRjzJz7hl/bWLUa2NjdY8d/UcA1ZyQA5297b+VoXW+PC7d9
+	Il+HHAGANjPDhg6+G2QGCgzIss5XW4GkI8GiX2x/+UDea/YLysZBT/GDq0+yRNJHyqcTT1nbDSF
+	T9OqDha/iAW328U0soUiBapQBxEXbHYFhedGaSYibU4l1mkTlVkCIcJEW4Tl3h6LaLjoo48Yjk5
+	LEf1ETqEI2ZFisbfrjdByR+gD/FwQt/LSvB1SgSX/NzSwl/lVt5Pd4hvNU6Sem2s9MVsFbsFxWH
+	wOCdqkXVikdGmNvp1mISzpZzuOwmw88RtY2b3gVx+EGySlXaB0pgnjAlP67P7A+CmEovsSf9Rdi
+	Jiln43F15oZqoWnUW8a640NmwTf9YZrNQXPv0THCl9KOjpq0RYydrgS0ks2aDHd4dRQWtZOFGeA
+	uLnTCcUEhOukL26G3DpRJt9lLMK/lUjrH
+X-Received: by 2002:a05:600c:1993:b0:4bd:c852:6e57 with SMTP id 5b1f17b1804b1-4bdcf8beba1mr113326635e9.6.1798035803852;
+        Wed, 23 Dec 2026 06:23:23 -0800 (PST)
+Return-Path: <alex.kanavin@gmail.com>
+Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de. [80.153.143.164])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm270245565e9.4.2026.12.23.06.23.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 06:23:23 -0800 (PST)
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 23 Dec 2026 14:33:56 +0100
-X-Gm-Features: Aa3M54rsvkzI8bRyN_aUP5C8yRFkL3VpyhzIsb_WDxbZZhtuSvZD82xBFgd_mzw
-Message-ID: <CANNYZj94_rU1ZkVwn0bS0PYTvXiJCaTC5dpZEf2nE9t9w3FD=Q@mail.gmail.com>
-Subject: Re: [yocto-patches] [PATCH] upgrade-helper: recommend boolean value
- for BUILDHISTORY_COMMIT
+X-Google-Original-From: Alexander Kanavin <alex@linutronix.de>
 To: yocto-patches@lists.yoctoproject.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Content-Type: multipart/alternative; boundary="00000000000028073e06634d25aa"
+Cc: Alexander Kanavin <alex@linutronix.de>
+Subject: [auh][PATCH] upgrade-helper.py: use boolean values for BUILDHISTORY_COMMIT
+Date: Wed, 23 Dec 2026 15:23:17 +0100
+Message-ID: <20261223142317.1383076-1-alex@linutronix.de>
+X-Mailer: git-send-email 2.47.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 23 Dec 2026 13:34:10 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5799
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Wed, 23 Dec 2026 14:23:31 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5800
+Content-Type: text/plain; charset="utf-8"
 
---00000000000028073e06634d25aa
-Content-Type: text/plain; charset="UTF-8"
+Also drop check for its presence, as the buildhistory class always sets it.
 
-On Wed, 23 Dec 2026 at 13:35, Mathieu Dubois-Briand via yocto-patches
-<mathieu.dubois-briand=bootlin.com@lists.yoctoproject.org> wrote:
+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+---
+ README            |  1 -
+ upgrade-helper.py | 11 ++++-------
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-> -                if not self.base_env['BUILDHISTORY_COMMIT'] == '1':
-> +                if not self.base_env['BUILDHISTORY_COMMIT']:
+diff --git a/README b/README
+index c2a2554..d5fcb37 100644
+--- a/README
++++ b/README
+@@ -44,7 +44,6 @@ file:
+ 
+ --------------- snip ---------------
+ INHERIT =+ "buildhistory"
+-BUILDHISTORY_COMMIT = "1"
+ --------------- snip ---------------
+ 
+ If upgrade is succesful buildhistory diff's are generated into
+diff --git a/upgrade-helper.py b/upgrade-helper.py
+index 6997e89..a93a31c 100755
+--- a/upgrade-helper.py
++++ b/upgrade-helper.py
+@@ -257,14 +257,11 @@ class Updater(object):
+ 
+         if settings.get("buildhistory", "no") == "yes":
+             if 'buildhistory' in self.base_env['INHERIT']:
+-                if 'BUILDHISTORY_COMMIT' not in self.base_env:
+-                    E(" Buildhistory was INHERIT in conf/local.conf"\
+-                      " but need BUILDHISTORY_COMMIT=1 please set.")
+-                    exit(1)
+ 
+-                if not self.base_env['BUILDHISTORY_COMMIT'] == '1':
+-                    E(" Buildhistory was INHERIT in conf/local.conf"\
+-                      " but need BUILDHISTORY_COMMIT=1 please set.")
++                buildhistory_commit = self.base_env['BUILDHISTORY_COMMIT']
++                if not buildhistory_commit == 'True':
++                    E(" Buildhistory is enabled via INHERIT in conf/local.conf"\
++                      " but BUILDHISTORY_COMMIT is set to {} (needs to be True).".format(buildhistory_commit))
+                     exit(1)
+ 
+                 if self.opts['skip_compilation']:
+-- 
+2.47.3
 
-
-I'm not sure this is correct, as base_env reduces every value to a string
-at the moment, so a negative value would show as "False". I'll develop a
-fix that is locally verified.
-
-Alex
-
---00000000000028073e06634d25aa
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Wed, 23 Dec 2026 at 13:35, Mathieu Dub=
-ois-Briand via yocto-patches &lt;mathieu.dubois-briand=3D<a href=3D"mailto:=
-bootlin.com@lists.yoctoproject.org">bootlin.com@lists.yoctoproject.org</a>&=
-gt; wrote:</div><div class=3D"gmail_quote gmail_quote_container"><blockquot=
-e class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px s=
-olid rgb(204,204,204);padding-left:1ex">-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 if not self.base_env[&#39;BUILDHISTORY_COMMIT&#39;] =
-=3D=3D &#39;1&#39;:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if not self.base_e=
-nv[&#39;BUILDHISTORY_COMMIT&#39;]:</blockquote><div><br></div><div>I&#39;m =
-not sure this is correct, as base_env reduces every value to a string at th=
-e moment, so a negative value would show as &quot;False&quot;. I&#39;ll dev=
-elop a fix that is locally verified.</div><div><br></div><div>Alex</div></d=
-iv></div>
-
---00000000000028073e06634d25aa--
