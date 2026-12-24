@@ -1,110 +1,97 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7842.1798115160196799404
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7952.1798115620175417124
  for <yocto-patches@lists.yoctoproject.org>;
- Thu, 24 Dec 2026 04:26:00 -0800
+ Thu, 24 Dec 2026 04:33:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=f7wtrYJY;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.54, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f151f8c807so371110f8f.3
-        for <yocto-patches@lists.yoctoproject.org>; Thu, 24 Dec 2026 04:25:59 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=hPSqJZIB;
+ spf=pass (domain: gmail.com, ip: 209.85.219.44, mailfrom: twoerner@gmail.com)
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-91c1f548f87so31923486d6.2
+        for <yocto-patches@lists.yoctoproject.org>; Thu, 24 Dec 2026 04:33:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1798115159; x=1798719959; darn=lists.yoctoproject.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=extkJoeJIDtqvGscgSx9jc/rV+zMZSiaSAqrVQudGrg=;
-        b=f7wtrYJYZ85jS1dpaXd2DAbV+kjLaDugOMbJ8GW0VoAsJFh0UALppN8QS1gp7rloG/
-         rVkAlrJiBaXQBujhWfDZipnQj1GyemdPSxsbjDh7xs1j6HqFMG0h7X3N5SUBjcLz2jGx
-         CXglEgc4IszhQMNPNZiSZW/F00Br40mDj/PYk=
+        d=gmail.com; s=20260707; t=1798115619; x=1798720419; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5HpAZKJrZuCBLi6FRX6Omzjch/gHccIQPF2cp1iYQ94=;
+        b=hPSqJZIB8txJFVufhcv4B8fbI4dDnDGYKwad1f7BDbF8+K+WvQfditq2S8BkNrD2ec
+         SJsJGBnE0Vctz+QoVeoo+/ULHilODS/moL0WBpmznsjzVK3w6t5GPbHN8KVa+mbpUyP6
+         A5cK+noPkWa42ZRa/QRJWLHeFrjfgdVJ6C6K6CFgBgOYElzp98Dac9CyvWuIhIxDlAm3
+         iGkUL3vMkLcD1XebVCTKd7sRa7BGsbBGJsEE6CRzTAdmJjtK9nxi3A8D3Otadx4Y2U4l
+         B7knvf3QrC5DaA8AO5nRlPBkYT66At5D+lk6MLBSX5tZyCMmLk1/yQcWl8bPQnmMR27w
+         LlnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115159; x=1798719959;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=extkJoeJIDtqvGscgSx9jc/rV+zMZSiaSAqrVQudGrg=;
-        b=c2S9Sf68haZOezAgSN9YjBLlFz8w4vGdnwgN6j+stJATe3Do0c1F35aB+bay8CBFhx
-         9ycW5mvDJZQn5RhKQyZ2pwIwEUW2YRCGDSIvnk0ntK615HkDb4TQVMN60Inq8Z1umK+f
-         I1pEX2yi/CqXpwg2ksp/b8IHWB6Hq7VwtTVFXtrbpQCYRP+jYCbLksM3Emgn+Qnw9vnM
-         CqzIqL3bmv/BE7Zlsaa6chCECwvtUJbt8FgLQmtwSzUBGwx+BwYajmGjGwCZab96xzTa
-         O5lsZAGdYGd/c0x7WXctBXf5L6YFC/HKKX0NM0PLw+q8J5EKjjsjpaGCTp8M4SHx5IPQ
-         kiKg==
-X-Gm-Message-State: AB4q+uHDtQzRDv/kZl/gkLdoMA4TsRYceMecOHfWr4tbCc8+SPe/uKiT
-	QOaF423l9nlNGQQXU/zld4QhVoqIVyD9PZYraiA/t9WB6zmuWT6IMK/T9NDHNmND7qY=
-X-Gm-Gg: AZFdTZfkAGOASAYMoTGdEFs/U5zHE3mXtj3MDmmZD2xdvhrGzxaCCQvWHF5RFOQcP8H
-	GJJ9HauqPz2LChkFKrVpsEXnzDQalc3w0/NNh+WQFdZjOrRLTrcSjTRNkUlmTXWQOCgSeb7fkbh
-	SmID4XOyXeaj4RQJtb1B7KpDmycDfmqXq1tj7h57WYm0AM/gv9SqZavEWo6AFSNLOflnedJCTBn
-	SaY7JZf/E9eeH3IGAIXxX46zFutB2qpB0br2dN9g81h71yufCtt2AfLf62tafZTQkl9wzqKZloy
-	lxiV03DGmXpDG5E1Mwqo6yK7KND7RyD1lRXB/w70MGVBfV47JrQZnBS83SAhhH0qn/jFiNJZqOD
-	/MGZXndY3exQt5dU4PConEC2j0Eop33G6ImL7BzXc+BvMESQtHY4N4GUETjlatkmmPad2UNU17t
-	5MWBLwqDfJZDJrJzHwz3s4igP8A+DV3MkQ49O7YsEIIjA/B3lwFvM0/x1J35FVqBDXOU00ypGfm
-	TXpso/rDy1C5Uz8S8lxSfzy2nCSXnkO2Il/2gV8ir5/BGXnl7NjZ6MlZPWNY+4XR5QBE2FVKIx2
-	PT5i6Zs9KHqkk6yBypP+RrVoyNhHBgmLD8ulftmRHePQqFdH74iHP3aeunKKYa8jYlmSTnyanFq
-	e1LSiToGUF5exViP282EIN3+yidu5L7U64bY5
-X-Received: by 2002:adf:ffcf:0:b0:4eb:3bdb:4426 with SMTP id ffacd0b85a97d-4f00e1d5c89mr11941648f8f.52.1798115158567;
-        Thu, 24 Dec 2026 04:25:58 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:57ec:be64:b0f:9089? ([2001:8b0:aba:5f3c:57ec:be64:b0f:9089])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm33709974f8f.12.2026.12.24.04.25.57
+        d=1e100.net; s=20260707; t=1798115619; x=1798720419;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5HpAZKJrZuCBLi6FRX6Omzjch/gHccIQPF2cp1iYQ94=;
+        b=Ts582ZMSnokl8Su26ZGtAx7bjq6DOZfdGd+vMh9p9XI+RgeJ2ffSKAElOKLaMAqT2X
+         ztY0OBoQbOC+01qHrid2LyEob9wQtMqESFkGtUuUUj6xETYWJFEhTXLa1eq46KaSjXjd
+         vNsAKE5FmO1hc5a0jpYRl+ah+W/TnaxHPvxjli8nDJq2+CoZa0zUA65cFyAZ7/V9dceF
+         jLbF43sEzHC4m95KQ1lz4ssmG6nIcaPLfzQx3mFOPmkkEpNCtf8JrOBWIyErf7EcEhwB
+         HjF7l6tSPYK31pQfXQT8JRMvd6stvUepL/6Y4spW54GXbvf/qHHe3s+G6OJwfz8yiuDI
+         t9Pw==
+X-Gm-Message-State: AB4q+uHR/EiF3Tqnt9sJy6Yw7nnaGY26ZlbcwpsVi7CRPZjkQdeM4M5a
+	Tt4nJeOj04Kfda8jfgd+MCcYsWDURLXF73xIUhfFyUk12syQY8JwtXXZwFQ9xCd9
+X-Gm-Gg: AZFdTZclNeqmoDZPONIueMbDChOVJypi7G2ChZF/lt1V2BS50YD5ixEYrMTDvgHv2pb
+	Sg3WF537wDRzulXmrnCAaCqyc/+U5Xng/WeEP1mAeiuri1Oh3T5ZFJyJd2UakM+wm5X7dmTMu/1
+	ypExAX/iZA6GXg+F+S1LZjS5//von9UkNYQohiUnc6c9x8CYNr6uXAUjjmKM7i68OXvh/LlMTjn
+	uvkfnN47YHpsrkidj9uZVtYooGqx2t96Jl9k4WDA/fyXsFlSKiEU0BsD3Jecl0CdBruRgrEur81
+	uopoRff3xkpOikeEw+eKqieYQrCPcUngaru9HKQj8Wg1ZKTcnskjtwaNyjgY4xjdYmhB3gWlmYl
+	hmlni3P9XBsWkiVjd17P0QI/BMsWeB4aSCrN1d+IGVoBKmSkFfaNIwWVINmHrlEZJ6rvKe3zKc3
+	C9jmVUK8RNaGrFJeRnBOKzG5gGAZ5OsCUwmKpEIoTlol+O7r+QCHfhPInAfttGhBFjuEvcFVt+r
+	Tj6+b9839aBfLLS7Z3wEQuSyL7hfxZEMkt+EYbOuINWjdVf0pyYOWZE283vMSk4pcNyPwynlkwO
+	iNAkXx1YQyevE3WblPJAxUkt7pnb637+k3k/itdKn4ihx6Kcnl/BrCo4Myr5mFMBplzjpDqV7If
+	9XRTbohpSmTAJbhapopyS+J+Nwj9NDM/l+DtB2edDusON8USBZ4sR
+X-Received: by 2002:a05:6214:5711:b0:924:9647:48a0 with SMTP id 6a1803df08f44-9249fabc02amr169132716d6.0.1798115619050;
+        Thu, 24 Dec 2026 04:33:39 -0800 (PST)
+Return-Path: <twoerner@gmail.com>
+Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f5e4sm134485496d6.27.2026.12.24.04.33.38
+        for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:25:57 -0800 (PST)
-Message-ID: <25ee98feb3f2ba1b957aaa7c11ab4c6843e3b800.camel@linuxfoundation.org>
-Subject: Re: [yocto-patches] [PATCH] pseudo_client: Resolve empty and null
- *at() paths naming a descriptor
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: Etienne Cordonnier <ecordonnier@snap.com>
-Cc: yocto-patches@lists.yoctoproject.org
-Date: Thu, 24 Dec 2026 12:25:57 +0000
-In-Reply-To: <CAHUKmYY=6gOqFcujeEm-jujcRBcP0yifXno21KPtxOoLx9S-9w@mail.gmail.com>
-References: <20261220224217.28048-1-ecordonnier@snap.com>
-	 <415c5dd5a6e48508ca8e5f4b73cc02ba5f169b1a.camel@linuxfoundation.org>
-	 <CAHUKmYY=6gOqFcujeEm-jujcRBcP0yifXno21KPtxOoLx9S-9w@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+        Thu, 24 Dec 2026 04:33:38 -0800 (PST)
+From: Trevor Woerner <twoerner@gmail.com>
+To: yocto-patches@lists.yoctoproject.org
+Subject: [meta-rockchip][PATCH] rauc: request overlayfs for the overlay demo
+Date: Thu, 24 Dec 2026 07:33:35 -0500
+Message-ID: <20261224123335.1622761-1-twoerner@gmail.com>
+X-Mailer: git-send-email 2.51.3
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 24 Dec 2026 12:26:04 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5804
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 24 Dec 2026 12:33:44 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5805
+Content-Type: text/plain; charset="utf-8"
 
-Hi =C3=89tienne,
+The overlay demo mounts /etc and /home with overlayfs. Request it from
+linux-yocto and linux-yocto-dev whenever the demo is enabled, rather
+than relying on each board's defconfig to include it.
 
-On Mon, 2026-12-21 at 00:54 +0100, Etienne Cordonnier wrote:
-> I'm not sure I understand your reply.
->=20
-> If I understand correctly, you're saying that pseudo needs rust
-> coreutils to call libc and avoid raw syscalls to work correctly.
+AI-Generated: codex/claude-opus 5.5 (xhigh)
+Signed-off-by: Trevor Woerner <twoerner@gmail.com>
+---
+ .../meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend    | 3 +++
+ .../meta-rauc/recipes-kernel/linux/linux-yocto_%.bbappend      | 2 ++
+ 2 files changed, 5 insertions(+)
+ create mode 100644 dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto_%.bbappend
 
-Correct, yes. If it avoids libc, pseudo will not work correctly
-unfortunately. This is simply the way pseudo is currently designed.
+diff --git a/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend b/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend
+index 1a51380f0db1..0f0e67f4f770 100644
+--- a/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend
++++ b/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto-dev.bbappend
+@@ -1 +1,4 @@
+ require ${@ 'recipes-kernel/linux/linux-yocto_rauc.inc' if bb.utils.to_boolean(d.getVar('RK_RAUC_DEMO'), False) else ''}
++
++# the overlay demo mounts /etc and /home with overlayfs
++KERNEL_FEATURES:append:rk-rauc-demo = "${@' features/overlayfs/overlayfs.scc' if bb.utils.to_boolean(d.getVar('RK_OVERLAY_DEMO'), False) else ''}"
+diff --git a/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto_%.bbappend b/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto_%.bbappend
+new file mode 100644
+index 000000000000..d8fe50f92bf3
+--- /dev/null
++++ b/dynamic-recipes/meta-rauc/recipes-kernel/linux/linux-yocto_%.bbappend
+@@ -0,0 +1,2 @@
++# the overlay demo mounts /etc and /home with overlayfs
++KERNEL_FEATURES:append:rk-rauc-demo = "${@' features/overlayfs/overlayfs.scc' if bb.utils.to_boolean(d.getVar('RK_OVERLAY_DEMO'), False) else ''}"
+-- 
+2.50.0.173.g8b6f19ccfc3a
 
-> However, I think my patch is necessary even without any raw syscall,
-> and even if pseudo intercept all libc calls correctly.
->=20
-> Even a perfectly tracked fd (opened through pseudo's own open()
-> wrapper) still produces "couldn't allocate absolute path for 'null'
-> because base_path() never handles a NULL path as the descriptor.
-
-I am not 100% sure. I did go down the path you're currently going down
-and ultimately found a different source to the problem, which once
-fixed, mean the AT_EMPTY_PATH changes I was thinking of weren't
-actually needed. Sadly I'm struggling to remember all the details off
-hand.
-
-You may be right that there is a corner case we need to handle but I'd
-need to spend more time looking into this again to be sure.
-
-> I can work on switching uutil=C2=A0coreutils's rustix configuration to
-> "use-libc" so that the open() call isn't made using a raw syscall,
-> however I think this pseudo patch is orthogonal to that change and is
-> needed anyway.
-
-It may be, I just wanted to caution that I think there is an underlying
-issue with the missing calls.
-
-I'll try and find some time to look into this more again, or maybe Mark
-will have time...
-
-Cheers,
-
-Richard
