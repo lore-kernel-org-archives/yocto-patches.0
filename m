@@ -1,73 +1,72 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.42783.1798296173451536273
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.42786.1798296182710922855
  for <yocto-patches@lists.yoctoproject.org>;
- Sat, 26 Dec 2026 06:42:53 -0800
+ Sat, 26 Dec 2026 06:43:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=kMr98sjV;
- spf=pass (domain: gmail.com, ip: 209.85.128.47, mailfrom: gael.portay@gmail.com)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so5727125e9.0
-        for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 06:42:53 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TX5r3DYK;
+ spf=pass (domain: gmail.com, ip: 209.85.221.43, mailfrom: gael.portay@gmail.com)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eade3d8aeaso415596f8f.2
+        for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 06:43:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798296172; x=1798900972; darn=lists.yoctoproject.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
+        d=gmail.com; s=20260707; t=1798296181; x=1798900981; darn=lists.yoctoproject.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=4rgEF/lwvZyaOjSbFRBeZOwxDiBvcxNiPme7hC1mgOk=;
-        b=kMr98sjVBKuz4Idu6Fm60853JFvze9akXisS8kbkczz/D2LKE8dnG//37+02jZN7K0
-         lweLNf5sMpw3pqxAwjK1Odgwvcj9C3bf0/nPYINzefVwm4dLuh/O7wRGDGsekF9dU7Xy
-         xoiDb7M/MCzqqXpgKaPfA7MPCruyWXZ00Tk1XS3cRZeaPKkEhPjq701n9yzvwBr3eX/X
-         7yFBnoaWB+aEIPB/1DsibF4/1CdVp+lf6+ILg4VZagcgCLrWVtt9VyvPjwYIJhBpvz34
-         Wg4LKd1DjXvr7SVi5k67I4vb6PR+Q+ewc+0l6ewZLMMCvevm365QIWstdAjUf82Xc3Ce
-         CqRg==
+        bh=nAlzDLwDMFZ6PTb/xsyrcNHAVXir82cYExDAnzRI0zg=;
+        b=TX5r3DYKJ6HE6YCWmeaGWFBrQWMBBC3ZxVHyNQblKnomRq4Ucgbo/DYZNxmh1ytmwN
+         4LbrKFKJ/erMDXmuiSAPWJLXvF7a1cz1cGVfDX37Cbt//uTi/dVBrCdnwg2vyUv9g+fZ
+         TMUyb21zV94ApUMNymuiOa5LURdcldN2JUl4flMRUuE5apP5bnUoZjtEi9CEZHO2U/nT
+         p4LF0IcWiZG+pnLq2oBqUL6UIwuNI8M2ceTb39NtaxxEZwd5saGDx663fUcZfrHmYD4W
+         LsSwZJaA+qVCuCefDLVKDv7ek3vMGS2mteKNEdXOewzLeNun8vlbehvTlB9YrFEdGGVU
+         u3WQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798296172; x=1798900972;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
+        d=1e100.net; s=20260707; t=1798296181; x=1798900981;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4rgEF/lwvZyaOjSbFRBeZOwxDiBvcxNiPme7hC1mgOk=;
-        b=gRpaCkCfMS/Ldh/9QqW960EI/VpBX8rRIDEOerIwcVxILeBBJhDhoibHZkgIv2K5CJ
-         ZWmiU0HtTwUCL8ggy+lzo2+kz5Q8+wMuMy49OgGIS88d0c/kV31pC+Hvpg+74+DzT6T3
-         Ke5QFHcVDc1g2n7VYRULF5ULmq0UWl4a9v7hK0g7EmY5qnaAdNk88cxrdxbxnCYRPR30
-         aucVC9zSgBgGq7OBhu9Yfs+3Kkz3OPRjJKOsGRSBlddsJpQJaWVTQ/FtSHta5GJtTRh7
-         JcSJxxQSRH7/kEaC6Of6b+8nUcuDsNLpySU4wuF5momfvCnJuDa/B1pjeeBt4jmdeSoY
-         1dBQ==
-X-Gm-Message-State: AB4q+uHUaQjtQWUsuRzBbSYgDcooPr0NMUXh8YFHvlbEBOhBaDEHAC3y
-	CRS+LlIyHkYyQCC+XUm3A0p/soG6lKXSh0EDhIIvCgP5QuSLYp4zV/kLJpkVe72f
-X-Gm-Gg: AZFdTZdl+X4Z2uQ93a0L0Ygln/81DbnCDXeniTknNN03L7BpRMlPRGUneDub+K3gous
-	Jp7ts9AkMuxMltdZPjf6PLnam9UrFhtsnXT7dbaLZu94QL+JRuEU7D9B3Vi310YHwe4EwztokcN
-	VZCG1iFMdlGD0pMtIhLJXS9pE4HA63s0wkgSbfGqto0pudN+Q8L/6eCymuZAEEXASy6p6Tl2RQh
-	+uly9/y23yZKP5NYPZ1AdMRez90WJus5gTMmgLwFnTKB14SaqGWG5aalrJVQlfZfvlspu7RBDjP
-	FaNQ3vw0kYQqPYHMsEsgrWQeWwWivg8eBYL8riCSiHqGoV3Faoahk17qUd6paNVqfcEYaMsE0Pk
-	H84daiaj/fLcgbHvFh85LgyPWeWmcIotmalzo4VvYtinGr2xL/CKoBEwWg+5EUWoZasrFaec4QT
-	zF8JjX0DiKUXfvs/VcsjaSCPT74K+9sP2dBIQe0KPfrQ4JVL5+6KUqtuLGNuoRnTH5BOp22hj26
-	GjGiK86wwVvLZnh3aFVbnRLsEqa93T0VDY/CqYr3FNg/ScnbOwLbakcyi1W6GuCULnUe6JHO8pp
-	Z0KKS6UvWAtdIWR0ZOBa9C6Ps4YYH/+oDakxCCuJ+B/8SjEGzOOtJ5aVESv/r2Hm9FE9fz9QkCW
-	Gut09ZuEE
-X-Received: by 2002:a05:600c:1795:b0:4bd:cbd3:1325 with SMTP id 5b1f17b1804b1-4bdcf895aedmr149258625e9.2.1798296172002;
-        Sat, 26 Dec 2026 06:42:52 -0800 (PST)
+        bh=nAlzDLwDMFZ6PTb/xsyrcNHAVXir82cYExDAnzRI0zg=;
+        b=Le9BTCQoG/jZ1DA4L7VGKUcs5PKEFxD80TcH8mUf0F5MybGmR4UqlM+xHWua8OxEz1
+         J1xfU2027vstaHFPk2iHT+j/YsVbVxZvNN8jOU9nUjZwcnWQjJowVLz7V9Dp2UfMZcnQ
+         0J9aamkySAP9LZ1/RW4Juq2Gsw/h9PfJ8rNRbkRmXXc7nlPLuwJ2TKj89sRbXfffrHgn
+         mMXfG4AKVgtoY0G1xdnnKW903GD1zXLmcOPXE0EgOAQJ7S1f9UD+1tAaCF7derbEwspB
+         MV64TXP9WIisWPw3xbA07odyYK6C//ZfLZT+PUogBCKjPDt1bp7NZlklpFdJ/0oK8sye
+         dv+A==
+X-Gm-Message-State: AB4q+uGqEVyZ0Ts3d3Vk84B3EW/5wz7Z/3iq3cNHaZP0NHMQwi7QlGVI
+	cf6QcQJVuJtf5jdw9Piua/PmoQWUyNq1/bAMMGujlgjpBzO2C3BqmUz5IwryiSXc
+X-Gm-Gg: AZFdTZf/Xq+qPpTUcif6vit3DOVzAqeWwAwSkHQjD9LP8pSl+tU7RfzX+R4gm9xl6Z3
+	osVxx3kmmaT8aqfQFSqy5ZZ09s/f0Um3VWAaRqixVE8cpyhvtUgKspnSAqPXSHBylhqx7IPEtXJ
+	2WLP9GfdEYXNOM1s3FLIMRqXuFuz6Vl8uaf0xu0tV/5FYSKFUnQSbkoAdxPuful2gQpn7QdgxPT
+	LX2NsJZV8GBbo21Tr9MB6InxCwMrDvps573t9JObPwLWqhTQOgk68jqKc7Knr+8d53xFYvqHG20
+	6Ea6nBZ2H43/zRDLjW463qxSY4nhx6Uwp87JyjnIsPV3M1v3PJj7gnwPjieDvlsWOLVNz9zExIY
+	e+MGKrvG/Op545Dhq4Wn0ucSES0YnVzhOH9EAvUYJNPibyvlZp/UXS9/9PrAnly9eRLKYrabzED
+	DMLL94kwKlIjWZTEc5VabTgfLPAlgV1Uo3xzKlOh2pc6kqNRKFAg4qovEKemu2XEiqRjkUPi3+3
+	fxfEYT/PWJCbp5Y55WtP6d8wMKqdbysclris2dSAxa3oAvCA70RfdcBwKYARliwhqOdIKS1M+6a
+	tfeDbxXri6x6SnAvyTw5x8PHBM2Q576RegO1g0nuxvOhtNlo4wtSPXFZEHieEAoNIr6NzDC1MBo
+	BzjCZVzeQkQ==
+X-Received: by 2002:a05:600c:859a:b0:4bd:8f6a:97ed with SMTP id 5b1f17b1804b1-4bdcf808602mr184449585e9.0.1798296181245;
+        Sat, 26 Dec 2026 06:43:01 -0800 (PST)
 Return-Path: <gael.portay@gmail.com>
 Received: from localhost ([2a01:e0a:1169:72f0:5c04:87a9:8a9d:3201])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm556744265e9.4.2026.12.26.06.42.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm565310135e9.5.2026.12.26.06.43.00
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 06:42:51 -0800 (PST)
+        Sat, 26 Dec 2026 06:43:00 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 15:42:51 +0100
-Message-Id: <DNUQSGAZWCD7.3DXXQ89MTRXL7@gmail.com>
-Cc: <twoerner@gmail.com>, =?utf-8?q?Ga=C3=ABl_PORTAY?=
- <gael.portay+rtone@gmail.com>
-Subject: Re: [yocto-patches] [wic][PATCH] wic: Standardize on percent-style
- formatting in exceptions
+Date: Sat, 26 Dec 2026 15:43:00 +0100
+Message-Id: <DNUQSKKJT5YT.15OTITLN0NJRD@gmail.com>
 From: =?utf-8?q?Ga=C3=ABl_PORTAY?= <gael.portay@gmail.com>
 To: <yocto-patches@lists.yoctoproject.org>
+Cc: <twoerner@gmail.com>, =?utf-8?q?Ga=C3=ABl_PORTAY?=
+ <gael.portay+rtone@gmail.com>
+Subject: Re: [yocto-patches] [wic][PATCH] bootimg_pcbios: add debug prints
 X-Mailer: aerc 0.17.0
-References: <18C247B5B6FFBD60.2276617@lists.yoctoproject.org>
-In-Reply-To: <18C247B5B6FFBD60.2276617@lists.yoctoproject.org>
+References: <18C2464552853858.947073@lists.yoctoproject.org>
+In-Reply-To: <18C2464552853858.947073@lists.yoctoproject.org>
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 14:42:59 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5810
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 14:43:09 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5811
 
 Dear Maintainers,
 
@@ -78,66 +77,41 @@ Please let me know if any changes or additional testing are needed.
 Thanks,
 Ga=C3=ABl
 
-On Wed Jul 15, 2026 at 12:12 AM CEST, Ga=C3=ABl PORTAY via lists.yoctoproje=
+On Tue Jul 14, 2026 at 11:47 PM CEST, Ga=C3=ABl PORTAY via lists.yoctoproje=
 ct.org wrote:
-> Switch from lazy formatting with exception arguments (WicError("string
-> %s", var)) to immediate percent operator formatting (WicError("string
-> %s" % var)) for consistency across the codebase.
+> Add prints to see what is being copied to boot partition.
 >
-> This ensures unified string formatting style throughout the project.
+> See commit 5643596fd76 ("wic bootimg-efi.py: keep timestamps and add
+> debug prints")
 >
 > Signed-off-by: Ga=C3=ABl PORTAY <gael.portay+rtone@gmail.com>
 > ---
-> Dear Maintainers,
+>  src/wic/plugins/source/bootimg_pcbios.py | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
 >
-> I made a diff between few plugins, and I figured out that they share
-> code with few differences.
->
-> I made those two changes to reduce these differences with WicError. The
-> raise of exceptions in the project uses the immediate percent operator
-> formatting, thus, in the interest of consistency, I switch the lazy
-> formatting forms to unify formatting style.
->
-> Note: There are also differences with logging (83 more lines), and I
-> have not tested them yet. I may post them if you are interrested in this
-> unification, so you can make a review.
->
-> Regards,
-> Ga=C3=ABl
->  src/wic/plugins/source/bootimg_efi.py        | 2 +-
->  src/wic/plugins/source/isoimage_isohybrid.py | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/src/wic/plugins/source/bootimg_efi.py b/src/wic/plugins/sour=
-ce/bootimg_efi.py
-> index fe6c222..7cdd444 100644
-> --- a/src/wic/plugins/source/bootimg_efi.py
-> +++ b/src/wic/plugins/source/bootimg_efi.py
-> @@ -171,7 +171,7 @@ class BootimgEFIPlugin(SourcePlugin):
->                               "%s for systemd-boots's boot.conf", configf=
-ile)
->              else:
->                  raise WicError("configfile is specified but failed to "
-> -                               "get it from %s.", configfile)
-> +                               "get it from %s." % configfile)
->          else:
->              # Create systemd-boot configuration using parameters from wk=
-s file
->              kernel =3D get_bitbake_var("KERNEL_IMAGETYPE")
-> diff --git a/src/wic/plugins/source/isoimage_isohybrid.py b/src/wic/plugi=
-ns/source/isoimage_isohybrid.py
-> index 0a3ecd3..15dae01 100644
-> --- a/src/wic/plugins/source/isoimage_isohybrid.py
-> +++ b/src/wic/plugins/source/isoimage_isohybrid.py
-> @@ -101,7 +101,7 @@ class IsoImagePlugin(SourcePlugin):
->                               configfile)
->              else:
->                  raise WicError("configfile is specified "
-> -                               "but failed to get it from %s", configfil=
-e)
-> +                               "but failed to get it from %s" % configfi=
-le)
->          else:
->              splash =3D os.path.join(target_dir, "splash.jpg")
->              if os.path.exists(splash):
+> diff --git a/src/wic/plugins/source/bootimg_pcbios.py b/src/wic/plugins/s=
+ource/bootimg_pcbios.py
+> index f87c337..8310cd5 100644
+> --- a/src/wic/plugins/source/bootimg_pcbios.py
+> +++ b/src/wic/plugins/source/bootimg_pcbios.py
+> @@ -299,12 +299,14 @@ class BootimgPcbiosPlugin(SourcePlugin):
+>          label =3D part.label if part.label else "boot"
+> =20
+>          sector_size =3D getattr(creator, 'sector_size', 512)
+> -        dosfs_cmd =3D "mkdosfs -n %s -i %s -S %d -C %s %d" % \
+> +        dosfs_cmd =3D "mkdosfs -v -n %s -i %s -S %d -C %s %d" % \
+>                      (label, part.fsuuid, sector_size, bootimg, blocks)
+> -        exec_native_cmd(dosfs_cmd, native_sysroot)
+> +        out =3D exec_native_cmd(dosfs_cmd, native_sysroot)
+> +        logger.debug("mkdosfs:\n%s" % (str(out)))
+> =20
+> -        mcopy_cmd =3D "mcopy -i %s -s %s/* ::/" % (bootimg, hdddir)
+> -        exec_native_cmd(mcopy_cmd, native_sysroot)
+> +        mcopy_cmd =3D "mcopy -v -p -i %s -s %s/* ::/" % (bootimg, hdddir=
+)
+> +        out =3D exec_native_cmd(mcopy_cmd, native_sysroot)
+> +        logger.debug("mcopy:\n%s" % (str(out)))
+> =20
+>          syslinux_cmd =3D "syslinux %s" % bootimg
+>          exec_native_cmd(syslinux_cmd, native_sysroot)
 
