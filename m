@@ -1,73 +1,73 @@
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.43112.1798296153489710851
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.42781.1798296163342992741
  for <yocto-patches@lists.yoctoproject.org>;
- Sat, 26 Dec 2026 06:42:33 -0800
+ Sat, 26 Dec 2026 06:42:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=oLW7P3SW;
- spf=pass (domain: gmail.com, ip: 209.85.128.50, mailfrom: gael.portay@gmail.com)
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so2229765e9.3
-        for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 06:42:33 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ott1AZKc;
+ spf=pass (domain: gmail.com, ip: 209.85.221.54, mailfrom: gael.portay@gmail.com)
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1378581f6so337586f8f.3
+        for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 06:42:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798296152; x=1798900952; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1798296161; x=1798900961; darn=lists.yoctoproject.org;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=HvM8AmiMWyoDjbO8KbN7cICD2zahDvva96At9mc4Xg8=;
-        b=oLW7P3SWcpaX7GW7ihPsaG3xsLtx8OERBWUzT87NKep+EK6xuJzEtQdrRUykwmesk+
-         tSqOfVfbI+mHFhenXf5MLiiLzs2lAbBDDWinrQVOKw6sqUHM6YrHmLF8ZaeLPGT2/YYc
-         cTUxMG9/V5iKjJSQ4vtfCOAG4LFEgmbzOXw00qPgn4Kfk11hKfbItunM3hkjO/5b4jSm
-         wOaiJkSQkpX6AiNduaQwkvysInTw/SaZNuk2hgloIlcyrhBv+yBcvRh/MnTeT0kHIrwI
-         8z/0peVbSFEoL0dd9rYGE2VZc0AMFxsJbI206f9ZhLcTY7QYgztkB/bDnt86B8dlDPN2
-         V2hg==
+        bh=mXTZWs47C6+3HCgJgPMqJijCSgwvejtZMjnSgMF9M34=;
+        b=ott1AZKcGPVvB4QdE6N57y0/E+j8p9GI1pRE3bgwBzEHXv1k8eSUw/kFdCZZCmyaVH
+         axV2nyJLA1PeUQ5EKBYq2i7wds/dryLqV2aBfLdJi+3sS+WrrGOpKPlA8DbrEEqYHqOe
+         GvscQkJsQGDv8Gcm2iJXjrYWiljBfM4mvsner+rCaJyzZ+YZ+VVTL0VKIHbUZZGFGTOV
+         iuo0KGutx+pA4rZzjgcxyoo7T60xY3GZdE53/tI1t2JDZDTlJ/rSBUaAxgVHZW0uh94T
+         IT1Foj+Fy+9jymPznAt0UzvbPL1lPXLwe/PR64vHUZA8E9nDyXqBIDcBid5mpbKGTMVb
+         gN5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798296152; x=1798900952;
+        d=1e100.net; s=20260707; t=1798296161; x=1798900961;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HvM8AmiMWyoDjbO8KbN7cICD2zahDvva96At9mc4Xg8=;
-        b=0+TJeQfwRdDIbJxfjfifyJnrduAPKsI039oWNCflHxixGqgaLJXjo+RdFymAkfASen
-         J+eEgefNgo3W7r/P79xHjG6pradWR91SXtqEngwltUr4mbtwxpyxuNKxdDL3tTcOFHfl
-         B0ODGgnikswFet0iehyidIeLuJSO3DJ+JB+sOua5LUSYeC2CaOuyE65VK8bDWdxLL/Xj
-         cXgzcM40dCmf5wDdvIM3hpfxKkqxZa51/5NmYC7jASnQxJsqE7UgUzwtRlShJYg9Wj+Q
-         8FsnJ6KlbkG9ohmwP0fek6z5CuOhitPENit20bX6YJ/lPNkdsCE/myWPTAV9YzEKRd5u
-         2viQ==
-X-Gm-Message-State: AB4q+uFbtGWkDqCN2gvqwoKKwKCuYHOAmk+3hVHNG4F8I0QEKfBA0ftL
-	5EtQGgA2xdKi8llGywhEDU2I7D21hF2Ggeny+lAm3U6oGDbEF8yGX2t5AKz63FK/
-X-Gm-Gg: AZFdTZdTajPEXdmJ1rS9q3ZexW3tu6GXRE9PT/qrgeu3dAIiPIwLFBWrWE/8BVzRywA
-	yM289fCH9HKDC7coNfjABUovMavK37fWOZPxP+YoGOYu4ZpCXlUUQSHpsfP5CqJJGImRBGv2q4f
-	TSjSKiT/jtpHznM+lhtk/ckLIDM76iaABfYJre8Pg5LiNarjq98u33w9MxPpBnO29hjp+FBvFhi
-	A3x4rCpw42CAoDDDRUkvobeF9a4Lsd6CqjdIKeZNMMT/8uhx0MgWOjYPjXrEJuxlqfBRWw13oCu
-	mAaiRVZqqqN4ShMmqYkV80EO6GZznuncN4XbZsayHdqTpz+1+5nv5TyULGwZnmzfHM2vz766Irq
-	Guz1bvS/99CkXNkUtVNndD+//OwW+UMhVmA7efPb7GPgzZe9SNwKUkBTmwWnxTE/hb6EGW35OrG
-	shEoN0/sZtaYyH34PCiIfgbp2pWzNQqKo1gn6zay+josU/6AlxF0uusUxil9mS9I0T26Lp0Dr+G
-	ij6WW9+7raayX/1T9lg0qe3swe4djuRM8/GmB+GE2cC+mDOn85liGDheLryKdXjt43w9ikhIxq6
-	rmAEidfBTViucUTgHRTU+CS25cFweQo59p70biC9BnuPUMm7xd1+95JVw8vmIsHlxbudG+XHLWF
-	q8WODRMfE
-X-Received: by 2002:a05:600c:4930:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdcf89498fmr163158805e9.2.1798296151804;
-        Sat, 26 Dec 2026 06:42:31 -0800 (PST)
+        bh=mXTZWs47C6+3HCgJgPMqJijCSgwvejtZMjnSgMF9M34=;
+        b=o/J4gPb1KXgIzUN4nyT9SdjxBsqFf4Qwgye9vlYQea8JpnRdX+KUsydfnJ4m51jG/4
+         t2al9sVVXDRwuFwT1YUdM/dp3c/8EiKeyzom25GexkB6BWFcDlrWYGpRfc8lNC/9UY86
+         A/wDtxloF9xzyxxSvEyOzh6lbWR4bHJi9vYjNqa5eVCkDGZpnIWa39qAd2qi9jEWos+Y
+         V8VbVK5PQRmoq3+LGvPP3uyJK8Z15qqcGZj1sVkpvXQlhB1lCnvK9yCbFz7dqOYV3pSI
+         HyMmFolx2EfkNq0GxfVHQ3+wepvd1oHR/aXe6/jBN4q9c8f9aOaX3PcNx3zT84pcEyUk
+         iOgg==
+X-Gm-Message-State: AB4q+uHnKiCSVmkOftTD7CyIfZkuhJ1cQEjqKgxzJoWD9ZOv+uVwha/z
+	W2a1euyjNNVWHd3HL0USgadOgAZamGR1Rd7AkUi7Nx5rGjVHipZ/f88DQyeDYPhP
+X-Gm-Gg: AZFdTZeuZLWvqSYeD/H18rzpOGUesDFK2MArcqplcGg8VGbj/j1jndN+7gOdqxGmznm
+	vXFkpnHRdOfEj08FER3R6ak6JD9/4hcZHbNHH80DT99tzafGP7gywWE0b2TVp/AUw5eKKYdMW+1
+	HBmZq8vLZ0Wol743eVogge0MQr6+Fw8ePFsQPM2koozomEA8Bz+jm9sJMJchSpXMa5OMsAJQUrW
+	ACMGxj9DYGmRgaJHWPEDowHe8tyYjJIt+9TLFCuSVx5s2dbotiHiMszUyOV/xQ2QqVZbOX2Y77S
+	+xlMZhLOzcLo24Nc+7AiArF3f693I5CEU+0fdTZkHFKmdkTmofHOtLGAIGxxAHez+Lnj5sz2zIZ
+	Jl5RMTixYsL5/EBsW1UqKVTi3xgbYANV7uAfYB1soYNKEou4D0HL2Y9ue2u6E42tFEtwiwNgkl6
+	Vof0TEHNhuaZnkWSbye8NdSVl0VerZ6A2NppSHIo4dTsh8HL8nQLIFtH6kb9zEvTSofmUimzJSa
+	AkeOknLDF9TLUsO1Vxlv0+aFHOX0lShedAslEmo1q6MVTwFbDgIOj9d0z9kfv8VtihKzAmGsPOO
+	k9Zls4J/dSQxHFsl93qaAkKpLc5Rf5o83C7GveeipXvONrKo3wA/G3uEutXfx2ht3oUAYHR0XRf
+	YJEGj7EtSA0Z1L2UTO099KwMAVqbhLw==
+X-Received: by 2002:a05:600c:2188:b0:4bb:b884:7ec6 with SMTP id 5b1f17b1804b1-4bdcf80d573mr176489675e9.0.1798296161489;
+        Sat, 26 Dec 2026 06:42:41 -0800 (PST)
 Return-Path: <gael.portay@gmail.com>
 Received: from localhost ([2a01:e0a:1169:72f0:5c04:87a9:8a9d:3201])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm572589645e9.5.2026.12.26.06.42.31
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm477013615e9.11.2026.12.26.06.42.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 06:42:31 -0800 (PST)
+        Sat, 26 Dec 2026 06:42:41 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 15:42:30 +0100
-Message-Id: <DNUQS6WZH9HT.1976K2K64C2KJ@gmail.com>
+Date: Sat, 26 Dec 2026 15:42:40 +0100
+Message-Id: <DNUQSBHLLZ6G.292TFL1JE12NO@gmail.com>
 Cc: <twoerner@gmail.com>, =?utf-8?q?Ga=C3=ABl_PORTAY?=
  <gael.portay+rtone@gmail.com>
-Subject: Re: [yocto-patches] [wic][PATCH] wic: bootimg_efi: fix debug output
- for mkdosfs
+Subject: Re: [yocto-patches] [wic][PATCH] wic: partition.py: fix output if
+ mountpoint unset
 From: =?utf-8?q?Ga=C3=ABl_PORTAY?= <gael.portay@gmail.com>
 To: <yocto-patches@lists.yoctoproject.org>
 X-Mailer: aerc 0.17.0
-References: <18C245C40AA6602E.2275650@lists.yoctoproject.org>
-In-Reply-To: <18C245C40AA6602E.2275650@lists.yoctoproject.org>
+References: <18C245D95C2147BC.2275650@lists.yoctoproject.org>
+In-Reply-To: <18C245D95C2147BC.2275650@lists.yoctoproject.org>
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 14:42:39 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5808
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 14:42:49 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5809
 
 Dear Maintainers,
 
@@ -78,33 +78,37 @@ Please let me know if any changes or additional testing are needed.
 Thanks,
 Ga=C3=ABl
 
-On Tue Jul 14, 2026 at 11:37 PM CEST, Ga=C3=ABl PORTAY via lists.yoctoproje=
+On Tue Jul 14, 2026 at 11:39 PM CEST, Ga=C3=ABl PORTAY via lists.yoctoproje=
 ct.org wrote:
-> Set the copy output correctly when making the filesystem in order for
-> the debug log line to correctly show the made filesystem.
+> Set the partition number when handling partition with mountpoint unset
+> in order for the debug log line to correctly identify the partition.
 >
-> See commits dea8d761712 ("wic: bootimg_efi: fix debug output for
-> part.include_path") and 5643596fd76 ("wic bootimg-efi.py: keep
-> timestamps and add debug prints")
+> Fixes:
+>
+> 	wic.WicError: File system image of partition None is larger (70993 kB + =
+0 kB extra part space) than its allowed size 65536 kB
 >
 > Signed-off-by: Ga=C3=ABl PORTAY <gael.portay+rtone@gmail.com>
 > ---
->  src/wic/plugins/source/bootimg_efi.py | 2 +-
+>  src/wic/partition.py | 2 +-
 >  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> diff --git a/src/wic/plugins/source/bootimg_efi.py b/src/wic/plugins/sour=
-ce/bootimg_efi.py
-> index fe6c222..6c206ca 100644
-> --- a/src/wic/plugins/source/bootimg_efi.py
-> +++ b/src/wic/plugins/source/bootimg_efi.py
-> @@ -419,7 +419,7 @@ class BootimgEFIPlugin(SourcePlugin):
->          sector_size =3D getattr(creator, 'sector_size', 512)
->          dosfs_cmd =3D "mkdosfs -v -n %s -i %s -S %d -C %s %d" % \
->                      (label, part.fsuuid, sector_size, bootimg, blocks)
-> -        exec_native_cmd(dosfs_cmd, native_sysroot)
-> +        out =3D exec_native_cmd(dosfs_cmd, native_sysroot)
->          logger.debug("mkdosfs:\n%s" % (str(out)))
+> diff --git a/src/wic/partition.py b/src/wic/partition.py
+> index 435d31d..8239dd4 100644
+> --- a/src/wic/partition.py
+> +++ b/src/wic/partition.py
+> @@ -267,7 +267,7 @@ class Partition():
+>          if self.fixed_size and self.size + self.extra_partition_space > =
+self.fixed_size:
+>              raise WicError("File system image of partition %s is "
+>                             "larger (%d kB + %d kB extra part space) than=
+ its allowed size %d kB" %
+> -                           (self.mountpoint, self.size, self.extra_parti=
+tion_space, self.fixed_size))
+> +                           (self.mountpoint or self.lineno, self.size, s=
+elf.extra_partition_space, self.fixed_size))
 > =20
->          mcopy_cmd =3D "mcopy -v -p -i %s -s %s/* ::/" % (bootimg, hdddir=
-)
+>      def prepare_rootfs(self, cr_workdir, oe_builddir, rootfs_dir,
+>                         native_sysroot, real_rootfs =3D True, pseudo_dir =
+=3D None):
 
