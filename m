@@ -1,129 +1,94 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.42916.1798296714369856430
+Received: from cetc.com.cn (cetc.com.cn [220.181.39.39])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9588.1798356556281401688
  for <yocto-patches@lists.yoctoproject.org>;
- Sat, 26 Dec 2026 06:51:54 -0800
+ Sat, 26 Dec 2026 23:29:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Nmot5oVX;
- spf=pass (domain: gmail.com, ip: 209.85.221.53, mailfrom: gael.portay@gmail.com)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f13c9092d2so303084f8f.2
-        for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 06:51:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798296713; x=1798901513; darn=lists.yoctoproject.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kUM+/l5bMSaRdA49ahbTSIAXnVi1b1lrBReyhZAvADA=;
-        b=Nmot5oVXdf+lFjRSWluxj3i3GENEhsI4+7gdv9BXl4DK1Cw/7QKc98iqcMA6p2VGlz
-         shhOUYZp9bXowgngBs/I+irPE1pktYc0HKsZ3ajuoLaGlDhg3CzSERhtPnPg77/zPoVQ
-         N2ojokUM3X9fAZaIjoHNsYIyWBsZAApo+7WsixF64PmGS0QXY7VotVM9E9/B4aQMs0SJ
-         IN2r7GUSiU4kmQT5UtNu6gy72eGdK44kyvUe9sRPq15J86H8NLyxiasn+JFPTzqnh3AM
-         kUOQ8OWUvoS21Cbdi/yLn8yhrxkjhgDgDxE0gAn6CcT+ShIQf5TUOv9+OqHoGiVzCklN
-         fxsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798296713; x=1798901513;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kUM+/l5bMSaRdA49ahbTSIAXnVi1b1lrBReyhZAvADA=;
-        b=pR2f5z2XAqGSE9/FGGMdGus7S01px24DtaNjfklOzb3IB9g13rvmAYkLHCm5adL3Ae
-         xRraDscxYe8GJ5MEYKgY3XIXJ2ECdyelYdGtYNJQoGYsb/JK70kbb/vfh4ggeTruWCcI
-         YbS8OnMJZQLTwYmbqsTkDcAZufDv5qr7k9gAqRNBt/+9H+G2taxf3hUPJG6Q7KFp25vp
-         GN9STF3PfG99/8nU/MKateEE0H5xFg4n64O5Uvu63f5d2SlzdpFOa0P1+2y9nKgjx2nH
-         ID9yzep+XauyZmeHPCGLHdZUPSIwy4VDacvRcM6du5En3ptgYLoxGN05IOjk5A76+01g
-         nOvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtUwuGihmhWq/lfIo+Ig89ybA1SyEAnwufcp3FnX/dsqiy9AQ/PEdmdItGfM/cEQIL5PDkKehyw4w21sdN@lists.yoctoproject.org
-X-Gm-Message-State: AB4q+uHkrNzqlk4fpQLzoQGUu8uGFoRwuWh+LVBm1qkOMkv8XqlKSX7g
-	d9N8zyJUskA6oA1Q7Yo7Gkt3H+zP1LOrdTlJBbvpdXwMy8kKM//pbNui
-X-Gm-Gg: AZFdTZf9QBEUMedw/wUaQpzG0cfIt55WhrsHtOngOKhsdeE1V3q8DHFW3p7M4se+/V+
-	9tTu6EPQsC8L7k3nGTcgusYvZrssftpXwitok+tBcpivH6Vc88SCbWnGyg1gosIiO3VL7c8Y6zD
-	4xjIrKZbVSATONFnyw5uaf7O4bFTmJjR7XExOirU7If++k3xNPPWVEEQE/bw1f6uCV0doqqKNhh
-	t1HoKHjq4qKPHyY+hhC8te62GJU+4UHHmqOcK2yqYQf2Q1rjgR6/2vyVx7X+Q4Z3hoD0LhBpUKG
-	UjO1rwITTvu0DKP4NL3xIAfe0IjvoEFy1Io5qfz8JDqJwOuY0mhL+POUztgVR4Ptxqaa+XWNcyi
-	YNCVA4N4l90/jv8M0UPWu0YcMi5pekbk4K+1XQxw76c7EZz+7gooaAyg3Ar2+JqA8PTE75hsan3
-	Sdq3RY0vm5IOZchlmIwNizsJTyaGIP63AvdMijn2qMTOdEvFzWGaZLTvKmQaBj3RndUuTrNXJqj
-	0egh2mGpv5xKNSDMRNfLHJpdOBxzICihZjfMbeeHbOUw8vPf0iAMbaW3Hoyx03wYIqpkK0oNiiV
-	h5kTcKK3gT8rnI9sq93SoOzoA9KcPyFaU1T53j4dLE7LLXGKVrVyDxGFLq/a/eOZW8Ry+VTDXsx
-	6/IWuKE37
-X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr164511145e9.1.1798296712902;
-        Sat, 26 Dec 2026 06:51:52 -0800 (PST)
-Return-Path: <gael.portay@gmail.com>
-Received: from localhost ([2a01:e0a:1169:72f0:5c04:87a9:8a9d:3201])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm243475025e9.4.2026.12.26.06.51.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 06:51:52 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 15:51:52 +0100
-Message-Id: <DNUQZCP10EST.DYH4L07QQHEO@gmail.com>
-Cc: <twoerner@gmail.com>
-Subject: Re: [wic][PATCH] bootimg_pcbios: fix examples
-From: =?utf-8?q?Ga=C3=ABl_PORTAY?= <gael.portay@gmail.com>
-To: =?utf-8?q?Ga=C3=ABl_PORTAY?= <gael.portay+rtone@gmail.com>,
- <yocto-patches@lists.yoctoproject.org>
-X-Mailer: aerc 0.17.0
-References: <20260630164701.651165-1-gael.portay+rtone@gmail.com>
-In-Reply-To: <20260630164701.651165-1-gael.portay+rtone@gmail.com>
+ dkim=none (message not signed); spf=pass (domain: cetc.com.cn, ip: 220.181.39.39, mailfrom: chenqi_hycx@cetc.com.cn)
+Received: from mail.cetc.com.cn (unknown [183.241.245.52])
+	by mtasvr (Coremail) with SMTP id _____wAnJLCTvTBrc5wAAA--.2963S3;
+	Sun, 27 Dec 2026 15:26:12 +0800 (CST)
+Received: from chenqi-Redmi.. (unknown [183.241.245.52])
+	by front01 (Coremail) with SMTP id C6CowABnOtwzvjBrB98GAA--.16691S2;
+	Sun, 27 Dec 2026 15:29:09 +0800 (CST)
+From: chenqi_hycx@cetc.com.cn
+To: yocto-patches@lists.yoctoproject.org
+Cc: chen_q07@163.com
+Subject: [meta-selinux][PATCH 1/2] conf/fragments/enable.conf: add bash to image
+Date: Sun, 27 Dec 2026 15:28:50 +0800
+Message-ID: <20261227072851.2417046-1-chenqi_hycx@cetc.com.cn>
+X-Mailer: git-send-email 2.43.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: C6CowABnOtwzvjBrB98GAA--.16691S2
+X-CM-SenderInfo: xfkh015lbk5un06fv33fof0zgofq/1tbiAQYOCmsvv1cEIAAAsL
+X-CM-DELIVERINFO: =?B?1aPX0Kc9tbm9bwt5VqgwP2Pu2dSP9LtrOQxHOAXUJl/eWtrOBydmTZkAAV6p44o2Ir
+	PoOLy7F2L/bYVz82xzNKeppBj+VvypskVDn1MOI3W7MKe2GlKC21S984mZaO+yh5pP8PJr
+	UmcIZvGLReZtaTj+q9RFv4YCV435T/X+nVyDRYNXje6NDLE2ffipDU71WOusLQ==
+X-Coremail-Antispam: 1Uk129KBj93XoW7KrWUCF18JFy3GrWDuw1ruFX_yoW8AF15pr
+	1fWF4DJr1IqFyakwnxua10gw48ArW5Wr45ursI9340ya1Yvr1vgrsFya13KF42v3ySk34a
+	v393tas8Jay0v3cCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_GF7v73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYz7kC6x804xWl14x267AKxVWUJVW8JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2
+	z280aVCY1x0267AKxVW8JVW8Jr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
+	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_
+	JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwI
+	xGrwAKzVCY07xG64k0F24lc2xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxC20s026xCa
+	FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
+	Wlx4CE17CEb7AF67AKxVWUXVWUAwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
+	cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
+	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIF
+	yTuYvjxUzUUUUUUUU
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sat, 26 Dec 2026 14:51:59 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5812
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Sun, 27 Dec 2026 07:29:17 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5814
+Content-Type: text/plain; charset="utf-8"
 
-Dear Maintainers,
+From: Chen Qi <chenqi_hycx@cetc.com.cn>
 
-Gentle ping on this patch.
+To make things work under SELinux, busybox was modified to use
+/usr/bin/<app> -> /usr/lib/busybox/usr/bin/<app> with the latter
+labeled with correct context so that then executing <app>, the process
+can enter the correct domain.
 
-Please let me know if any changes or additional testing are needed.
+This solution solves most of the problems but not *all* problems. This
+is because with '#!/usr/bin/busybox.nosuid' as the shebang, there are
+cases requiring extra bin_t permissions.
 
-Thanks,
-Ga=C3=ABl
+The 'newrole + busybox sh' is such an example:
+```
+~ # newrole -r sysadm_r -t sysadm_t -- -c 'cat /proc/self/attr/current'
+failed to exec shell
+: Permission denied
+~ # journalctl -b | grep -i avc
+Dec 27 06:21:07 qemux86-64 audit[342]: AVC avc:  denied  { execute } for  pid=342 comm="newrole" name="busybox.nosuid" dev="vda" in
+o=557 scontext=root:sysadm_r:newrole_t:s0-s0:c0.c1023 tcontext=system_u:object_r:bin_t:s0 tclass=file permissive=0
+~ # ls -l /bin/sh
+lrwxrwxrwx. 1 root root 27 Mar  9  2018 /bin/sh -> /usr/lib/busybox/usr/bin/sh
+```
 
-On Tue Jun 30, 2026 at 6:47 PM CEST, Ga=C3=ABl PORTAY wrote:
-> The command part (or partition) takes the mountpoint as an optional
-> parameter. If set, mountpoint defines the path where the partition is
-> mounted, or swap.
->
-> This fixes the missing leading / to boot mountpoint, and replaces the
-> roots mountpoint, with its typo, by /.
->
-> See commit 5cc8c767e31 ("bootimg_pcbios: add help and usage comments")
->
-> Signed-off-by: Ga=C3=ABl PORTAY <gael.portay+rtone@gmail.com>
-> ---
->  src/wic/plugins/source/bootimg_pcbios.py | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/src/wic/plugins/source/bootimg_pcbios.py b/src/wic/plugins/s=
-ource/bootimg_pcbios.py
-> index f87c337..a8598ac 100644
-> --- a/src/wic/plugins/source/bootimg_pcbios.py
-> +++ b/src/wic/plugins/source/bootimg_pcbios.py
-> @@ -54,10 +54,10 @@ class BootimgPcbiosPlugin(SourcePlugin):
-> =20
-> =20
->      **************** Example kickstart Legacy Bios Grub Boot ***********=
-*****
-> -    part boot --label bios_boot --fstype ext4 --offset 1024 --fixed-size=
- 78M
-> +    part /boot --label bios_boot --fstype ext4 --offset 1024 --fixed-siz=
-e 78M
->          --source bootimg_pcbios --sourceparams=3D"loader-bios=3Dgrub" --=
-active
-> =20
-> -    part roots --label rootfs --fstype ext4 --source rootfs --use-uuid
-> +    part / --label rootfs --fstype ext4 --source rootfs --use-uuid
->      bootloader --ptable msdos --source bootimg_pcbios
->      **************** Example kickstart Legacy Bios Grub Boot ***********=
-*****
-> =20
-> @@ -66,7 +66,7 @@ class BootimgPcbiosPlugin(SourcePlugin):
->      part /boot --source bootimg_pcbios --sourceparams=3D"loader-bios=3Ds=
-yslinux"
->             --ondisk sda --label boot --fstype vfat --align 1024 --active
-> =20
-> -    part roots --label rootfs --fstype ext4 --source rootfs --use-uuid
-> +    part / --label rootfs --fstype ext4 --source rootfs --use-uuid
->      bootloader --ptable msdos --source bootimg_pcbios
->      """
-> =20
+Install bash by default to avoid functionality breakage.
+
+Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
+---
+ conf/fragments/enable.conf | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/conf/fragments/enable.conf b/conf/fragments/enable.conf
+index 8ad9e80..5942776 100644
+--- a/conf/fragments/enable.conf
++++ b/conf/fragments/enable.conf
+@@ -18,5 +18,8 @@ FIRST_BOOT_RELABEL ?= False
+ 
+ IMAGE_INSTALL:append = " packagegroup-core-selinux auditd policycoreutils"
+ 
++# busybox's sh has bin_t permission issue
++IMAGE_INSTALL:append = " bash"
++
+ # Use a standalone syslog rather than busybox-syslog.
+ VIRTUAL-RUNTIME_base-utils-syslog ?= "sysklogd"
+-- 
+2.43.0
 
