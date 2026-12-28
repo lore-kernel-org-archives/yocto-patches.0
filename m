@@ -15,103 +15,61 @@ From: Vince Chang <vince_chang@aspeedtech.com>
 To: <yocto-patches@lists.yoctoproject.org>
 CC: <chee.yang.lee@intel.com>, <sandeep.gundlupet-raju@amd.com>,
 	<jamin_lin@aspeedtech.com>, <troy_lee@aspeedtech.com>
-Subject: [meta-zephyr][master][PATCH 1/4] layer.conf: Update to garburn
-Date: Mon, 28 Dec 2026 13:34:25 +0800
-Message-ID: <20261228053429.2320163-2-vince_chang@aspeedtech.com>
+Subject: [meta-zephyr][master][PATCH 0/4] Support Yocto 6.2 (garburn)
+Date: Mon, 28 Dec 2026 13:34:24 +0800
+Message-ID: <20261228053429.2320163-1-vince_chang@aspeedtech.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228053429.2320163-1-vince_chang@aspeedtech.com>
-References: <20261228053429.2320163-1-vince_chang@aspeedtech.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Return-Path: vince_chang@aspeedtech.com
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 28 Dec 2026 05:34:38 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5824
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5823
 Content-Type: text/plain; charset="utf-8"
 
-Yocto 6.2 (garburn) uses a new layer.conf format, and BitBake stops
-parsing when a layer does not set LAYERNAME:
+meta-zephyr master no longer parses with the BitBake and oe-core used
+for Yocto 6.2 (garburn). This series updates both layers:
 
-  ERROR: Layer .../meta-zephyr-core does not set LAYERNAME
+- Patch 1 moves layer.conf to the new format. It also renames the layers
+  to meta-zephyr-core and meta-zephyr-bsp, to match their directories.
+- Patch 2 uses True instead of "1" for boolean variables and flags.
+- Patch 3 moves the default zephyr-kernel version out of layer.conf,
+  where it is now ignored.
+- Patch 4 drops a variable that oe-core no longer uses.
 
-Follow the 6.2 migration guide for both layers:
+Tested on qemu-x86 and qemu-cortex-m3 with the default and the Zephyr
+toolchain. All images build and testimage passes, except for the "cache"
+test on qemu-x86: the CPU model in qemu-x86.conf lacks clflush. This
+series does not change that file.
 
-- Set LAYERNAME, and use LAYERVERSION, LAYERDEPENDS and
-  LAYERSERIES_COMPAT without the layer name suffix.
-- Drop BBPATH, BBFILES and BBFILE_*, which are now set automatically.
-- Depend on oe-core and meta-oe-python, the new names of core and
-  meta-python.
-- Only list garburn in LAYERSERIES_COMPAT, as older releases do not
-  support this format.
+The changes, commit messages and this cover letter were generated with
+Claude Code (Claude Opus 5.6).
 
-Name the layers meta-zephyr-core and meta-zephyr-bsp to match their
-directories. Layers using the old names, zephyrcore and zephyrbsp, need
-to update LAYERDEPENDS and any dynamic-recipes directories.
+Vince Chang (4):
+  layer.conf: Update to garburn
+  meta-zephyr: Use booleans for boolean variables and flags
+  layer.conf: Stop setting variables ignored by BitBake
+  zephyr-kernel: Drop unused IMAGE_NO_MANIFEST
 
-AI-Generated: Claude Code, Claude Opus 5.6
-Signed-off-by: Vince Chang <vince_chang@aspeedtech.com>
----
- meta-zephyr-bsp/conf/layer.conf  | 17 ++++-------------
- meta-zephyr-core/conf/layer.conf | 17 ++++-------------
- 2 files changed, 8 insertions(+), 26 deletions(-)
+ ci/testimage.yml                              |  2 +-
+ meta-zephyr-bsp/conf/layer.conf               | 17 ++++----------
+ .../classes-recipe/zephyr.bbclass             |  2 +-
+ .../classes/zephyr-flash-bossac.bbclass       |  2 +-
+ .../classes/zephyr-flash-dfu.bbclass          |  2 +-
+ .../classes/zephyr-flash-pyocd.bbclass        |  2 +-
+ meta-zephyr-core/conf/layer.conf              | 22 ++++---------------
+ .../zephyr-sdk/zephyr-sdk.inc                 |  8 +++----
+ .../zephyr-kernel/zephyr-kernel-common.inc    |  4 ----
+ .../zephyr-kernel/zephyr-kernel-src.bb        |  7 +++---
+ .../zephyr-kernel/zephyr-kernel-src.inc       |  1 +
+ .../zephyr-kernel/zephyr-kernel-test-all.bb   |  3 ++-
+ .../zephyr-kernel/zephyr-kernel-version.inc   |  3 +++
+ .../zephyr-kernel/zephyr-toolchain-zephyr.inc |  8 +++----
+ 14 files changed, 30 insertions(+), 53 deletions(-)
+ create mode 100644 meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-version.inc
 
-diff --git a/meta-zephyr-bsp/conf/layer.conf b/meta-zephyr-bsp/conf/layer.conf
-index 7a23a35..b304526 100644
---- a/meta-zephyr-bsp/conf/layer.conf
-+++ b/meta-zephyr-bsp/conf/layer.conf
-@@ -1,18 +1,9 @@
--# We have a conf and classes directory, add to BBPATH
--BBPATH .= ":${LAYERDIR}"
--
--# We have recipes-* directories, add to BBFILES
--BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
--	${LAYERDIR}/recipes-*/*/*.bbappend"
--
--BBFILE_COLLECTIONS += "zephyrbsp"
--BBFILE_PATTERN_zephyrbsp = "^${LAYERDIR}/"
--BBFILE_PRIORITY_zephyrbsp = "6"
-+LAYERNAME = "meta-zephyr-bsp"
- 
- # This should only be incremented on significant changes that will
- # cause compatibility issues with other layers
--LAYERVERSION_zephyrbsp = "1"
-+LAYERVERSION = "1"
- 
--LAYERDEPENDS_zephyrbsp = "zephyrcore core meta-python"
-+LAYERDEPENDS = "meta-zephyr-core oe-core meta-oe-python"
- 
--LAYERSERIES_COMPAT_zephyrbsp = "blacksail"
-+LAYERSERIES_COMPAT = "garburn"
-diff --git a/meta-zephyr-core/conf/layer.conf b/meta-zephyr-core/conf/layer.conf
-index 12de1b4..67ad155 100644
---- a/meta-zephyr-core/conf/layer.conf
-+++ b/meta-zephyr-core/conf/layer.conf
-@@ -1,21 +1,12 @@
--# We have a conf and classes directory, add to BBPATH
--BBPATH .= ":${LAYERDIR}"
--
--# We have recipes-* directories, add to BBFILES
--BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
--	${LAYERDIR}/recipes-*/*/*.bbappend"
--
--BBFILE_COLLECTIONS += "zephyrcore"
--BBFILE_PATTERN_zephyrcore = "^${LAYERDIR}/"
--BBFILE_PRIORITY_zephyrcore = "6"
-+LAYERNAME = "meta-zephyr-core"
- 
- # This should only be incremented on significant changes that will
- # cause compatibility issues with other layers
--LAYERVERSION_zephyrcore = "1"
-+LAYERVERSION = "1"
- 
--LAYERDEPENDS_zephyrcore = "core meta-python"
-+LAYERDEPENDS = "oe-core meta-oe-python"
- 
--LAYERSERIES_COMPAT_zephyrcore = "blacksail"
-+LAYERSERIES_COMPAT = "garburn"
- 
- PYTHON3_NATIVE_SITEPACKAGES_DIR = "${libdir_native}/${PYTHON3_DIR}/site-packages"
- 
+
+base-commit: 5f515c905cf3bb2c8b0d8d44c4eb92ef98a812ad
 -- 
 2.43.0
 
