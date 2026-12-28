@@ -1,71 +1,322 @@
-Received: from twmbx01.aspeedtech.com (twmbx01.aspeedtech.com [211.20.114.72])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25035.1798436074675346123
+Received: from cetc.com.cn (cetc.com.cn [220.181.39.39])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.26574.1798444849059600304
  for <yocto-patches@lists.yoctoproject.org>;
- Sun, 27 Dec 2026 21:34:37 -0800
+ Mon, 28 Dec 2026 00:00:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: aspeedtech.com, ip: 211.20.114.72, mailfrom: vince_chang@aspeedtech.com)
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 28 Dec
- 2026 13:34:30 +0800
-Received: from aspeed-fw02.aspeed.com (192.168.10.10) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 28 Dec 2026 13:34:30 +0800
-From: Vince Chang <vince_chang@aspeedtech.com>
-To: <yocto-patches@lists.yoctoproject.org>
-CC: <chee.yang.lee@intel.com>, <sandeep.gundlupet-raju@amd.com>,
-	<jamin_lin@aspeedtech.com>, <troy_lee@aspeedtech.com>
-Subject: [meta-zephyr][master][PATCH 4/4] zephyr-kernel: Drop unused IMAGE_NO_MANIFEST
-Date: Mon, 28 Dec 2026 13:34:28 +0800
-Message-ID: <20261228053429.2320163-5-vince_chang@aspeedtech.com>
+ dkim=none (message not signed); spf=pass (domain: cetc.com.cn, ip: 220.181.39.39, mailfrom: chenqi_hycx@cetc.com.cn)
+Received: from mail.cetc.com.cn (unknown [183.241.245.52])
+	by mtasvr (Coremail) with SMTP id _____wBXFHh3FjJrCfYAAA--.2012S3;
+	Mon, 28 Dec 2026 15:57:44 +0800 (CST)
+Received: from chenqi-Redmi.. (unknown [183.241.245.52])
+	by front01 (Coremail) with SMTP id C6CowABnOtwoFzJrUZgHAA--.19003S2;
+	Mon, 28 Dec 2026 16:00:41 +0800 (CST)
+From: chenqi_hycx@cetc.com.cn
+To: yocto-patches@lists.yoctoproject.org
+Cc: chen_q07@163.com
+Subject: [meta-selinux][PATCH] refpolicy-targeted: simplify unconfined implementation
+Date: Mon, 28 Dec 2026 16:00:40 +0800
+Message-ID: <20261228080040.2586659-1-chenqi_hycx@cetc.com.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228053429.2320163-1-vince_chang@aspeedtech.com>
-References: <20261228053429.2320163-1-vince_chang@aspeedtech.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Return-Path: vince_chang@aspeedtech.com
+X-CM-TRANSID: C6CowABnOtwoFzJrUZgHAA--.19003S2
+X-CM-SenderInfo: xfkh015lbk5un06fv33fof0zgofq/1tbiAQYPCmsxENcfkAACsS
+X-CM-DELIVERINFO: =?B?GpNyHqc9tbm9bwt5VqgwP2Pu2dSP9LtrOQxHOAXUJl/eWtrOBydmTZkAAV6p44o2Ir
+	PoOEkTYeE62+DeeO976bFwx8tzT2WyPoMjU5F0vpLoi1R7G6AXVr19s0CBvNPwPlHQCkWe
+	FRI1a2Za1xAesNYyzhL4fIr4bEfV1kGqKArcR6nl1I6ZvfuUQPrcvMXAlZRLkQ==
+X-Coremail-Antispam: 1Uk129KBj9fXoW3uF17ZFy3Ar1rCF1xCrWfJFc_yoW8Jr47Co
+	WxGr1293W7G343ur4UAr43Ga98Zwn0gr48JrWfJF48GFZ2qF15GF4DKwn8urWxKa4rZr4k
+	Jas3WayxW397J3Z5l-sFpf9Il3svdjkaLaAFLSUrUUUUUb8apTn2vfkv8UJUUUU8wcxFpf
+	9Il3svdxBIdaVrn5kqx4xG64xvF2IEw4CE5I8CrVC2j2Wlc2xSY4AK67AK6r4xYxn0WfAS
+	r-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUUb4kYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI
+	8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJ
+	M28CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2I
+	x0cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
+	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_
+	Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwI
+	xGrwAKzVCY07xG64k0F24lc2xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxC20s026xCa
+	FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
+	Wlx4CE17CEb7AF67AKxVWUXVWUAwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
+	cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
+	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIF
+	yTuYvjxU7lApUUUUU
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 28 Dec 2026 05:34:39 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5827
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Mon, 28 Dec 2026 08:00:55 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5828
 Content-Type: text/plain; charset="utf-8"
 
-oe-core no longer uses this variable since commit dfbaae97f7
-("oeqa/oetest.py: Remove").
+From: Chen Qi <chenqi_hycx@cetc.com.cn>
 
-AI-Generated: Claude Code, Claude Opus 5.6
-Signed-off-by: Vince Chang <vince_chang@aspeedtech.com>
+The original implementation used two patches:
+
+- 0001 was only there to make 0002 work;
+- 0002 added extra allow/transition rules and mapped root/__default__
+  to the unconfined_u seuser.
+
+refpolicy itself already provides everything needed to make
+unconfined_u/_r/_t work.  Among the extra rules in 0002, the only one
+not generated by existing macros is:
+
+  role_transition system_r unconfined_exec_t unconfined_r;
+
+which only affects execution of unconfined_exec_t files, and the only
+such file in refpolicy is vncserver.  system_r:unconfined_t is a valid
+context, so that rule is not needed either.
+
+What actually took effect was the seuser mapping.  Drop both patches
+and replace them with a single small patch that only sets:
+
+- seusers: map root and __default__ to unconfined_u
+- failsafe_context: use unconfined_r:unconfined_t:s0, as unconfined_u
+  does not have the sysadm_r role and the previous value would yield
+  an invalid context on the failsafe fallback path.
+
+Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
 ---
- .../recipes-kernel/zephyr-kernel/zephyr-kernel-common.inc     | 4 ----
- .../recipes-kernel/zephyr-kernel/zephyr-kernel-src.bb         | 1 -
- 2 files changed, 5 deletions(-)
+ .../refpolicy/refpolicy-targeted_git.bb       |  3 +-
+ ...e-unconfined_u-definition-to-unconfi.patch | 83 -------------------
+ ...cy-targeted-use-unconfined_u-seusers.patch | 40 +++++++++
+ ...ed-make-unconfined_u-the-default-sel.patch | 81 ------------------
+ 4 files changed, 41 insertions(+), 166 deletions(-)
+ delete mode 100644 recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-Revert-users-Move-unconfined_u-definition-to-unconfi.patch
+ create mode 100644 recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-use-unconfined_u-seusers.patch
+ delete mode 100644 recipes-security/refpolicy/refpolicy/0002-refpolicy-targeted-make-unconfined_u-the-default-sel.patch
 
-diff --git a/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-common.inc b/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-common.inc
-index eb8f224..b0c9939 100644
---- a/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-common.inc
-+++ b/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-common.inc
-@@ -3,10 +3,6 @@
- ZEPHYR_INHERIT_CLASSES += "zephyr cmake"
- inherit ${ZEPHYR_INHERIT_CLASSES}
+diff --git a/recipes-security/refpolicy/refpolicy-targeted_git.bb b/recipes-security/refpolicy/refpolicy-targeted_git.bb
+index b4bec46..eefb779 100644
+--- a/recipes-security/refpolicy/refpolicy-targeted_git.bb
++++ b/recipes-security/refpolicy/refpolicy-targeted_git.bb
+@@ -12,6 +12,5 @@ POLICY_TYPE = "mcs"
+ include refpolicy_${PV}.inc
  
--# There shouldn't be a manifest for zephyr kernels since there is no root
--# filesystem.
--IMAGE_NO_MANIFEST = "1"
+ SRC_URI += " \
+-        file://0001-refpolicy-targeted-Revert-users-Move-unconfined_u-definition-to-unconfi.patch \
+-        file://0002-refpolicy-targeted-make-unconfined_u-the-default-sel.patch \
++        file://0001-refpolicy-targeted-use-unconfined_u-seusers.patch \
+         "
+diff --git a/recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-Revert-users-Move-unconfined_u-definition-to-unconfi.patch b/recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-Revert-users-Move-unconfined_u-definition-to-unconfi.patch
+deleted file mode 100644
+index a87a7bc..0000000
+--- a/recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-Revert-users-Move-unconfined_u-definition-to-unconfi.patch
++++ /dev/null
+@@ -1,83 +0,0 @@
+-From 72c80020c69df0035a39fb1d6db8c75b2a4f7fa8 Mon Sep 17 00:00:00 2001
+-From: Yi Zhao <yi.zhao@windriver.com>
+-Date: Wed, 19 Feb 2025 21:35:02 +0800
+-Subject: [PATCH] Revert "users: Move unconfined_u definition to unconfined
+- module."
 -
- ZEPHYR_TOOLCHAIN_VARIANT ?= "cross-compile"
- require recipes-kernel/zephyr-kernel/zephyr-toolchain-${ZEPHYR_TOOLCHAIN_VARIANT}.inc
- 
-diff --git a/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-src.bb b/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-src.bb
-index bafa6e3..e02dbe5 100644
---- a/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-src.bb
-+++ b/meta-zephyr-core/recipes-kernel/zephyr-kernel/zephyr-kernel-src.bb
-@@ -2,7 +2,6 @@ include zephyr-kernel-src.inc
- 
- ZEPHYR_TEST_SRCDIR = "tests/legacy/kernel/"
- 
--IMAGE_NO_MANIFEST = "1"
- INHIBIT_DEFAULT_DEPS = True
- 
- do_configure[noexec] = True
+-This reverts commit ca3698d543c22dbc78c4c491133405754a9f8a3f.
+-
+-Fix build error for targeted policy.
+-
+-Upstream-Status: Inappropriate [embedded specific]
+-
+-Signed-off-by: Yi Zhao <yi.zhao@windriver.com>
+----
+- policy/modules/kernel/kernel.te     |  3 +++
+- policy/modules/system/unconfined.te | 14 --------------
+- policy/users                        |  7 +++++++
+- 3 files changed, 10 insertions(+), 14 deletions(-)
+-
+-diff --git a/policy/modules/kernel/kernel.te b/policy/modules/kernel/kernel.te
+-index 287b0098f..26978623b 100644
+---- a/policy/modules/kernel/kernel.te
+-+++ b/policy/modules/kernel/kernel.te
+-@@ -37,6 +37,9 @@ role sysadm_r;
+- role staff_r;
+- role user_r;
+- 
+-+# here until order dependence is fixed:
+-+role unconfined_r;
+-+
+- ifdef(`enable_mls',`
+- 	role secadm_r;
+- 	role auditadm_r;
+-diff --git a/policy/modules/system/unconfined.te b/policy/modules/system/unconfined.te
+-index 1c98f5e85..4ef723b85 100644
+---- a/policy/modules/system/unconfined.te
+-+++ b/policy/modules/system/unconfined.te
+-@@ -8,9 +8,6 @@ policy_module(unconfined)
+- # usage in this module of types created by these
+- # calls is not correct, however we dont currently
+- # have another method to add access to these types
+--
+--role unconfined_r;
+--
+- userdom_base_user_template(unconfined)
+- userdom_manage_home_role(unconfined_r, unconfined_t)
+- userdom_manage_tmp_role(unconfined_r, unconfined_t)
+-@@ -277,14 +274,3 @@ unconfined_domain_noaudit(unconfined_execmem_t)
+- optional_policy(`
+- 	unconfined_dbus_chat(unconfined_execmem_t)
+- ')
+--
+--########################################
+--#
+--# Unconfined seuser
+--#
+--
+--ifdef(`direct_sysadm_daemon',`
+--        gen_user(unconfined_u, unconfined, unconfined_r system_r, s0, s0 - mls_systemhigh, mcs_allcats)
+--',`
+--        gen_user(unconfined_u, unconfined, unconfined_r, s0, s0 - mls_systemhigh, mcs_allcats)
+--')
+-diff --git a/policy/users b/policy/users
+-index 25402afd8..ca203758c 100644
+---- a/policy/users
+-+++ b/policy/users
+-@@ -28,6 +28,13 @@ gen_user(user_u, user, user_r, s0, s0)
+- gen_user(staff_u, staff, staff_r sysadm_r ifdef(`enable_mls',`secadm_r auditadm_r'), s0, s0 - mls_systemhigh, mcs_allcats)
+- gen_user(sysadm_u, sysadm, sysadm_r, s0, s0 - mls_systemhigh, mcs_allcats)
+- 
+-+# Until order dependence is fixed for users:
+-+ifdef(`direct_sysadm_daemon',`
+-+        gen_user(unconfined_u, unconfined, unconfined_r system_r, s0, s0 - mls_systemhigh, mcs_allcats)
+-+',`
+-+        gen_user(unconfined_u, unconfined, unconfined_r, s0, s0 - mls_systemhigh, mcs_allcats)
+-+')
+-+
+- #
+- # The following users correspond to Unix identities.
+- # These identities are typically assigned as the user attribute
+--- 
+-2.34.1
+-
+diff --git a/recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-use-unconfined_u-seusers.patch b/recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-use-unconfined_u-seusers.patch
+new file mode 100644
+index 0000000..5a8ab38
+--- /dev/null
++++ b/recipes-security/refpolicy/refpolicy/0001-refpolicy-targeted-use-unconfined_u-seusers.patch
+@@ -0,0 +1,40 @@
++From 3f6d1b9e8c2a4b7f9d0e1a2b3c4d5e6f7a8b9c0d Mon Sep 17 00:00:00 2001
++From: Chen Qi <chenqi_hycx@cetc.com.cn>
++Date: Mon, 28 Dec 2026 14:30:00 +0800
++Subject: [PATCH] refpolicy-targeted: map root and default users to unconfined_u
++
++Make root and all other users log in as unconfined_u in the targeted
++policy, while keeping service domains confined.
++
++Also update failsafe_context to unconfined_r:unconfined_t:s0, because
++unconfined_u only has the unconfined_r role.  Otherwise the failsafe
++fallback would build an invalid unconfined_u:sysadm_r:sysadm_t:s0
++context and root could not log in via that path.
++
++Upstream-Status: Inappropriate [embedded specific]
++
++Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
++---
++ config/appconfig-mcs/failsafe_context | 2 +-
++ config/appconfig-mcs/seusers          | 4 ++--
++ 2 files changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/config/appconfig-mcs/failsafe_context b/config/appconfig-mcs/failsafe_context
++index 999abd9a3..a50bde775 100644
++--- a/config/appconfig-mcs/failsafe_context
+++++ b/config/appconfig-mcs/failsafe_context
++@@ -1 +1 @@
++-sysadm_r:sysadm_t:s0
+++unconfined_r:unconfined_t:s0
++diff --git a/config/appconfig-mcs/seusers b/config/appconfig-mcs/seusers
++index ce614b41b..c0903d98b 100644
++--- a/config/appconfig-mcs/seusers
+++++ b/config/appconfig-mcs/seusers
++@@ -1,2 +1,2 @@
++-root:root:s0-mcs_systemhigh
++-__default__:user_u:s0
+++root:unconfined_u:s0-mcs_systemhigh
+++__default__:unconfined_u:s0
++-- 
++2.43.0
++
+diff --git a/recipes-security/refpolicy/refpolicy/0002-refpolicy-targeted-make-unconfined_u-the-default-sel.patch b/recipes-security/refpolicy/refpolicy/0002-refpolicy-targeted-make-unconfined_u-the-default-sel.patch
+deleted file mode 100644
+index f5c75e7..0000000
+--- a/recipes-security/refpolicy/refpolicy/0002-refpolicy-targeted-make-unconfined_u-the-default-sel.patch
++++ /dev/null
+@@ -1,81 +0,0 @@
+-From 34f61ba8c90107644ab2be8cc5a4eb70f2b3c0da Mon Sep 17 00:00:00 2001
+-From: Xin Ouyang <Xin.Ouyang@windriver.com>
+-Date: Mon, 20 Apr 2020 11:50:03 +0800
+-Subject: [PATCH] refpolicy-targeted: make unconfined_u the default selinux
+- user
+-
+-For targeted policy type, we define unconfined_u as the default selinux
+-user for root and normal users, so users could login and run most
+-commands and services on unconfined domains.
+-
+-Upstream-Status: Inappropriate [embedded specific]
+-
+-Signed-off-by: Xin Ouyang <Xin.Ouyang@windriver.com>
+-Signed-off-by: Joe MacDonald <joe_macdonald@mentor.com>
+-Signed-off-by: Wenzong Fan <wenzong.fan@windriver.com>
+-Signed-off-by: Yi Zhao <yi.zhao@windriver.com>
+----
+- config/appconfig-mcs/failsafe_context | 2 +-
+- config/appconfig-mcs/seusers          | 4 ++--
+- policy/modules/system/unconfined.te   | 5 +++++
+- policy/users                          | 6 +++---
+- 4 files changed, 11 insertions(+), 6 deletions(-)
+-
+-diff --git a/config/appconfig-mcs/failsafe_context b/config/appconfig-mcs/failsafe_context
+-index 999abd9a3..a50bde775 100644
+---- a/config/appconfig-mcs/failsafe_context
+-+++ b/config/appconfig-mcs/failsafe_context
+-@@ -1 +1 @@
+--sysadm_r:sysadm_t:s0
+-+unconfined_r:unconfined_t:s0
+-diff --git a/config/appconfig-mcs/seusers b/config/appconfig-mcs/seusers
+-index ce614b41b..c0903d98b 100644
+---- a/config/appconfig-mcs/seusers
+-+++ b/config/appconfig-mcs/seusers
+-@@ -1,2 +1,2 @@
+--root:root:s0-mcs_systemhigh
+--__default__:user_u:s0
+-+root:unconfined_u:s0-mcs_systemhigh
+-+__default__:unconfined_u:s0
+-diff --git a/policy/modules/system/unconfined.te b/policy/modules/system/unconfined.te
+-index 4ef723b85..671d38664 100644
+---- a/policy/modules/system/unconfined.te
+-+++ b/policy/modules/system/unconfined.te
+-@@ -20,6 +20,11 @@ type unconfined_execmem_t alias ada_t;
+- type unconfined_execmem_exec_t alias ada_exec_t;
+- init_system_domain(unconfined_execmem_t, unconfined_execmem_exec_t)
+- role unconfined_r types unconfined_execmem_t;
+-+role unconfined_r types unconfined_t;
+-+role system_r types unconfined_t;
+-+role_transition system_r unconfined_exec_t unconfined_r;
+-+allow system_r unconfined_r;
+-+allow unconfined_r system_r;
+- 
+- ########################################
+- #
+-diff --git a/policy/users b/policy/users
+-index ca203758c..e737cd9cc 100644
+---- a/policy/users
+-+++ b/policy/users
+-@@ -15,7 +15,7 @@
+- # and a user process should never be assigned the system user
+- # identity.
+- #
+--gen_user(system_u,, system_r, s0, s0 - mls_systemhigh, mcs_allcats)
+-+gen_user(system_u,, system_r unconfined_r, s0, s0 - mls_systemhigh, mcs_allcats)
+- 
+- #
+- # user_u is a generic user identity for Linux users who have no
+-@@ -43,7 +43,7 @@ ifdef(`direct_sysadm_daemon',`
+- # not in the sysadm_r.
+- #
+- ifdef(`direct_sysadm_daemon',`
+--	gen_user(root, sysadm, sysadm_r staff_r ifdef(`enable_mls',`secadm_r auditadm_r') system_r, s0, s0 - mls_systemhigh, mcs_allcats)
+-+	gen_user(root, sysadm, unconfined_r sysadm_r staff_r ifdef(`enable_mls',`secadm_r auditadm_r') system_r, s0, s0 - mls_systemhigh, mcs_allcats)
+- ',`
+--	gen_user(root, sysadm, sysadm_r staff_r ifdef(`enable_mls',`secadm_r auditadm_r'), s0, s0 - mls_systemhigh, mcs_allcats)
+-+	gen_user(root, sysadm, unconfined_r sysadm_r staff_r ifdef(`enable_mls',`secadm_r auditadm_r'), s0, s0 - mls_systemhigh, mcs_allcats)
+- ')
+--- 
+-2.34.1
+-
 -- 
 2.43.0
 
