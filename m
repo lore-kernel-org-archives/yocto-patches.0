@@ -1,110 +1,84 @@
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1592.1798760540247932931
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1551.1798760546324964551
  for <yocto-patches@lists.yoctoproject.org>;
- Thu, 31 Dec 2026 15:42:20 -0800
+ Thu, 31 Dec 2026 15:42:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=r0CkAQUw;
- spf=pass (domain: gmail.com, ip: 209.85.160.177, mailfrom: twoerner@gmail.com)
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-56075a8ef5cso87363081cf.2
-        for <yocto-patches@lists.yoctoproject.org>; Thu, 31 Dec 2026 15:42:20 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=M3FeCn6j;
+ spf=pass (domain: gmail.com, ip: 209.85.160.181, mailfrom: twoerner@gmail.com)
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-560a49573dfso50876731cf.1
+        for <yocto-patches@lists.yoctoproject.org>; Thu, 31 Dec 2026 15:42:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798760539; x=1799365339; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AZL1HeKz4sJ1VJo85PaU1Fv37pH1m1R4vHNTr7O5Ad8=;
-        b=r0CkAQUwj3w3O1cGXZe4uJHiyrFv/XA4R7xBqRLAL0baiNheGzrKsrm5CeOgjyN0qY
-         pReFDsTbGpoVTuiqQSoejAUgtu+hyRElFIgKkSSOzGojAE3rC8+zqM5OUVrhXYUsEETC
-         Xc1un1GXF7GhtspesoQUv0cqzlVVVMPqrOUeF1//pQpoojleBhi4TbUPlWHZGcZaer9/
-         lrEvz2Tvz45HCol9IrPAobORTvp0xiuQ4rTNNEGzngGFfiera5mptWvjzJTfXjRqFqI3
-         YsJ5LtR0aKrhr1mfz4zmyyFQkziwZrFb0UG0kOP6UfisnSADRanPGtQXHODnIAzPOy/o
-         QW8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798760539; x=1799365339;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798760545; x=1799365345; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AZL1HeKz4sJ1VJo85PaU1Fv37pH1m1R4vHNTr7O5Ad8=;
-        b=mA6nl/CsM1O80zrHR98Djg0q2IBJxtxqC3r6+CV9sPNsLaea3WJCm47N4PavAEjosr
-         WO/ifPlP3dZMByTprZsxJ2wnkrikpxvCINYDUNAdzCibX0b3cI5DARlxI/dXsVzNNum1
-         hISz5lzAUjU9jyayS+E1CyFBmktyKehymaxgp5MvFsbwvaQcE7D1/r9vZRXXQ4gETCjO
-         aJcoHRxb2iU2S/tDJrlgm8b5DaVt4ORSNbltuC40X8GgWZWI9AIFePpbLKLQp2rtL5uR
-         so8CxQKqDrBte22wsWI7cU+c2Uj9Ymfc6fM/np+ft/DQ3DmNc5Nru/0BiSWl9DV0op5C
-         9ZRQ==
-X-Gm-Message-State: AB4q+uG6NOsyYrtK4jdtzmyTIh1V+rnwb1dZwFV/3fMj9V5vACgtomuu
-	iMmOG6Yu8973QknXWhoOjnbyo8SBB0QLl8tEX8J62ozur761F98E03pnitphdxE0
-X-Gm-Gg: AZFdTZcywlFY0x16pgV5G9Quf+BBDoYecwmAUm13rpQ+lt54hEUiD5l5fRS6IbofXfs
-	Q0Yae/nWX0J9QhYiyBkAhvu+RWiqpzLkGddGh19Scvk5hSAyhvnsAbfvdG7eeng3NiI5Bkg0ZEm
-	3hFeetlAIRRl+QhGbMX1M7NiaMtscJP5dpnAjEdoDeyqcHLn7VUZy1NAaiuibgAs13l6ENHmzJo
-	G0LRSapHwMmA2ufoqpgxFtij2+hRW6tUXLfn5C4HPgxH9b1iLHsorEImq6iXPhw5dHcD/mD8ydA
-	GG7yiF/SJPNzVlk8M2m0WdoQTCcHsgno2W2+/Xq23/8VighdLANH8XH+WgHNyOpWPntTsRXLzAY
-	Sd2sbmu99b60Nk9/PiQ9KYGWLhvIjbAFjfWkvO+LcnaRW0b1mOhhH8Dbkj9M/mLC8DRPmAEN7MS
-	BFA9vs5hYoLp1sVJxxCdYGI+nVE3ir0a9YSde7tG/wYaY6FR6C5vEH26kvFBFWZ0s6zUdWH/W4S
-	Ksgl5pNS4eiLi/0lVAnPPmeHcRdk90IVRBao4e4L0dA0VclKKMdPLQ/GqRCDN0IGDKLAx8U6TRW
-	pf3CddmzFJDWSe/QGTqpDcwUb98lc/l/kn1No3sjmbxprP3d9Tkb1T2ysA92wgll58V10H5l7rn
-	CkYX6aFvAxXgAFLh5ajPcq25JCcOYyq7x+kmNj+eoc7LtVF7BsrkR
-X-Received: by 2002:ac8:5dce:0:b0:560:2999:ed6b with SMTP id d75a77b69052e-5608f4eae22mr522689621cf.58.1798760539347;
-        Thu, 31 Dec 2026 15:42:19 -0800 (PST)
+        bh=ZI84PfGS6F0I4rky1hgPkv4xZDVfyzsnAeqaLqnOcgs=;
+        b=M3FeCn6jQ65eYbsfzSDZ0EDNiih536SaOTlkfDLoRj9fZBSjU+uz2fFJdUQjURuAJq
+         jCPy8r90D4vD7S6gABg9ddS3uHtiJKOgYVXKczeHEIZM683iZqJF7LYufY7lExcRmsxu
+         xElN+imWGpTtTjlkEL9IF4OQpX/jkaae+xqJy84mgjqGgtj5DZLUlxcr9jLXn/pdAnW9
+         S2BMoFhV98GnA6ZveZRr+ipxblxaz0ozlUQBDtNHvvVCHHS+OixxbWzJ3jBG2PejQbXx
+         MmlSJwUNz2mUyb+20fZg/pDvEAf+F/BfmNG52lnjoGmGobwyER24GlpV6o6RvZGQbNLT
+         pPfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798760545; x=1799365345;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ZI84PfGS6F0I4rky1hgPkv4xZDVfyzsnAeqaLqnOcgs=;
+        b=CB1CPNheocPaInRPupnTXErqS/nkd3irYND9mMt4qtYmgUKP1Kud+7FruGurQPbUso
+         NIXyR4iZmNWxvOhgk/QzSRrItmj3F5CG2suPQRliLu0801zqycSHP7ox6xZETdclfg1A
+         08E6yxeoGNRoYmab89aaaiPodkulu3VFiswadNCcezCCq7FjvZX24QYBflom+yYOUqAq
+         3Tsrb0PVk7+KnNXPlb15Ci7COh3GlB0jhiShBEbUsasWldamMI5UrpH9JM35fWr0JCko
+         x5UvBQABm1IRe0ujSvsQbmqI6jxsXD7CYEql50ZLT5/5Kmcsqb7AaisIv1D99aNRK4PP
+         cjaQ==
+X-Gm-Message-State: AB4q+uGNYswvozI9XKfFsoezFDoKBqZNNfSOpGxNGiTP9kzpgk//SMvE
+	u+Ln/UxJNze5x12XG/eIoHrFgbZ/DNZl1yvZ1ZkAHdOkJhhdNKiEheifHymMdi5i
+X-Gm-Gg: AZFdTZebOZEo3TIfQQK70XoMNV+fRnXq56XeubkFdWEeXgIl9sWvDB9ag3iASMyfWPP
+	X5KM7QY8By5QOODqgMpmqFfZrYmVx+XEKcW1ykPqZqn6ZFkvXazL7wRU5ibBWwjd/DB7YEIaUQI
+	VE6/lIu1fWhIdDRV0oscALD5C/QCthYT828PH7cPod0tnjLAEodhQFfVFvieNL+N9bTqp+Gxv7L
+	E2zieQAO/ZBZaiA4/JJQasVwOtdME63e+4PfSxixEkARzncmghDVIZObkz6KDXSpp38mVgnqmic
+	95MPbmhN3aQXKTS/ZuAR1fkw3+z0kN2zve6QnX75Q2fN4hjkljf+PZ55+6RcOhVN/rNs7nKxIoK
+	9TlUm0gEAleq3KKctOsfxytyl8vv9OSqliQSwldeCsdNBYP72Cw6PLLopMtefn6gqPAC80qFw1o
+	MxcPu3AfvAshwRIjVj4M5f6K3Lq5ztKZzi3ko+gfuotdc7SEXST6PdD2JqwC1E4T8pc/86HCr53
+	JQQ+V8BFT1DrVCobo5Ra2iZu+qzhwCZk6VwA+6vaO/P8p4z9urVvLnkg4fMfZLMtRUfrv1kT0JL
+	NSWO0NvEMN0qN1zdTAe0WGA2rDT+eyT54Z1uPWhHb3YpQ6dWK2nRpCyOh8buxNAl+gORCB5iw1H
+	dDF3PPhl0C+uD65wZoW6zLsG3CKhSK28oHAqGpisC8HzWAMc+MZpw
+X-Received: by 2002:a05:622a:14cc:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-5608f45f8ffmr534687281cf.27.1798760544598;
+        Thu, 31 Dec 2026 15:42:24 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621e9a9b39sm166312401cf.12.2026.12.31.15.42.16
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621e9a9b39sm166312401cf.12.2026.12.31.15.42.22
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 15:42:17 -0800 (PST)
+        Thu, 31 Dec 2026 15:42:23 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: [meta-rockchip][PATCH 0/2] radxa-zero-3e: BSP .scc description and RK356x fragments
-Date: Thu, 31 Dec 2026 18:42:10 -0500
-Message-ID: <20261231234212.1310644-1-twoerner@gmail.com>
+Subject: [meta-rockchip][PATCH 2/2] radxa-zero-3e: add a BSP .scc description
+Date: Thu, 31 Dec 2026 18:42:12 -0500
+Message-ID: <20261231234212.1310644-3-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
+In-Reply-To: <20261231234212.1310644-1-twoerner@gmail.com>
+References: <20261231234212.1310644-1-twoerner@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <yocto-patches.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 31 Dec 2026 23:42:27 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5875
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5877
 Content-Type: text/plain; charset="utf-8"
 
-The Radxa ZERO 3E is the first board with a BSP .scc description in the
-layer's kernel metadata: one for every kernel type, with board fragments
-that follow the device tree's own includes. Its SoC gets fragments first
-(a driver for every IP block of the RK3566/RK3568 common SoC device
-tree), so that later RK356x boards only add what sits around the SoC.
-The SoC and board fragments were drafted with scripts/dt2kconfig.py,
-then completed by hand. The BSP .scc description is used only when
-RK_KERNEL_KMETA is set.
+The hardware follows the board's device tree: one fragment for what the
+ZERO 3E and 3W share and one for the 3E's Ethernet PHY (on top of the
+Rockchip and RK356x fragments). Both were drafted with
+scripts/dt2kconfig.py and completed by hand. One BSP .scc description
+covers every kernel type and is used only when RK_KERNEL_KMETA is set.
+doc/kernel-kmeta/radxa-zero-3e.txt (generated by scripts/cfgattrib.py)
+shows what the board gains and loses with it.
+doc/kernel-kmeta/radxa-zero-3e-boot.txt records booting the board both
+ways.
 
-Checked on the ZERO 3E with linux-yocto 7.2.15:
- - with RK_KERNEL_KMETA unset, its configuration is unchanged
- - with it set, the configuration audit is clean for every kernel type,
-   every hardware option the fragments request takes effect under each,
-   and every enabled device tree node has its driver
- - the configuration of each kernel type is identical to the one from a
-   BSP .scc description written for that type alone
- - the kernel compiles for every type, and core-image-base builds both
-   with the standard type and with a kernel type defined in a distro
-   layer (on linux-yocto-upstream)
-
-Booted with the standard type and compared with an image built from the
-same layer revisions with RK_KERNEL_KMETA unset
-(doc/kernel-kmeta/radxa-zero-3e-boot.txt):
- - every device the defconfig path binds is bound, and the HDMI sound
-   card (which the defconfig path leaves unbound) registers
- - Ethernet, the USB 3 host, the GPU, the video codecs, cpufreq,
-   thermal, the RTC, the LED, and KVM work on both
- - the kernel holds about 5 MB less memory, mostly by loading fewer
-   modules
- - the image is 110 MiB smaller with every module installed (756 MiB
-   against 866 MiB, mostly in modules), and so quicker to write to a
-   card
- - the kernel reaches init 0.3 s later, because the standard type builds
-   RAID6 in and benchmarks it at every boot; without that it would be
-   0.3 s earlier
- - KASLR, transparent hugepages, and the display console are off, as the
-   kernel type leaves them
-
-Trevor Woerner (2):
-  kernel: add kmeta fragments for the RK356x
-  radxa-zero-3e: add a BSP .scc description
-
+AI-Generated: codex/claude-opus 5.5 (xhigh)
+Signed-off-by: Trevor Woerner <twoerner@gmail.com>
+---
  conf/machine/radxa-zero-3e.conf               |   4 +
  doc/kernel-kmeta/README                       |   5 +
  doc/kernel-kmeta/radxa-zero-3e-boot.txt       | 104 +++
@@ -114,9 +88,7 @@ Trevor Woerner (2):
  .../bsp/rockchip/radxa-zero-3e-kmeta.scc      |  10 +
  .../bsp/rockchip/radxa-zero-3e.cfg            |   2 +
  .../bsp/rockchip/radxa-zero-3e.scc            |   7 +
- .../rockchip-kmeta/bsp/rockchip/rk356x.cfg    |  82 ++
- .../rockchip-kmeta/bsp/rockchip/rk356x.scc    |   7 +
- 11 files changed, 1020 insertions(+)
+ 9 files changed, 931 insertions(+)
  create mode 100644 doc/kernel-kmeta/radxa-zero-3e-boot.txt
  create mode 100644 doc/kernel-kmeta/radxa-zero-3e.txt
  create mode 100644 recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.cfg
@@ -124,9 +96,996 @@ Trevor Woerner (2):
  create mode 100644 recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e-kmeta.scc
  create mode 100644 recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.cfg
  create mode 100644 recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.scc
- create mode 100644 recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/rk356x.cfg
- create mode 100644 recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/rk356x.scc
 
+diff --git a/conf/machine/radxa-zero-3e.conf b/conf/machine/radxa-zero-3e.conf
+index 37792cbf36a5..3ec074eacfc5 100644
+--- a/conf/machine/radxa-zero-3e.conf
++++ b/conf/machine/radxa-zero-3e.conf
+@@ -5,3 +5,7 @@
+ 
+ require conf/machine/include/radxa-zero-3.inc
+ KERNEL_DEVICETREE = "rockchip/rk3566-radxa-zero-3e.dtb"
++
++# with RK_KERNEL_KMETA set, the kernel configuration comes from the
++# selected kernel type and bsp/rockchip/radxa-zero-3e-kmeta.scc
++require ${RK_KERNEL_KMETA_INC}
+diff --git a/doc/kernel-kmeta/README b/doc/kernel-kmeta/README
+index 8374b4570e0f..395451fff953 100644
+--- a/doc/kernel-kmeta/README
++++ b/doc/kernel-kmeta/README
+@@ -22,3 +22,8 @@ where B and STAGING_KERNEL_DIR are linux-yocto's variables in each build.
+ The reports here come from a reference configuration: nodistro with its
+ default features, and no layers beyond openembedded-core, meta-arm and
+ meta-rockchip.
++
++A <machine>-boot.txt file records booting the machine with each
++configuration: what binds, memory, and boot time. It is measured on the
++board rather than generated, and states the kernel and images it
++describes.
+diff --git a/doc/kernel-kmeta/radxa-zero-3e-boot.txt b/doc/kernel-kmeta/radxa-zero-3e-boot.txt
+new file mode 100644
+index 000000000000..904e9efc2b23
+--- /dev/null
++++ b/doc/kernel-kmeta/radxa-zero-3e-boot.txt
+@@ -0,0 +1,104 @@
++radxa-zero-3e: a boot with and without RK_KERNEL_KMETA
++======================================================
++
++Linux 7.2.15
++linux-yocto v7.2/standard/base 97931231e7da, yocto-kernel-cache b20ac757b7bc
++
++A: RK_KERNEL_KMETA unset: the arm64 defconfig without other vendors' platforms
++B: RK_KERNEL_KMETA = True, standard kernel type
++
++Measured on the board, not generated. Both images are core-image-base
++with systemd, every kernel module (kernel-modules), and the layer's RAUC
++and overlay demos, built from the same layer revisions, A without the
++kmeta series. Each was written to the same SD card and measured on its
++first boot, with no display or USB device attached: A eighteen minutes
++after boot, B one minute after.
++
++What binds
++----------
++
++Every device that A binds, B binds too. B also binds the HDMI sound
++card, which A leaves deferred ("asoc-simple-card: parse error") because
++it lacks DRM_DW_HDMI_I2S_AUDIO. The devices without a driver are the same
++in both: system controllers, QoS registers, the L3 cache and the
++architected timer, which other drivers use directly.
++
++The same on both: Ethernet (RTL8211F, 1 Gbps full duplex), the USB 3
++host controller, the Mali-G52 GPU, the display controller and HDMI, the
++RGA and both Hantro codecs, cpufreq-dt with schedutil from 408 MHz to
++1.416 GHz, the CPU and GPU thermal zones, the RK817 RTC, the heartbeat
++LED, and KVM.
++
++Memory
++------
++
++/proc/meminfo after dropping caches, with the free-page reserve and the
++free pages held on per-CPU lists (from /proc/zoneinfo), in kB:
++
++                           A          B        B-A
++  MemTotal           4016192    4017032       +840
++  MemFree            3848164    3886204     +38040
++  MemAvailable       3803940    3896616     +92676
++  Slab                 40092      39448       -644
++  KernelStack           2448       2640       +192
++  VmallocUsed          12532       9152      -3380
++  Percpu                1712       1504       -208
++  vm.min_free_kbytes   45056       8014
++  per-CPU free lists   37676      10456     -27220
++
++Modules loaded: A 74 (6104 KiB), B 53 (2876 KiB).
++Kernel image, from the boot's "Memory:" line, in K:
++
++                code  rwdata  rodata   bss  init
++  A            17984    2702    7200   632  3072
++  B            17536    2554    4756   552  2752
++
++B also reserves 2 MiB for KFENCE, which the standard kernel type enables.
++
++By its own counters (MemTotal, Slab, KernelStack, VmallocUsed and
++Percpu) the kernel holds about 5 MB less in B: a smaller image, partly
++offset by the KFENCE pool; fewer modules, since A loads the Wi-Fi stack
++and display encoders that this board lacks and builds as modules some
++drivers that B builds in; and smaller slab and per-CPU areas. Memory
++that no meminfo field covers, less the per-CPU free lists, is a further
++4 MB lower in B.
++
++Most of B's larger MemFree is not memory the kernel uses, though. A
++enables transparent hugepages, which raise vm.min_free_kbytes, and the
++per-CPU free lists are sized from the watermarks that follow it. Pages
++on those lists are free but not counted in MemFree, and they make up
++27 MB of the 38 MB difference. MemAvailable also subtracts A's larger
++reserve, so it differs by more still.
++
++Boot time
++---------
++
++Kernel to /sbin/init: A 1.09 s, B 1.38 s.
++
++B spends 0.61 s of that benchmarking RAID6 algorithms: the standard
++kernel type builds in MD RAID456 and btrfs, and with them RAID6_PQ, whose
++benchmark runs at boot. Without it B would reach init about 0.3 s before
++A. Userspace takes about the same time on both (31.7 s and 29.8 s); on a
++first boot it is dominated by creating partitions and growing the root
++filesystem.
++
++Image size
++----------
++
++core-image-base wic: A 907714560 bytes, B 792404992 bytes, 110 MiB (13%)
++smaller. The root partition is sized from its contents, about 1.7 times
++their disk usage with the default overhead factors, so B carries about
++65 MiB less. Most of that is kernel modules: A installs about 1050 module
++files taking 62.7 MiB, B 357 taking 13.2 MiB. The fitImage is 1.2 MiB
++smaller, and U-Boot loads it in 0.93 s instead of 1.04 s. The smaller
++image is also quicker to write to a card: by the 110 MiB with dd, and by
++the 65 MiB of contents with bmaptool, which writes only the blocks in
++use.
++
++Other differences visible at runtime
++------------------------------------
++
++  KASLR, and with it kernel page table isolation: on in A, off in B.
++  Transparent hugepages: on in A, off in B.
++  A console on the display: in A, not in B. With no DRM client running,
++  B's HDMI connector reads "unknown" until something probes it.
+diff --git a/doc/kernel-kmeta/radxa-zero-3e.txt b/doc/kernel-kmeta/radxa-zero-3e.txt
+new file mode 100644
+index 000000000000..773cb398f88f
+--- /dev/null
++++ b/doc/kernel-kmeta/radxa-zero-3e.txt
+@@ -0,0 +1,783 @@
++radxa-zero-3e: linux-yocto configuration without and with RK_KERNEL_KMETA
++=========================================================================
++
++Linux 7.2.15
++linux-yocto v7.2/standard/base 97931231e7da, yocto-kernel-cache b20ac757b7bc,
++openembedded-core 2351ed5c6d4c; nodistro defaults, no layers beyond meta-arm
++
++A: RK_KERNEL_KMETA unset: the arm64 defconfig without other vendors' platforms
++B: RK_KERNEL_KMETA = True, standard kernel type
++
++    built-in  modules
++A       2042      925
++B       1530      374
++
++1693 options differ. The 347 without a prompt are selected by others and not
++listed.
++
++In A, not in B (1075), by the fragment that set it in A:
++
++  defconfig (778)
++    arch/arm64: NUMA RANDOMIZE_BASE XEN
++    block: BLK_INLINE_ENCRYPTION
++    crypto: CRYPTO_CHACHA20=m CRYPTO_SHA3=m CRYPTO_SM3=m CRYPTO_USER
++    drivers/acpi: ACPI ACPI_HOTPLUG_MEMORY
++    drivers/acpi/apei: ACPI_APEI ACPI_APEI_EINJ ACPI_APEI_GHES
++      ACPI_APEI_MEMORY_FAILURE
++    drivers/acpi/numa: ACPI_HMAT
++    drivers/ata: AHCI_CEVA PATA_OF_PLATFORM PATA_PLATFORM SATA_AHCI SATA_SIL24
++    drivers/base/firmware_loader: FW_LOADER_USER_HELPER
++    drivers/block: VIRTIO_BLK
++    drivers/bluetooth: BT_HCIBTUSB=m BT_HCIBTUSB_MTK BT_HCIUART=m
++      BT_HCIUART_BCM BT_HCIUART_LL BT_HCIUART_MRVL BT_HCIUART_QCA BT_MRVL=m
++      BT_MRVL_SDIO=m BT_NXPUART=m
++    drivers/bus/mhi/host: MHI_BUS_PCI_GENERIC=m
++    drivers/char: VIRTIO_CONSOLE
++    drivers/char/hw_random: HW_RANDOM_HISI_TRNG=m HW_RANDOM_VIRTIO
++    drivers/char/tpm: TCG_TIS=m TCG_TIS_I2C_CR50=m TCG_TIS_I2C_INFINEON
++      TCG_TIS_SPI=m TCG_TIS_SPI_CR50 TCG_TPM
++    drivers/clk: COMMON_CLK_BD718XX=m COMMON_CLK_CS2000_CP COMMON_CLK_PWM
++      COMMON_CLK_RS9_PCIE COMMON_CLK_S2MPS11 COMMON_CLK_SCPI COMMON_CLK_VC3
++      COMMON_CLK_VC5
++    drivers/clk/xilinx: COMMON_CLK_XLNX_CLKWZRD=m XILINX_VCU=m
++    drivers/counter: COUNTER=m
++    drivers/cpufreq: ACPI_CPPC_CPUFREQ=m ARM_SCMI_CPUFREQ ARM_SCPI_CPUFREQ
++      CPU_FREQ_GOV_CONSERVATIVE=m CPU_FREQ_GOV_ONDEMAND
++      CPU_FREQ_GOV_POWERSAVE=m CPU_FREQ_GOV_USERSPACE
++    drivers/crypto: CRYPTO_DEV_CCREE=m
++    drivers/crypto/hisilicon: CRYPTO_DEV_HISI_HPRE=m CRYPTO_DEV_HISI_SEC2=m
++      CRYPTO_DEV_HISI_ZIP=m
++    drivers/dma: FSL_EDMA MV_XOR_V2 XILINX_DMA=m XILINX_ZYNQMP_DMA=m
++      XILINX_ZYNQMP_DPDMA=m
++    drivers/dma-buf: DMABUF_HEAPS
++    drivers/dma-buf/heaps: DMABUF_HEAPS_CMA=m DMABUF_HEAPS_SYSTEM=m
++    drivers/dma/dw-edma: DW_EDMA=m
++    drivers/dma/qcom: QCOM_HIDMA QCOM_HIDMA_MGMT
++    drivers/edac: EDAC EDAC_GHES
++    drivers/extcon: EXTCON_PTN5150=m EXTCON_USBC_CROS_EC EXTCON_USB_GPIO
++    drivers/firmware: ARM_SCPI_PROTOCOL
++    drivers/firmware/efi: EFI_CAPSULE_LOADER
++    drivers/firmware/google: GOOGLE_CBMEM=m GOOGLE_COREBOOT_TABLE=m
++      GOOGLE_FIRMWARE
++    drivers/fpga: ALTERA_FREEZE_BRIDGE=m FPGA FPGA_BRIDGE=m
++      FPGA_MGR_ALTERA_CVP=m FPGA_REGION=m OF_FPGA_REGION=m
++      XILINX_PR_DECOUPLER=m
++    drivers/gnss: GNSS=m GNSS_MTK_SERIAL=m
++    drivers/gpio: GPIO_ADP5585=m GPIO_AGGREGATOR=m GPIO_ALTERA=m
++      GPIO_BD9571MWV=m GPIO_CADENCE=m GPIO_DWAPB GPIO_MAX732X GPIO_MAX77620
++      GPIO_MB86S7X GPIO_PCA953X GPIO_PCA953X_IRQ GPIO_PCF857X=m GPIO_PL061
++      GPIO_SYSCON GPIO_TPIC2810=m GPIO_WCD934X=m GPIO_XGENE GPIO_XILINX=m
++    drivers/gpu/drm/arm: DRM_HDLCD=m DRM_MALI_DISPLAY=m
++    drivers/gpu/drm/arm/display: DRM_KOMEDA=m
++    drivers/gpu/drm/bridge: DRM_I2C_NXP_TDA998X=m DRM_ITE_IT6263=m
++      DRM_ITE_IT66121=m DRM_LONTIUM_LT8713SX=m DRM_LONTIUM_LT8912B=m
++      DRM_LONTIUM_LT9611=m DRM_LONTIUM_LT9611UXC=m DRM_NWL_MIPI_DSI=m
++      DRM_PARADE_PS8640=m DRM_SII902X=m DRM_SIMPLE_BRIDGE=m
++      DRM_THINE_THC63LVD1024=m DRM_TI_SN65DSI83=m DRM_TI_SN65DSI86=m
++      DRM_TI_TFP410=m DRM_TOSHIBA_TC358767=m DRM_TOSHIBA_TC358768=m
++    drivers/gpu/drm/bridge/adv7511: DRM_I2C_ADV7511=m DRM_I2C_ADV7511_AUDIO
++    drivers/gpu/drm/bridge/analogix: DRM_ANALOGIX_ANX7625=m
++    drivers/gpu/drm/bridge/cadence: DRM_CDNS_DSI=m DRM_CDNS_MHDP8546=m
++    drivers/gpu/drm/bridge/synopsys: DRM_DW_HDMI_AHB_AUDIO=m DRM_DW_HDMI_QP_CEC
++    drivers/gpu/drm/etnaviv: DRM_ETNAVIV=m
++    drivers/gpu/drm/hisilicon/hibmc: DRM_HISI_HIBMC=m
++    drivers/gpu/drm/hisilicon/kirin: DRM_HISI_KIRIN=m
++    drivers/gpu/drm/imagination: DRM_POWERVR=m
++    drivers/gpu/drm/lima: DRM_LIMA=m
++    drivers/gpu/drm/nouveau: DRM_NOUVEAU=m
++    drivers/gpu/drm/panel: DRM_PANEL_BOE_TV101WUM_NL6=m DRM_PANEL_EDP=m
++      DRM_PANEL_HIMAX_HX8279=m DRM_PANEL_HIMAX_HX83112A=m
++      DRM_PANEL_HIMAX_HX83112B=m DRM_PANEL_ILITEK_ILI9882T=m
++      DRM_PANEL_KHADAS_TS050=m DRM_PANEL_LVDS=m DRM_PANEL_MANTIX_MLAF057WE51=m
++      DRM_PANEL_NOVATEK_NT36672A=m DRM_PANEL_NOVATEK_NT36672E=m
++      DRM_PANEL_NOVATEK_NT37801=m DRM_PANEL_RAYDIUM_RM67191=m
++      DRM_PANEL_RAYDIUM_RM692E5=m DRM_PANEL_SAMSUNG_ATNA33XC20=m
++      DRM_PANEL_SIMPLE=m DRM_PANEL_SITRONIX_ST7703=m
++      DRM_PANEL_STARTEK_KD070FHFID015=m DRM_PANEL_SUMMIT=m
++      DRM_PANEL_TRULY_NT35597_WQXGA=m DRM_PANEL_VISIONOX_VTDR6130=m
++    drivers/gpu/drm/panthor: DRM_PANTHOR=m
++    drivers/gpu/drm/pl111: DRM_PL111=m
++    drivers/gpu/drm/rockchip: ROCKCHIP_ANALOGIX_DP ROCKCHIP_CDN_DP
++      ROCKCHIP_DW_DP ROCKCHIP_DW_HDMI_QP ROCKCHIP_INNO_HDMI ROCKCHIP_LVDS
++    drivers/gpu/drm/tidss: DRM_TIDSS=m
++    drivers/greybus: GREYBUS=m GREYBUS_BEAGLEPLAY=m
++    drivers/hid: HID_MULTITOUCH=m
++    drivers/hid/i2c-hid: I2C_HID_ACPI=m I2C_HID_OF=m I2C_HID_OF_ELAN=m
++    drivers/hte: HTE
++    drivers/hwmon: SENSORS_AMC6821=m SENSORS_ARM_SCMI SENSORS_ARM_SCPI
++      SENSORS_GPIO_FAN=m SENSORS_INA2XX=m SENSORS_INA3221=m SENSORS_JC42=m
++      SENSORS_LM75=m SENSORS_LM90=m SENSORS_PWM_FAN=m SENSORS_TMP102=m
++    drivers/hwspinlock: HWSPINLOCK
++    drivers/hwtracing/coresight: CORESIGHT=m CORESIGHT_CATU=m
++      CORESIGHT_CPU_DEBUG=m CORESIGHT_CTI=m CORESIGHT_LINK_AND_SINK_TMC=m
++      CORESIGHT_SINK_ETBV10=m CORESIGHT_SINK_TPIU=m CORESIGHT_STM=m
++    drivers/i2c/busses: I2C_CADENCE=m I2C_CROS_EC_TUNNEL I2C_DESIGNWARE_CORE
++      I2C_GPIO=m I2C_XILINX=m
++    drivers/i2c/muxes: I2C_MUX_PCA954x I2C_MUX_PINCTRL=m
++    drivers/iio/adc: MAX9611=m MEDIATEK_MT6359_AUXADC=m QCOM_SPMI_ADC5=m
++      QCOM_SPMI_VADC=m TI_ADS1015=m XILINX_XADC=m
++    drivers/iio/common/cros_ec_sensors: IIO_CROS_EC_SENSORS=m
++      IIO_CROS_EC_SENSORS_CORE=m
++    drivers/iio/imu/st_lsm6dsx: IIO_ST_LSM6DSX=m
++    drivers/iio/light: IIO_CROS_EC_LIGHT_PROX=m SENSORS_ISL29018=m VCNL4000=m
++    drivers/iio/magnetometer: IIO_ST_MAGN_3AXIS=m
++    drivers/iio/pressure: IIO_CROS_EC_BARO=m MPL3115=m
++    drivers/input/keyboard: KEYBOARD_ADC=m KEYBOARD_CROS_EC KEYBOARD_GPIO
++      KEYBOARD_GPIO_POLLED=m KEYBOARD_MTK_PMIC=m
++    drivers/input/misc: INPUT_AW86927=m INPUT_DA9063_ONKEY=m INPUT_PWM_BEEPER=m
++      INPUT_PWM_VIBRA=m INPUT_TPS65219_PWRBUTTON=m INPUT_TPS6594_PWRBUTTON=m
++    drivers/input/mouse: MOUSE_ELAN_I2C=m
++    drivers/input/serio: SERIO_AMBAKMI
++    drivers/input/touchscreen: INPUT_TOUCHSCREEN TOUCHSCREEN_ATMEL_MXT=m
++      TOUCHSCREEN_EDT_FT5X06=m TOUCHSCREEN_ELAN=m TOUCHSCREEN_GOODIX=m
++      TOUCHSCREEN_GOODIX_BERLIN_SPI=m TOUCHSCREEN_HIMAX_HX83112B=m
++      TOUCHSCREEN_ILI210X=m
++    drivers/interconnect: INTERCONNECT
++    drivers/iommu/arm: ARM_SMMU ARM_SMMU_V3
++    drivers/irqchip: XILINX_INTC
++    drivers/leds: LEDS_LM3692X=m LEDS_PCA9532=m LEDS_PWM LEDS_SYSCON
++    drivers/leds/rgb: LEDS_QCOM_LPG=m
++    drivers/leds/trigger: LEDS_TRIGGER_CPU LEDS_TRIGGER_DISK LEDS_TRIGGER_PANIC
++    drivers/mailbox: ARM_MHU PLATFORM_MHU
++    drivers/media: MEDIA_ANALOG_TV_SUPPORT MEDIA_DIGITAL_TV_SUPPORT
++      MEDIA_SDR_SUPPORT
++    drivers/media/cec: MEDIA_CEC_SUPPORT
++    drivers/media/i2c: VIDEO_IMX219=m VIDEO_IMX412=m VIDEO_OV5640=m
++      VIDEO_OV5645=m VIDEO_S5KJN1=m
++    drivers/media/platform: SDR_PLATFORM_DRIVERS
++    drivers/media/platform/cadence: VIDEO_CADENCE_CSI2RX=m
++    drivers/media/platform/synopsys/hdmirx: VIDEO_SYNOPSYS_HDMIRX=m VIDEO_SYNOP
++      SYS_HDMIRX_LOAD_DEFAULT_EDID
++    drivers/media/rc: IR_GPIO_CIR=m RC_CORE=m RC_DECODERS RC_DEVICES
++    drivers/media/usb/uvc: USB_VIDEO_CLASS=m
++    drivers/mfd: MFD_ADP5585=m MFD_AXP20X_I2C MFD_BD9571MWV MFD_DA9062=m
++      MFD_HI6421_PMIC MFD_KHADAS_MCU=m MFD_MAX77620 MFD_MAX77759=m MFD_MT6360
++      MFD_MT6397 MFD_QCOM_PM8008=m MFD_RK8XX_SPI MFD_ROHM_BD718XX MFD_SEC_I2C
++      MFD_TI_LP873X=m MFD_TPS65219 MFD_TPS6594_I2C=m MFD_WCD934X=m
++    drivers/misc: PCI_ENDPOINT_TEST=m SRAM XILINX_SDFEC=m
++    drivers/misc/eeprom: EEPROM_AT24=m EEPROM_AT25=m
++    drivers/misc/rp1: MISC_RP1=m
++    drivers/misc/uacce: UACCE=m
++    drivers/mmc/host: MMC_ARMMMCI MMC_DW_EXYNOS MMC_DW_HI3798CV200 MMC_DW_K3
++      MMC_MTK MMC_SDHCI_ACPI MMC_SDHCI_CADENCE MMC_SDHCI_F_SDH30
++      MMC_SDHCI_OF_ARASAN MMC_SDHCI_XENON MMC_SPI
++    drivers/mtd: MTD MTD_BLOCK
++    drivers/mtd/chips: MTD_CFI MTD_CFI_ADV_OPTIONS MTD_CFI_AMDSTD
++      MTD_CFI_INTELEXT MTD_CFI_STAA
++    drivers/mtd/devices: MTD_DATAFLASH MTD_SST25L
++    drivers/mtd/hyperbus: MTD_HYPERBUS=m
++    drivers/mtd/maps: MTD_PHYSMAP MTD_PHYSMAP_OF
++    drivers/mtd/nand/raw: MTD_NAND_DENALI_DT MTD_RAW_NAND
++    drivers/mtd/nand/raw/brcmnand: MTD_NAND_BRCMNAND=m
++    drivers/mtd/nand/spi: MTD_SPI_NAND=m
++    drivers/mtd/spi-nor: MTD_SPI_NOR
++    drivers/mtd/ubi: MTD_UBI=m
++    drivers/mux: MUX_GPIO=m MUX_MMIO
++    drivers/net: MHI_NET=m VIRTIO_NET
++    drivers/net/can: CAN_FLEXCAN=m CAN_XILINXCAN=m
++    drivers/net/can/m_can: CAN_M_CAN=m CAN_M_CAN_PLATFORM=m
++    drivers/net/can/spi/mcp251xfd: CAN_MCP251XFD=m
++    drivers/net/dsa: NET_DSA_BCM_SF2=m
++    drivers/net/ethernet/amazon: ENA_ETHERNET=m
++    drivers/net/ethernet/amd: AMD_XGBE=m
++    drivers/net/ethernet/atheros: ATL1C=m
++    drivers/net/ethernet/broadcom: BCMGENET=m BNX2X=m SYSTEMPORT=m
++    drivers/net/ethernet/cadence: MACB=m
++    drivers/net/ethernet/cavium: THUNDER_NIC_PF=m
++    drivers/net/ethernet/hisilicon: HIX5HD2_GMAC=m HNS3=m HNS_DSAF=m HNS_ENET=m
++    drivers/net/ethernet/intel: E1000=m E1000E=m IGB=m IGBVF=m
++    drivers/net/ethernet/marvell: SKY2=m
++    drivers/net/ethernet/mellanox/mlx4: MLX4_EN=m
++    drivers/net/ethernet/mellanox/mlx5/core: MLX5_CORE=m MLX5_CORE_EN
++    drivers/net/ethernet/qualcomm: QCOM_EMAC=m
++    drivers/net/ethernet/qualcomm/rmnet: RMNET=m
++    drivers/net/ethernet/realtek: R8169=m
++    drivers/net/ethernet/smsc: SMC91X=m SMSC911X=m
++    drivers/net/ethernet/xilinx: XILINX_AXI_EMAC=m
++    drivers/net/mdio: MDIO_BUS_MUX_MMIOREG=m MDIO_BUS_MUX_MULTIPLEXER=m
++    drivers/net/phy: BCM54140_PHY=m DP83822_PHY=m DP83867_PHY=m DP83869_PHY=m
++      DP83TD510_PHY=m DP83TG720_PHY=m MARVELL_10G_PHY=m MARVELL_88Q2XXX_PHY=m
++      MARVELL_PHY=m MICREL_PHY=m MICROSEMI_PHY=m ROCKCHIP_PHY=m VITESSE_PHY=m
++      XILINX_GMII2RGMII=m
++    drivers/net/phy/aquantia: AQUANTIA_PHY=m
++    drivers/net/phy/qcom: AT803X_PHY=m QCA808X_PHY=m
++    drivers/net/usb: USB_LAN78XX=m USB_NET_PLUSB=m USB_NET_SR9800=m
++    drivers/net/wireless/ath/ath10k: ATH10K=m ATH10K_PCI=m ATH10K_SDIO=m
++    drivers/net/wireless/ath/ath11k: ATH11K=m ATH11K_AHB=m ATH11K_PCI=m
++    drivers/net/wireless/ath/ath12k: ATH12K=m
++    drivers/net/wireless/ath/wcn36xx: WCN36XX=m
++    drivers/net/wireless/broadcom/brcm80211/brcmfmac: BRCMFMAC=m
++    drivers/net/wireless/intel/iwlwifi: IWLDVM=m IWLMVM=m IWLWIFI=m
++    drivers/net/wireless/marvell/mwifiex: MWIFIEX=m MWIFIEX_PCIE=m
++      MWIFIEX_SDIO=m MWIFIEX_USB=m
++    drivers/net/wireless/mediatek/mt76/mt7921: MT7921E=m
++    drivers/net/wireless/rsi: RSI_91X=m
++    drivers/net/wireless/ti/wl18xx: WL18XX=m
++    drivers/net/wireless/ti/wlcore: WLCORE_SDIO=m
++    drivers/net/wwan: MHI_WWAN_CTRL=m MHI_WWAN_MBIM=m WWAN=m
++    drivers/nfc/nxp-nci: NFC_NXP_NCI=m NFC_NXP_NCI_I2C=m
++    drivers/nfc/s3fwrn5: NFC_S3FWRN5_I2C=m
++    drivers/nvme/host: BLK_DEV_NVME=m
++    drivers/nvmem: NVMEM_RMEM=m NVMEM_ROCKCHIP_EFUSE NVMEM_SPMI_SDAM=m
++    drivers/nvmem/layouts: NVMEM_LAYOUT_SL28_VPD=m
++    drivers/of: OF_OVERLAY
++    drivers/pci: PCI_IOV PCI_PASID
++    drivers/pci/controller: PCIE_ALTERA PCIE_ALTERA_MSI PCIE_ROCKCHIP_HOST=m
++      PCIE_XILINX PCI_HOST_GENERIC PCI_HOST_THUNDER_ECAM PCI_HOST_THUNDER_PEM
++      PCI_XGENE
++    drivers/pci/controller/dwc: PCIE_KIRIN PCI_HISI
++    drivers/pci/endpoint: PCI_ENDPOINT PCI_ENDPOINT_CONFIGFS
++    drivers/pci/endpoint/functions: PCI_EPF_TEST=m
++    drivers/pci/hotplug: HOTPLUG_PCI_ACPI
++    drivers/pci/pcie: PCIEAER
++    drivers/pci/pwrctrl: PCI_PWRCTRL_GENERIC=m
++    drivers/perf: ARM_CCI_PMU=m ARM_CCN=m ARM_CMN=m ARM_DMC620_PMU=m
++      ARM_DSU_PMU=m ARM_SMMU_V3_PMU=m ARM_SPE_PMU=m
++    drivers/perf/arm_cspmu: ARM_CORESIGHT_PMU_ARCH_SYSTEM_PMU=m
++      NVIDIA_CORESIGHT_PMU_ARCH_SYSTEM_PMU=m
++    drivers/perf/hisilicon: HISI_PMU
++    drivers/phy: PHY_CAN_TRANSCEIVER=m PHY_NXP_PTN3222=m
++    drivers/phy/cadence: PHY_CADENCE_DPHY=m PHY_CADENCE_DPHY_RX=m
++      PHY_CADENCE_SALVO=m PHY_CADENCE_SIERRA=m PHY_CADENCE_TORRENT=m
++    drivers/phy/qualcomm: PHY_QCOM_USB_HS=m
++    drivers/phy/rockchip: PHY_ROCKCHIP_EMMC PHY_ROCKCHIP_INNO_HDMI=m
++      PHY_ROCKCHIP_PCIE=m PHY_ROCKCHIP_SAMSUNG_HDPTX=m PHY_ROCKCHIP_SNPS_PCIE3
++      PHY_ROCKCHIP_TYPEC PHY_ROCKCHIP_USBDP=m
++    drivers/pinctrl: PINCTRL_DA9062=m PINCTRL_MAX77620 PINCTRL_RK805=m
++      PINCTRL_SINGLE PINCTRL_SX150X=m
++    drivers/platform/chrome: CHROME_PLATFORMS CROS_EC CROS_EC_CHARDEV=m
++      CROS_EC_I2C CROS_EC_RPMSG=m CROS_EC_SPI CROS_KBD_LED_BACKLIGHT=m
++    drivers/power/reset: NVMEM_REBOOT_MODE=m POWER_RESET_GPIO
++      POWER_RESET_GPIO_RESTART POWER_RESET_SYSCON POWER_RESET_SYSCON_POWEROFF
++      POWER_RESET_XGENE SYSCON_REBOOT_MODE
++    drivers/power/sequencing: POWER_SEQUENCING_PCIE_M2=m
++    drivers/power/supply: BATTERY_BQ27XXX BATTERY_MAX17042=m
++      BATTERY_QCOM_BATTMGR=m BATTERY_SBS=m CHARGER_BQ25890=m CHARGER_BQ25980=m
++      CHARGER_MT6360=m CHARGER_RK817=m
++    drivers/pwm: PWM_ADP5585=m PWM_CROS_EC=m PWM_XILINX=m
++    drivers/regulator: REGULATOR_AXP20X REGULATOR_BD718XX REGULATOR_BD9571MWV
++      REGULATOR_CROS_EC REGULATOR_DA9211=m REGULATOR_GPIO REGULATOR_HI6421V530
++      REGULATOR_LP873X=m REGULATOR_MAX20411=m REGULATOR_MAX77620
++      REGULATOR_MAX8973 REGULATOR_MP8859 REGULATOR_MT6315=m REGULATOR_MT6357
++      REGULATOR_MT6358 REGULATOR_MT6359 REGULATOR_MT6360 REGULATOR_MT6397
++      REGULATOR_PCA9450 REGULATOR_PF8X00 REGULATOR_PFUZE100 REGULATOR_PWM
++      REGULATOR_QCOM_PM8008=m REGULATOR_QCOM_SPMI REGULATOR_QCOM_USB_VBUS=m
++      REGULATOR_RAA215300 REGULATOR_S2MPS11 REGULATOR_TPS65132=m
++      REGULATOR_TPS65219 REGULATOR_VCTRL=m
++    drivers/remoteproc: REMOTEPROC
++    drivers/reset: RESET_GPIO=m
++    drivers/rpmsg: RPMSG_CHAR=m RPMSG_CTRL=m RPMSG_QCOM_GLINK_RPM RPMSG_VIRTIO
++    drivers/rtc: RTC_DRV_BQ32K=m RTC_DRV_CROS_EC RTC_DRV_DA9063=m
++      RTC_DRV_DS1307=m RTC_DRV_DS3232 RTC_DRV_EFI RTC_DRV_HYM8563=m
++      RTC_DRV_ISL1208=m RTC_DRV_M41T80=m RTC_DRV_MAX77686 RTC_DRV_MT6397=m
++      RTC_DRV_PCF2127=m RTC_DRV_PCF85063=m RTC_DRV_PCF85363=m RTC_DRV_PCF8563=m
++      RTC_DRV_PL031 RTC_DRV_RV3028=m RTC_DRV_RV8803=m RTC_DRV_RX8581=m
++      RTC_DRV_S5M RTC_DRV_ZYNQMP=m
++    drivers/scsi/hisi_sas: SCSI_HISI_SAS SCSI_HISI_SAS_PCI
++    drivers/scsi/libsas: SCSI_SAS_ATA
++    drivers/scsi/megaraid: MEGARAID_SAS
++    drivers/scsi/mpt3sas: SCSI_MPT3SAS=m
++    drivers/slimbus: SLIMBUS=m
++    drivers/soc/fsl: FSL_RCPM
++    drivers/soc/qcom: QCOM_PBS=m QCOM_PMIC_GLINK=m
++    drivers/soundwire: SOUNDWIRE=m SOUNDWIRE_QCOM=m
++    drivers/spi: SPI_CADENCE_QUADSPI SPI_DESIGNWARE=m SPI_DW_DMA SPI_DW_MMIO=m
++      SPI_PL022 SPI_XILINX=m SPI_ZYNQMP_GQSPI=m
++    drivers/spmi: SPMI
++    drivers/staging: STAGING
++    drivers/staging/media: STAGING_MEDIA
++    drivers/staging/media/max96712: VIDEO_MAX96712=m
++    drivers/tee: TEE
++    drivers/tee/optee: OPTEE
++    drivers/thermal: GENERIC_ADC_THERMAL=m KHADAS_MCU_FAN_THERMAL=m
++      THERMAL_EMULATION THERMAL_GOV_POWER_ALLOCATOR
++    drivers/tty: LEGACY_PTY_COUNT=16
++    drivers/tty/serdev: SERIAL_DEV_BUS
++    drivers/tty/serial: SERIAL_AMBA_PL011 SERIAL_AMBA_PL011_CONSOLE
++      SERIAL_FSL_LINFLEXUART SERIAL_FSL_LINFLEXUART_CONSOLE SERIAL_FSL_LPUART
++      SERIAL_FSL_LPUART_CONSOLE SERIAL_XILINX_PS_UART
++      SERIAL_XILINX_PS_UART_CONSOLE
++    drivers/tty/serial/8250: SERIAL_8250_EXTENDED SERIAL_8250_SHARE_IRQ
++    drivers/ufs: SCSI_UFSHCD
++    drivers/ufs/core: SCSI_UFS_BSG SCSI_UFS_CRYPTO
++    drivers/ufs/host: SCSI_UFSHCD_PLATFORM SCSI_UFS_CDNS_PLATFORM=m
++      SCSI_UFS_ROCKCHIP
++    drivers/usb/cdns3: USB_CDNS3=m USB_CDNS3_GADGET USB_CDNS3_HOST
++      USB_CDNS_SUPPORT=m
++    drivers/usb/chipidea: USB_CHIPIDEA USB_CHIPIDEA_HOST USB_CHIPIDEA_UDC
++    drivers/usb/class: USB_ACM=m
++    drivers/usb/core: USB_OTG
++    drivers/usb/dwc2: USB_DWC2
++    drivers/usb/gadget/legacy: USB_MASS_STORAGE=m
++    drivers/usb/host: USB_XHCI_PCI_RENESAS=m USB_XHCI_SIDEBAND
++    drivers/usb/isp1760: USB_ISP1760
++    drivers/usb/misc: USB_HSIC_USB3503 USB_ONBOARD_DEV=m
++      USB_ONBOARD_DEV_USB5744
++    drivers/usb/phy: NOP_USB_XCEIV
++    drivers/usb/serial: USB_SERIAL=m USB_SERIAL_CP210X=m USB_SERIAL_FTDI_SIO=m
++      USB_SERIAL_OPTION=m
++    drivers/usb/typec: TYPEC=m TYPEC_HD3SS3220=m
++    drivers/usb/typec/altmodes: TYPEC_DP_ALTMODE=m
++    drivers/usb/typec/mux: TYPEC_MUX_FSA4480=m TYPEC_MUX_GPIO_SBU=m
++      TYPEC_MUX_IT5205=m TYPEC_MUX_NB7VPQ904M=m TYPEC_MUX_PS883X=m
++      TYPEC_MUX_PTN36502=m TYPEC_MUX_WCD939X_USBSS=m
++    drivers/usb/typec/tcpm: TYPEC_FUSB302=m TYPEC_MT6360=m TYPEC_RT1711H=m
++      TYPEC_TCPCI=m TYPEC_TCPCI_MAXIM=m TYPEC_TCPM=m
++    drivers/usb/typec/tipd: TYPEC_TPS6598X=m
++    drivers/usb/typec/ucsi: TYPEC_UCSI=m UCSI_CCG=m UCSI_PMIC_GLINK=m
++    drivers/vfio: VFIO
++    drivers/vfio/pci: VFIO_PCI
++    drivers/video/backlight: BACKLIGHT_GPIO=m BACKLIGHT_LP855X=m
++      BACKLIGHT_PWM=m BACKLIGHT_QCOM_WLED=m
++    drivers/video/fbdev: FB FB_EFI
++    drivers/video/logo: LOGO
++    drivers/virtio: VIRTIO_BALLOON VIRTIO_MMIO VIRTIO_PCI
++    drivers/watchdog: ARM_SBSA_WATCHDOG ARM_SMC_WATCHDOG ARM_SP805_WATCHDOG
++      XILINX_WATCHDOG=m XILINX_WINDOW_WATCHDOG=m
++    drivers/xen: XEN_GNTDEV XEN_GRANT_DEV_ALLOC
++    fs: HUGETLBFS
++    fs/9p: 9P_FS=m
++    fs/nfs: NFS_V4_2
++    fs/notify/fanotify: FANOTIFY FANOTIFY_ACCESS_PERMISSIONS
++    fs/overlayfs: OVERLAY_FS=m
++    fs/pstore: PSTORE_RAM=m
++    fs/quota: QUOTA
++    fs/squashfs: SQUASHFS
++    fs/ubifs: UBIFS_FS=m
++    init: AUDIT CGROUP_HUGETLB IRQ_TIME_ACCOUNTING KALLSYMS_ALL NUMA_BALANCING
++      PROFILING SCHED_AUTOGROUP TASKSTATS TASK_IO_ACCOUNTING TASK_XACCT
++    kernel: CRASH_DUMP KEXEC KEXEC_FILE
++    kernel/dma: DMA_RESTRICTED_POOL
++    kernel/power: ENERGY_MODEL HIBERNATION WQ_POWER_EFFICIENT_DEFAULT
++    lib: DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT DEBUG_INFO_REDUCED DEBUG_KERNEL
++      MEMTEST
++    mm: KSM MEMORY_FAILURE MEMORY_HOTPLUG MEMORY_HOTREMOVE TRANSPARENT_HUGEPAGE
++    net/8021q: VLAN_8021Q_GVRP VLAN_8021Q_MVRP
++    net/9p: NET_9P=m NET_9P_VIRTIO=m
++    net/bluetooth: BT=m BT_LEDS
++    net/bluetooth/hidp: BT_HIDP=m
++    net/bridge: BRIDGE_VLAN_FILTERING
++    net/can: CAN=m
++    net/dsa: NET_DSA=m
++    net/hsr: HSR=m
++    net/mac80211: MAC80211=m MAC80211_LEDS
++    net/netfilter: NETFILTER_XT_TARGET_CHECKSUM=m NF_CONNTRACK_EVENTS
++    net/netfilter/ipvs: IP_VS=m
++    net/nfc: NFC=m
++    net/nfc/nci: NFC_NCI=m
++    net/qrtr: QRTR_SMD=m QRTR_TUN=m
++    net/rfkill: RFKILL_GPIO=m
++    net/sched: NET_ACT_GACT=m NET_ACT_GATE=m NET_SCH_CBS=m NET_SCH_ETF=m
++      NET_SCH_MQPRIO=m NET_SCH_TAPRIO=m
++    net/wireless: CFG80211=m
++    sound/drivers: SND_ALOOP=m
++    sound/soc: SND_SOC_USB=m
++    sound/soc/codecs: SND_SOC_AK4613=m SND_SOC_AK4619=m SND_SOC_DA7213=m
++      SND_SOC_ES7134=m SND_SOC_ES7241=m SND_SOC_ES8316=m SND_SOC_ES8328_I2C=m
++      SND_SOC_LPASS_RX_MACRO=m SND_SOC_LPASS_TX_MACRO=m
++      SND_SOC_LPASS_VA_MACRO=m SND_SOC_LPASS_WSA_MACRO=m SND_SOC_MAX98090=m
++      SND_SOC_MSM8916_WCD_ANALOG=m SND_SOC_MSM8916_WCD_DIGITAL=m
++      SND_SOC_NAU8822=m SND_SOC_RK3308=m SND_SOC_RK817=m SND_SOC_RT5640=m
++      SND_SOC_RT5659=m SND_SOC_SIMPLE_AMPLIFIER=m SND_SOC_SIMPLE_MUX=m
++      SND_SOC_TAS2552=m SND_SOC_TAS571X=m SND_SOC_TLV320AIC32X4_I2C=m
++      SND_SOC_TLV320AIC3X_I2C=m SND_SOC_WCD9335=m SND_SOC_WCD934X=m
++      SND_SOC_WCD937X_SDW=m SND_SOC_WCD939X_SDW=m SND_SOC_WM8524=m
++      SND_SOC_WM8904=m SND_SOC_WM8960=m SND_SOC_WM8962=m SND_SOC_WM8978=m
++      SND_SOC_WSA881X=m SND_SOC_WSA883X=m SND_SOC_WSA884X=m
++    sound/soc/fsl: SND_SOC_FSL_ASRC=m SND_SOC_FSL_EASRC=m SND_SOC_FSL_MICFIL=m
++    sound/soc/generic: SND_AUDIO_GRAPH_CARD=m SND_AUDIO_GRAPH_CARD2=m
++    sound/soc/rockchip: SND_SOC_RK3399_GRU_SOUND=m SND_SOC_ROCKCHIP_RT5645=m
++      SND_SOC_ROCKCHIP_SAI=m
++    sound/soc/sof: SND_SOC_SOF_OF=m SND_SOC_SOF_TOPLEVEL
++    sound/soc/sof/mediatek: SND_SOC_SOF_MTK_TOPLEVEL
++    sound/soc/xilinx: SND_SOC_XILINX_AUDIO_FORMATTER=m SND_SOC_XILINX_I2S=m
++      SND_SOC_XILINX_SPDIF=m
++    sound/usb: SND_USB_AUDIO=m SND_USB_AUDIO_QMI=m
++
++  no fragment: Kconfig default or select (297)
++    arch/arm64: ARM64_CONTPTE CAVIUM_ERRATUM_23144 NODES_SHIFT=4 PARAVIRT
++      RANDOMIZE_MODULE_REGION_FULL
++    block: BLK_DEV_BSGLIB BLK_DEV_INTEGRITY
++    certs: SYSTEM_TRUSTED_KEYRING SYSTEM_TRUSTED_KEYS=""
++    crypto: CRYPTO_DH=m CRYPTO_ECDH=m CRYPTO_LZ4 CRYPTO_LZO CRYPTO_RSA
++      CRYPTO_SM4_GENERIC=m CRYPTO_USER_API_ENABLE_OBSOLETE CRYPTO_ZSTD=m
++    crypto/asymmetric_keys: ASYMMETRIC_KEY_TYPE ASYMMETRIC_PUBLIC_KEY_SUBTYPE
++      PKCS7_MESSAGE_PARSER X509_CERTIFICATE_PARSER
++    drivers/acpi: ACPI_AC ACPI_BATTERY ACPI_BUTTON ACPI_CONTAINER ACPI_DEBUG
++      ACPI_FAN ACPI_HED ACPI_PCC ACPI_PRMT ACPI_PROCESSOR
++      ACPI_REDUCED_HARDWARE_ONLY ACPI_SPCR_TABLE ACPI_TABLE_UPGRADE
++      ACPI_THERMAL
++    drivers/ata: ATA_ACPI SATA_MOBILE_LPM_POLICY=3
++    drivers/base/firmware_loader: FW_UPLOAD
++    drivers/block: XEN_BLKDEV_FRONTEND
++    drivers/bluetooth: BT_HCIBTUSB_BCM BT_HCIBTUSB_POLL_SYNC BT_HCIBTUSB_RTL
++      BT_HCIUART_H4
++    drivers/bus/mhi/host: MHI_BUS=m
++    drivers/char/hw_random: HW_RANDOM_OPTEE
++    drivers/char/tpm: HW_RANDOM_TPM
++    drivers/clk: COMMON_CLK_RP1=m
++    drivers/cpufreq: ACPI_CPPC_CPUFREQ_FIE
++    drivers/firmware: ARM_SDE_INTERFACE
++    drivers/firmware/arm_scmi/transports: ARM_SCMI_TRANSPORT_MAILBOX
++      ARM_SCMI_TRANSPORT_OPTEE
++    drivers/firmware/efi: EFI_CUSTOM_SSDT_OVERLAYS EFI_SOFT_RESERVE
++      EFI_VARS_PSTORE
++    drivers/gpio: GPIO_MAX77759=m GPIO_TPS65219
++    drivers/gpu/drm/bridge/adv7511: DRM_I2C_ADV7511_CEC
++    drivers/gpu/drm/bridge/cadence: DRM_CDNS_DSI_J721E
++    drivers/gpu/drm/clients: DRM_CLIENT_DEFAULT_FBDEV DRM_FBDEV_EMULATION
++      DRM_FBDEV_OVERALLOC=100
++    drivers/gpu/drm/etnaviv: DRM_ETNAVIV_THERMAL
++    drivers/gpu/drm/nouveau: DRM_NOUVEAU_BACKLIGHT DRM_NOUVEAU_CH7006=m
++      DRM_NOUVEAU_SIL164=m NOUVEAU_DEBUG=5 NOUVEAU_DEBUG_DEFAULT=3
++    drivers/hwmon: SENSORS_CROS_EC
++    drivers/hwtracing/coresight: CORESIGHT_LINKS_AND_SINKS=m
++    drivers/hwtracing/stm: STM=m STM_PROTO_BASIC=m STM_PROTO_SYS_T=m
++    drivers/i2c: ACPI_I2C_OPREGION
++    drivers/i2c/algos: I2C_ALGOBIT=m
++    drivers/i2c/busses: I2C_DESIGNWARE_PLATFORM
++    drivers/iio/imu/st_lsm6dsx: IIO_ST_LSM6DSX_I2C=m IIO_ST_LSM6DSX_SPI=m
++    drivers/iio/magnetometer: IIO_ST_MAGN_I2C_3AXIS=m IIO_ST_MAGN_SPI_3AXIS=m
++    drivers/input: INPUT_FF_MEMLESS=m INPUT_MATRIXKMAP
++    drivers/input/misc: INPUT_XEN_KBDDEV_FRONTEND
++    drivers/input/mouse: MOUSE_ELAN_I2C_I2C
++    drivers/iommu/arm: ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT
++      ARM_SMMU_MMU_500_CPRE_ERRATA
++    drivers/leds: LEDS_CROS_EC=m
++    drivers/mailbox: MAILBOX PCC
++    drivers/media: DVB_CORE=m
++    drivers/media/cec/i2c: CEC_NXP_TDA9950=m
++    drivers/media/dvb-core: DVB_DYNAMIC_MINORS DVB_MAX_ADAPTERS=16
++    drivers/media/i2c: VIDEO_IR_I2C=m
++    drivers/media/rc/keymaps: RC_MAP=m
++    drivers/media/tuners: MEDIA_TUNER_MC44S803=m MEDIA_TUNER_MT20XX=m
++      MEDIA_TUNER_SIMPLE=m MEDIA_TUNER_TDA18271=m MEDIA_TUNER_TDA827X=m
++      MEDIA_TUNER_TDA8290=m MEDIA_TUNER_TDA9887=m MEDIA_TUNER_XC2028=m
++      MEDIA_TUNER_XC4000=m MEDIA_TUNER_XC5000=m
++    drivers/media/usb/uvc: USB_VIDEO_CLASS_INPUT_EVDEV
++    drivers/mfd: MFD_CROS_EC_DEV
++    drivers/misc: TPS6594_ESM=m TPS6594_PFSM=m
++    drivers/mmc/host: MMC_HSQ MMC_STM32_SDMMC
++    drivers/mtd/chips: MTD_CFI_I1 MTD_CFI_I2 MTD_CFI_NOSWAP
++      MTD_MAP_BANK_WIDTH_1 MTD_MAP_BANK_WIDTH_2 MTD_MAP_BANK_WIDTH_4
++    drivers/mtd/maps: MTD_COMPLEX_MAPPINGS
++    drivers/mtd/nand: MTD_NAND_ECC_SW_HAMMING
++    drivers/mtd/parsers: MTD_OF_PARTS
++    drivers/mtd/spi-nor: MTD_SPI_NOR_SWP_DISABLE_ON_VOLATILE
++      MTD_SPI_NOR_USE_4K_SECTORS
++    drivers/mtd/ubi: MTD_UBI_BEB_LIMIT=20 MTD_UBI_WL_THRESHOLD=4096
++    drivers/net: NET_FAILOVER XEN_NETDEV_FRONTEND
++    drivers/net/can: CAN_CALC_BITTIMING CAN_DEV=m CAN_NETLINK
++    drivers/net/dsa/b53: B53=m
++    drivers/net/ethernet/broadcom: BNX2X_SRIOV
++    drivers/net/ethernet/cadence: MACB_USE_HWSTAMP
++    drivers/net/ethernet/cavium: THUNDER_NIC_BGX=m THUNDER_NIC_RGX=m
++    drivers/net/ethernet/hisilicon: HNS3_ENET=m HNS3_HCLGE=m
++    drivers/net/ethernet/intel: IGB_HWMON
++    drivers/net/ethernet/mellanox/mlx4: MLX4_CORE_GEN2 MLX4_DEBUG
++    drivers/net/ethernet/mellanox/mlx5/core: MLX5_EN_ARFS MLX5_EN_RXNFC
++      MLX5_ESWITCH MLX5_HW_STEERING MLX5_MPFS MLX5_SW_STEERING
++    drivers/net/mdio: MDIO_BCM_UNIMAC=m MDIO_THUNDER=m
++    drivers/net/phy: BCM7XXX_PHY=m MICROCHIP_PHY=m
++    drivers/net/wireless/broadcom/brcm80211/brcmfmac: BRCMFMAC_SDIO
++    drivers/net/wireless/intel/iwlwifi: IWLWIFI_DEVICE_TRACING
++    drivers/net/wireless/realtek/rtlwifi: RTL_CARDS=m
++    drivers/net/wireless/rsi: RSI_COEX RSI_DEBUGFS RSI_SDIO=m RSI_USB=m
++    drivers/net/wireless/ti/wlcore: WLCORE=m
++    drivers/net/wwan: WWAN_DEBUGFS
++    drivers/nvmem: NVMEM_MAX77759=m
++    drivers/of: OF_DYNAMIC
++    drivers/pci/controller: PCI_XGENE_MSI
++    drivers/perf: ARM_CCI400_PMU ARM_CCI5xx_PMU
++    drivers/pinctrl: PINCTRL_RP1=m PINCTRL_TPS6594=m
++    drivers/platform/chrome: CHROMEOS_OF_HW_PROBER CROS_EC_DEBUGFS
++      CROS_EC_LIGHTBAR CROS_EC_SENSORHUB CROS_EC_SYSFS CROS_EC_TYPEC=m
++      CROS_EC_VBC CROS_TYPEC_SWITCH=m CROS_USBPD_NOTIFY
++    drivers/pmdomain/arm: ARM_SCPI_POWER_DOMAIN
++    drivers/pnp: PNP PNP_DEBUG_MESSAGES
++    drivers/power/sequencing: POWER_SEQUENCING=m
++    drivers/power/supply: BATTERY_BQ27XXX_I2C CHARGER_CROS_CONTROL
++      CHARGER_CROS_PCHG CHARGER_MAX77759=m
++    drivers/ras: RAS
++    drivers/regulator: REGULATOR_TPS6594=m
++    drivers/rpmsg: RPMSG_NS
++    drivers/rtc: RTC_DRV_DS3232_HWMON RTC_DRV_TPS6594=m
++    drivers/scsi: RAID_ATTRS=m SCSI_SAS_ATTRS
++    drivers/scsi/libsas: SCSI_SAS_HOST_SMP SCSI_SAS_LIBSAS
++    drivers/scsi/mpt3sas: SCSI_MPT2SAS_MAX_SGE=128 SCSI_MPT3SAS_MAX_SGE=128
++    drivers/spi: SPI_BITBANG=m SPI_MEM
++    drivers/tty: LEGACY_PTYS VT_HW_CONSOLE_BINDING
++    drivers/tty/hvc: HVC_XEN HVC_XEN_FRONTEND
++    drivers/tty/serdev: SERIAL_DEV_CTRL_TTYPORT
++    drivers/tty/serial/8250: SERIAL_8250_PNP
++    drivers/usb/cdns3: USB_CDNS3_PCI_WRAP=m USB_CDNSP_PCI=m
++    drivers/usb/chipidea: USB_CHIPIDEA_GENERIC USB_CHIPIDEA_IMX
++      USB_CHIPIDEA_MSM USB_CHIPIDEA_NPCM USB_CHIPIDEA_PCI USB_CHIPIDEA_TEGRA
++    drivers/usb/common: USB_ULPI_BUS
++    drivers/usb/dwc2: USB_DWC2_DUAL_ROLE
++    drivers/usb/dwc3: USB_DWC3_PCI
++    drivers/usb/isp1760: USB_ISP1760_DUAL_ROLE
++    drivers/usb/musb: USB_MUSB_DUAL_ROLE
++    drivers/usb/typec/ucsi: CROS_EC_UCSI=m
++    drivers/vfio: VFIO_CONTAINER VFIO_GROUP
++    drivers/video/backlight: BACKLIGHT_CLASS_DEVICE=m
++    drivers/video/console: FRAMEBUFFER_CONSOLE
++      FRAMEBUFFER_CONSOLE_DETECT_PRIMARY
++    drivers/video/fbdev: XEN_FBDEV_FRONTEND
++    drivers/video/fbdev/core: FB_DEVICE
++    drivers/video/logo: LOGO_LINUX_CLUT224 LOGO_LINUX_CLUT224_FILE="drivers/vid
++      eo/logo/logo_linux_clut224.ppm"
++    drivers/virtio: VIRTIO_PCI_LEGACY
++    drivers/xen: XENFS XEN_BACKEND XEN_BALLOON XEN_BALLOON_MEMORY_HOTPLUG
++      XEN_COMPAT_XENFS XEN_DEV_EVTCHN XEN_PCIDEV_STUB=m XEN_PRIVCMD
++      XEN_SCRUB_PAGES_DEFAULT XEN_SYS_HYPERVISOR
++    fs/nfs: NFS_DISABLE_UDP_SUPPORT NFS_V4_2_READ_PLUS
++    fs/overlayfs: OVERLAY_FS_REDIRECT_ALWAYS_FOLLOW
++    fs/proc: PROC_VMCORE
++    fs/pstore: PSTORE PSTORE_COMPRESS PSTORE_DEFAULT_KMSG_BYTES=10240
++    fs/squashfs: SQUASHFS_COMPILE_DECOMP_SINGLE SQUASHFS_FILE_CACHE
++      SQUASHFS_FRAGMENT_CACHE_SIZE=3 SQUASHFS_ZLIB
++    fs/ubifs: UBIFS_FS_LZO UBIFS_FS_SECURITY UBIFS_FS_XATTR UBIFS_FS_ZLIB
++      UBIFS_FS_ZSTD
++    init: LOCALVERSION_AUTO NUMA_BALANCING_DEFAULT_ENABLED
++    kernel/power: HIBERNATION_COMP_LZO HIBERNATION_SNAPSHOT_DEV
++      PM_STD_PARTITION=""
++    kernel/rcu: RCU_TRACE
++    lib: DEBUG_INFO_COMPRESSED_NONE DEBUG_MISC IRQ_POLL
++    lib/fonts: FONT_8x8
++    mm: BALLOON_MIGRATION MHP_DEFAULT_ONLINE_TYPE_OFFLINE NUMA_MIGRATION
++      PAGE_REPORTING TRANSPARENT_HUGEPAGE_ALWAYS
++      TRANSPARENT_HUGEPAGE_SHMEM_HUGE_NEVER
++      TRANSPARENT_HUGEPAGE_TMPFS_HUGE_NEVER
++    net: FAILOVER PAGE_POOL_STATS
++    net/9p: NET_9P_FD=m
++    net/bluetooth: BT_BREDR
++    net/can: CAN_BCM=m CAN_GW=m CAN_RAW=m
++    net/dsa: NET_DSA_TAG_BRCM=m NET_DSA_TAG_BRCM_LEGACY=m
++      NET_DSA_TAG_BRCM_LEGACY_FCS=m NET_DSA_TAG_BRCM_PREPEND=m
++      NET_DSA_TAG_NONE=m
++    net/mac80211: MAC80211_RC_DEFAULT_MINSTREL MAC80211_RC_MINSTREL
++    net/netfilter/ipvs: IP_VS_MH_TAB_INDEX=12 IP_VS_SH_TAB_BITS=8
++      IP_VS_TAB_BITS=12
++    net/qrtr: QRTR=m QRTR_MHI=m
++    net/switchdev: NET_SWITCHDEV
++    net/wireless: CFG80211_CRDA_SUPPORT CFG80211_DEFAULT_PS
++      CFG80211_REQUIRE_SIGNED_REGDB CFG80211_USE_KERNEL_REGDB_KEYS
++    security: SECURITYFS
++    security/integrity: INTEGRITY_AUDIT
++    sound/soc/codecs: SND_SOC_DMIC=m SND_SOC_MAX98357A=m SND_SOC_RT5645=m
++    sound/soc/rockchip: SND_SOC_ROCKCHIP_I2S=m
++
++In B, not in A (240), by the fragment that set it in B:
++
++  ktypes/standard/standard.cfg (85)
++    crypto: CRYPTO_BLOWFISH=m CRYPTO_CAST5=m CRYPTO_CAST6=m CRYPTO_CRC32C
++      CRYPTO_DES CRYPTO_MD4 CRYPTO_NULL CRYPTO_SERPENT=m CRYPTO_TWOFISH=m
++      CRYPTO_WP512=m
++    drivers/md: DM_CRYPT DM_SNAPSHOT MD_RAID0 MD_RAID1 MD_RAID10 MD_RAID456
++    drivers/net: BONDING=m DUMMY=m
++    drivers/net/ppp: PPP=m PPPOE=m PPP_ASYNC=m PPP_BSDCOMP=m PPP_DEFLATE=m
++      PPP_FILTER PPP_MULTILINK PPP_SYNC_TTY=m
++    drivers/net/slip: SLIP=m SLIP_COMPRESSED SLIP_MODE_SLIP6 SLIP_SMART
++    drivers/watchdog: SOFT_WATCHDOG=m
++    fs: BINFMT_MISC=m
++    fs/crypto: FS_ENCRYPTION
++    fs/nls: NLS_ASCII=m NLS_CODEPAGE_1250=m NLS_CODEPAGE_1251=m
++      NLS_CODEPAGE_737=m NLS_CODEPAGE_775=m NLS_CODEPAGE_850=m
++      NLS_CODEPAGE_852=m NLS_CODEPAGE_855=m NLS_CODEPAGE_857=m
++      NLS_CODEPAGE_860=m NLS_CODEPAGE_861=m NLS_CODEPAGE_862=m
++      NLS_CODEPAGE_863=m NLS_CODEPAGE_864=m NLS_CODEPAGE_865=m
++      NLS_CODEPAGE_866=m NLS_CODEPAGE_869=m NLS_CODEPAGE_874=m
++      NLS_CODEPAGE_932=m NLS_CODEPAGE_936=m NLS_CODEPAGE_949=m
++      NLS_CODEPAGE_950=m NLS_ISO8859_13=m NLS_ISO8859_14=m NLS_ISO8859_15=m
++      NLS_ISO8859_2=m NLS_ISO8859_3=m NLS_ISO8859_4=m NLS_ISO8859_5=m
++      NLS_ISO8859_6=m NLS_ISO8859_7=m NLS_ISO8859_8=m NLS_ISO8859_9=m
++      NLS_KOI8_R=m NLS_KOI8_U=m NLS_UTF8=m
++    fs/romfs: ROMFS_FS=m
++    fs/smb/client: CIFS CIFS_POSIX CIFS_XATTR
++    net: NET_PKTGEN=m
++    net/ipv4: NET_IPGRE=m NET_IPGRE_BROADCAST NET_IPGRE_DEMUX=m NET_IPIP=m
++    net/sctp: IP_SCTP=m SCTP_DEFAULT_COOKIE_HMAC_SHA256
++    net/tipc: TIPC=m
++    net/xfrm: NET_KEY=m NET_KEY_MIGRATE
++    security: SECURITY_NETWORK
++    security/keys: ENCRYPTED_KEYS
++
++  no fragment: Kconfig default or select (72)
++    crypto: CRYPTO_ESSIV
++    drivers/block: BLK_DEV_RAM_COUNT=16 BLK_DEV_RAM_SIZE=4096
++    drivers/input/serio: SERIO_SERPORT
++    drivers/md: MD_AUTODETECT
++    drivers/net/ethernet/3com: NET_VENDOR_3COM
++    drivers/net/ethernet/8390: NET_VENDOR_8390
++    drivers/net/ethernet/adaptec: NET_VENDOR_ADAPTEC
++    drivers/net/ethernet/adi: NET_VENDOR_ADI
++    drivers/net/ethernet/agere: NET_VENDOR_AGERE
++    drivers/net/ethernet/alacritech: NET_VENDOR_ALACRITECH
++    drivers/net/ethernet/aquantia: NET_VENDOR_AQUANTIA
++    drivers/net/ethernet/arc: NET_VENDOR_ARC
++    drivers/net/ethernet/asix: NET_VENDOR_ASIX
++    drivers/net/ethernet/brocade: NET_VENDOR_BROCADE
++    drivers/net/ethernet/chelsio: NET_VENDOR_CHELSIO
++    drivers/net/ethernet/cisco: NET_VENDOR_CISCO
++    drivers/net/ethernet/cortina: NET_VENDOR_CORTINA
++    drivers/net/ethernet/davicom: NET_VENDOR_DAVICOM
++    drivers/net/ethernet/dec: NET_VENDOR_DEC
++    drivers/net/ethernet/dlink: NET_VENDOR_DLINK
++    drivers/net/ethernet/emulex: NET_VENDOR_EMULEX
++    drivers/net/ethernet/engleder: NET_VENDOR_ENGLEDER
++    drivers/net/ethernet/ezchip: NET_VENDOR_EZCHIP
++    drivers/net/ethernet/fungible: NET_VENDOR_FUNGIBLE
++    drivers/net/ethernet/google: NET_VENDOR_GOOGLE
++    drivers/net/ethernet/huawei: NET_VENDOR_HUAWEI
++    drivers/net/ethernet/litex: NET_VENDOR_LITEX
++    drivers/net/ethernet/meta: NET_VENDOR_META
++    drivers/net/ethernet/micrel: NET_VENDOR_MICREL
++    drivers/net/ethernet/microchip: NET_VENDOR_MICROCHIP
++    drivers/net/ethernet/microsoft: NET_VENDOR_MICROSOFT
++    drivers/net/ethernet/mucse: NET_VENDOR_MUCSE
++    drivers/net/ethernet/myricom: NET_VENDOR_MYRI
++    drivers/net/ethernet/natsemi: NET_VENDOR_NATSEMI
++    drivers/net/ethernet/netronome: NET_VENDOR_NETRONOME
++    drivers/net/ethernet/ni: NET_VENDOR_NI
++    drivers/net/ethernet/nvidia: NET_VENDOR_NVIDIA
++    drivers/net/ethernet/oki-semi: NET_VENDOR_OKI
++    drivers/net/ethernet/qlogic: NET_VENDOR_QLOGIC
++    drivers/net/ethernet/rdc: NET_VENDOR_RDC
++    drivers/net/ethernet/rocker: NET_VENDOR_ROCKER
++    drivers/net/ethernet/samsung: NET_VENDOR_SAMSUNG
++    drivers/net/ethernet/seeq: NET_VENDOR_SEEQ
++    drivers/net/ethernet/sfc: NET_VENDOR_SOLARFLARE
++    drivers/net/ethernet/silan: NET_VENDOR_SILAN
++    drivers/net/ethernet/sis: NET_VENDOR_SIS
++    drivers/net/ethernet/sun: NET_VENDOR_SUN
++    drivers/net/ethernet/synopsys: NET_VENDOR_SYNOPSYS
++    drivers/net/ethernet/tehuti: NET_VENDOR_TEHUTI
++    drivers/net/ethernet/vertexcom: NET_VENDOR_VERTEXCOM
++    drivers/net/ethernet/via: NET_VENDOR_VIA
++    drivers/net/ethernet/wangxun: NET_VENDOR_WANGXUN
++    drivers/net/ethernet/wiznet: NET_VENDOR_WIZNET
++    drivers/net/ppp: PPPOE_HASH_BITS_4
++    drivers/scsi: SCSI_PROC_FS
++    fs: CORE_DUMP_DEFAULT_ELF_HEADERS
++    fs/romfs: ROMFS_BACKED_BY_BLOCK
++    fs/smb/client: CIFS_ALLOW_INSECURE_LEGACY CIFS_DEBUG CIFS_STATS2
++    lib: KFENCE_NUM_OBJECTS=255 KFENCE_SAMPLE_INTERVAL=100
++      KFENCE_STRESS_TEST_FAULTS=0
++    mm: COMPAT_BRK
++    net: CGROUP_NET_CLASSID
++    net/sched: NET_EMATCH_STACK=32
++    net/tipc: TIPC_CRYPTO TIPC_DIAG=m TIPC_MEDIA_UDP
++    net/xfrm: XFRM_MIGRATE
++    security: SECURITY_PATH
++
++  cfg/net/bridge.cfg (18)
++    net/bridge/netfilter: BRIDGE_EBT_802_3=m BRIDGE_EBT_AMONG=m
++      BRIDGE_EBT_ARP=m BRIDGE_EBT_ARPREPLY=m BRIDGE_EBT_DNAT=m BRIDGE_EBT_IP=m
++      BRIDGE_EBT_IP6=m BRIDGE_EBT_LIMIT=m BRIDGE_EBT_LOG=m BRIDGE_EBT_MARK=m
++      BRIDGE_EBT_MARK_T=m BRIDGE_EBT_NFLOG=m BRIDGE_EBT_PKTTYPE=m
++      BRIDGE_EBT_REDIRECT=m BRIDGE_EBT_SNAT=m BRIDGE_EBT_STP=m
++      BRIDGE_EBT_VLAN=m BRIDGE_NF_EBTABLES=m
++
++  features/net_sched/net_sched.cfg (18)
++    net/sched: NET_ACT_SKBEDIT=m NET_CLS_CGROUP NET_CLS_U32 NET_EMATCH
++      NET_EMATCH_META NET_EMATCH_U32 NET_SCH_CODEL=m NET_SCH_FQ_CODEL=m
++      NET_SCH_GRED=m NET_SCH_HFSC=m NET_SCH_HTB=m NET_SCH_MULTIQ=m
++      NET_SCH_NETEM=m NET_SCH_PRIO=m NET_SCH_RED=m NET_SCH_SFQ=m NET_SCH_TBF=m
++      NET_SCH_TEQL=m
++
++  ktypes/base/base.cfg (14)
++    crypto: CRYPTO_USER_API_AEAD=m CRYPTO_USER_API_HASH=m
++      CRYPTO_USER_API_SKCIPHER=m
++    drivers/block: BLK_DEV_RAM
++    drivers/net: NETCONSOLE
++    fs/proc: PROC_KCORE
++    net/ipv4: IP_ADVANCED_ROUTER IP_MROUTE IP_MULTIPLE_TABLES IP_PIMSM_V1
++      IP_PIMSM_V2 IP_PNP_RARP IP_ROUTE_MULTIPATH IP_ROUTE_VERBOSE
++
++  cfg/net/ipsec6.cfg (7)
++    crypto: CRYPTO_SEQIV CRYPTO_XCBC=m
++    net/ipv6: INET6_AH INET6_ESP INET6_IPCOMP=m
++    net/xfrm: XFRM_SUB_POLICY XFRM_USER=m
++
++  features/usb-net/usb-net.cfg (6)
++    drivers/net/usb: USB_ALI_M5632 USB_AN2720 USB_KAWETH=m USB_KC2190
++      USB_NET_CDC_EEM=m USB_NET_RNDIS_HOST=m
++
++  bsp/rockchip/rk356x.cfg (3)
++    drivers/gpu/drm/bridge/synopsys: DRM_DW_HDMI_I2S_AUDIO=m
++    drivers/phy/rockchip: PHY_ROCKCHIP_INNO_CSIDPHY=m
++    sound/soc/rockchip: SND_SOC_ROCKCHIP_PDM=m
++
++  cfg/net/ipsec.cfg (3)
++    net/ipv4: INET_AH=m INET_ESP=m INET_IPCOMP=m
++
++  cfg/net/ipv6.cfg (2)
++    net/ipv6: IPV6_ROUTER_PREF IPV6_TUNNEL=m
++
++  features/leds/leds.cfg (2)
++    drivers/leds/trigger: LEDS_TRIGGER_BACKLIGHT LEDS_TRIGGER_ONESHOT
++
++  cfg/usb-mass-storage.cfg (1)
++    fs/fat: MSDOS_FS
++
++  cgl/cfg/net/l2tp.cfg (1)
++    drivers/net/ppp: PPPOL2TP=m
++
++  features/blktrace/blktrace.cfg (1)
++    kernel/trace: BLK_DEV_IO_TRACE
++
++  features/cgroups/cgroups.cfg (1)
++    net: CGROUP_NET_PRIO
++
++  features/kfence/kfence.cfg (1)
++    lib: KFENCE
++
++  features/kvm/qemu-kvm.cfg (1)
++    drivers/vhost: VHOST_NET=m
++
++  features/landlock/landlock.cfg (1)
++    security/landlock: SECURITY_LANDLOCK
++
++  features/net/stmicro/stmmac.cfg (1)
++    drivers/net/ethernet/stmicro/stmmac: STMMAC_PCI
++
++  features/nf_tables/nft_test.cfg (1)
++    net/netfilter: NFT_XFRM=m
++
++  features/systemtap/systemtap.cfg (1)
++    init: RELAY
++
++In both, with different values (31), as A -> B:
++
++  BLK_DEV_DM: m -> y  (defconfig -> ktypes/standard/standard.cfg)
++  BLK_DEV_LOOP: y -> m  (defconfig -> ktypes/standard/standard.cfg)
++  BLK_DEV_MD: m -> y  (defconfig -> ktypes/standard/standard.cfg)
++  BRIDGE: m -> y  (defconfig -> cfg/net/bridge.cfg)
++  BRIDGE_NETFILTER: m -> y  (defconfig -> cfg/net/bridge.cfg)
++  BTRFS_FS: m -> y  (defconfig -> cfg/fs/btrfs.cfg)
++  CMA_AREAS: 20 -> 8  (default -> default)
++  CONFIGFS_FS: y -> m  (defconfig -> ktypes/standard/standard.cfg)
++  CRYPTO_CCM: m -> y  (default -> ktypes/standard/standard.cfg)
++  CRYPTO_CTR: m -> y  (default -> cfg/net/ipsec6.cfg)
++  CRYPTO_DEFLATE: m -> y  (default -> ktypes/standard/standard.cfg)
++  CRYPTO_GCM: m -> y  (default -> ktypes/standard/standard.cfg)
++  CRYPTO_MD5: m -> y  (default -> ktypes/standard/standard.cfg)
++  CRYPTO_XTS: m -> y  (default -> default)
++  DM_MIRROR: m -> y  (defconfig -> ktypes/standard/standard.cfg)
++  DM_ZERO: m -> y  (defconfig -> ktypes/standard/standard.cfg)
++  DWMAC_GENERIC: m -> y  (default -> default)
++  EFIVAR_FS: y -> m  (defconfig -> default)
++  FIXED_PHY: m -> y  (default -> default)
++  I2C_CHARDEV: y -> m  (defconfig -> features/i2c/i2cdev.cfg)
++  LEDS_CLASS_FLASH: m -> y  (defconfig -> features/leds/leds.cfg)
++  LEDS_CLASS_MULTICOLOR: m -> y  (defconfig -> features/leds/leds.cfg)
++  MMC_BLOCK_MINORS: 32 -> 8  (defconfig -> features/mmc/mmc-block.cfg)
++  NET_CLS_BASIC: m -> y  (defconfig -> features/net_sched/net_sched.cfg)
++  PCS_XPCS: m -> y  (default -> default)
++  PHYLIB: m -> y  (default -> default)
++  RFKILL: m -> y  (defconfig -> features/rfkill/rfkill.cfg)
++  SERIAL_8250_NR_UARTS: 8 -> 4  (defconfig -> cfg/8250.cfg)
++  STMMAC_ETH: m -> y  (defconfig -> features/net/stmicro/stmmac.cfg)
++  STMMAC_PLATFORM: m -> y  (default -> features/net/stmicro/stmmac.cfg)
++  USB_NET_DRIVERS: y -> m  (default -> features/usb-net/usb-net.cfg)
+diff --git a/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.cfg b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.cfg
+new file mode 100644
+index 000000000000..0bc61f340d0f
+--- /dev/null
++++ b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.cfg
+@@ -0,0 +1,14 @@
++# RK817 PMIC and the functions it exposes on this board; its codec and
++# charger are not wired up.
++CONFIG_MFD_RK8XX_I2C=y
++CONFIG_REGULATOR_RK808=y
++CONFIG_COMMON_CLK_RK808=y
++CONFIG_RTC_DRV_RK808=m
++CONFIG_INPUT_RK805_PWRKEY=m
++
++# RK8600 CPU supply
++CONFIG_REGULATOR_FAN53555=y
++
++CONFIG_REGULATOR_FIXED_VOLTAGE=y
++CONFIG_LEDS_GPIO=y
++CONFIG_DRM_DISPLAY_CONNECTOR=m
+diff --git a/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.scc b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.scc
+new file mode 100644
+index 000000000000..2c8443e2c252
+--- /dev/null
++++ b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3.scc
+@@ -0,0 +1,2 @@
++# Hardware common to the Radxa ZERO 3E and 3W (rk3566-radxa-zero-3.dtsi).
++kconf hardware radxa-zero-3.cfg
+diff --git a/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e-kmeta.scc b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e-kmeta.scc
+new file mode 100644
+index 000000000000..07ebc2147217
+--- /dev/null
++++ b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e-kmeta.scc
+@@ -0,0 +1,10 @@
++# The Radxa ZERO 3E's BSP .scc description for every kernel type; the one
++# for the selected type is composed at build time (linux-rockchip-kmeta.inc).
++define KMACHINE radxa-zero-3e-kmeta
++define KTYPES all
++define KARCH arm64
++
++# No patches are required, so no branch, as in yocto-kernel-cache's own BSPs.
++
++include bsp/rockchip/rockchip-features.scc
++include bsp/rockchip/radxa-zero-3e.scc
+diff --git a/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.cfg b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.cfg
+new file mode 100644
+index 000000000000..11d46c8ba2b8
+--- /dev/null
++++ b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.cfg
+@@ -0,0 +1,2 @@
++# The gigabit Ethernet PHY
++CONFIG_REALTEK_PHY=m
+diff --git a/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.scc b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.scc
+new file mode 100644
+index 000000000000..937c72997ac2
+--- /dev/null
++++ b/recipes-kernel/linux/linux-rockchip/rockchip-kmeta/bsp/rockchip/radxa-zero-3e.scc
+@@ -0,0 +1,7 @@
++# The Radxa ZERO 3E: the Rockchip family, the RK356x, what the ZERO 3E and
++# 3W share, then its own Ethernet PHY (rk3566-radxa-zero-3e.dts).
++include bsp/rockchip/rockchip.scc
++include bsp/rockchip/rk356x.scc
++include bsp/rockchip/radxa-zero-3.scc
++
++kconf hardware radxa-zero-3e.cfg
 -- 
 2.50.0.173.g8b6f19ccfc3a
 
