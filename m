@@ -1,97 +1,122 @@
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.26804.1798677834392186980
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26627.1798677879620911749
  for <yocto-patches@lists.yoctoproject.org>;
- Wed, 30 Dec 2026 16:43:54 -0800
+ Wed, 30 Dec 2026 16:44:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=yIzAz2CV;
- spf=pass (domain: gmail.com, ip: 209.85.219.52, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9264bb8f4d1so61976146d6.2
-        for <yocto-patches@lists.yoctoproject.org>; Wed, 30 Dec 2026 16:43:54 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=rphM7LoG;
+ spf=pass (domain: gmail.com, ip: 209.85.222.181, mailfrom: twoerner@gmail.com)
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c3441515fso995838885a.0
+        for <yocto-patches@lists.yoctoproject.org>; Wed, 30 Dec 2026 16:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798677833; x=1799282633; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1798677879; x=1799282679; darn=lists.yoctoproject.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:to:from:date:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sRV7W2AbMM8AM04uH8XDp8+Qr4xu0ZWvEFDx+qOgAaA=;
-        b=yIzAz2CVNoSr7yWnmVZ1I3OEaOrHTsi+81HWfEB/65DAJPFudhwP0iEkkxj0QaplWi
-         cxWdmdzKbzZn86Wywc+CE5fZ4OLlM7LIvjzBgS4JeBJuwmDR9ytok/bdC2g8Xbpjkj1v
-         VusnNpTS2ZnX7aoVC51uBSlVmNaURdqg26kEulZjKQo877IQoMXp87IRuFBXLbV33HGe
-         YZkm7pTo+zWZusqnXMzfeOOjRGiWuI1e/gejangC4Koye2idQstUM6Pqd3jjolQpzc7f
-         yxeKN8d74f8v23+SMzHMx3295F9nESa92TKrlDW4H7lSIUjopALU4MpCPv1Qi7AKqQ5u
-         1fvg==
+        bh=0O5ztRbb0+KWDDVEMk+2v/ZrwULfyqfh6dSYUgX0teE=;
+        b=rphM7LoGw3sMTE5b/mdj+ZaExK6MLcSRz8VRWBssRhd82lAdiYq2Se9PoSmsnJ8TDj
+         ICYFXvh8mMsjPIWBMTC5hELMPFdzRF31LcVTQ4kfoo/TJFG6zyKfSRU7OyMvMPmjjV18
+         nltyDWgk9Qq/sRfmSHsOp7Rkk29NA8WcU8gTmmE439U36fWBnTLGMxwfahcIXJa/9094
+         NjM2pQZ22Xh5rdFo3GfEoRbHK/RFjMJfoDjilcVgup9v9n9mScygZxUzI0CVx85S3IYV
+         sdVvMaR0uqIx2T/UYe6DOLHOWC315YJBG/g/lcrNiEeE0qlBofrHJUVRXKaIf0MjCXmF
+         MNbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798677833; x=1799282633;
+        d=1e100.net; s=20260707; t=1798677879; x=1799282679;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sRV7W2AbMM8AM04uH8XDp8+Qr4xu0ZWvEFDx+qOgAaA=;
-        b=cUwfJm+lfM/Sg2nbA7tUuj7SvCPXlc63HkempdmsXer5AtTxhkJg+qzCz1rk1UAaAf
-         V3eI8hEigYmHLV3YvRsKQWHXWIPPVb/m+OQn3KpcSfNPjfszgfxFe7oGvg7kUFesizUP
-         EXNUtRIRwXHutsUypgMTg2GtkGYLLfG6aBa06BUoX7hugCtwh9ivg+iksZ7ZTkzA7ywU
-         Ow4ap315BoHw/XnZbdvT2ElYXcPTHPF+cHy3SWjEsEwsmkSlIBlbSjDu/5OnGtAwqX7o
-         54naEXCFbSj4Uo7hWJMRcwKkZkUuwSBWPFG2eBUNLxk+ZK+LqhPs08SI1v1CtcY2z4d+
-         zhXQ==
-X-Gm-Message-State: AB4q+uFx02AMaWS/Ws7wtJrXuzarQSSu9rqiAAPIiE7aBM5HcmArxHI+
-	0lNkZLFEVQEheEQqSQUw8jAxigf7I/j0pWzbgfCEi71hrhfjKSStrHf+f14cKJK9
-X-Gm-Gg: AZFdTZdXvwnIzAEDjmMI+a523iPc8PD5VUIMWk+o/RT0A0gDVj4WAy0yyqxQTCtffjt
-	2sIITH4Blmo8gNgEb5wpaHJSG7cXXi4YoJExA6agu67th/WchuQftP53Q0mGKfPRAgZbeXSU6t2
-	zPR0tc5NciYEHbdCsv0jkFPtf7fFwAj2RpPXmYVZmlmPV25l/8UZDKj2tger5GB0OQbDmL9db3v
-	VHqNCkISFls3tewwtzlB/QXFaaBhx2pqcfiJvk2oR9js7I+6bGUzmqCxI4r3liCQx/2nw9qU0yB
-	3Maju8ZalDbk6xhwOsT6vOvQQxo26RSBkS48RhSV0i3oCsD37gLFZYdcIHWTG2CnGx+2xVF0foF
-	8gpTrIW9cElTwdgkM6goAhRhcyYsJR2VfwUYQzsyRKQFY2807wdaivGqipsLFN1MSWSGC0whcmV
-	d7YOCYVBw9/Rc4Jqgmk1XtAS/4/jHNBcSSohC8CbKG8oJg8t1g0RSjvUya0sXT944f8PwaHEqTt
-	WUEsVo9TRjCSfBbOZ7g/jW//keRfGgruiiYDaUnp94T0YEQdiIafWpvFcHnXouXzCKouHtHobug
-	/sdkubIRUAF0gSBSF8rNyB70b89FIfjnt6TFPrXXwR0C0nvdJ46mJj6oagEGNZ9G2OrPIdnWZtR
-	/DwAZ2ntUM65VCi8vwV4wudfNL9I4R/jIcOyBJZZD26nEVlWG3qPb
-X-Received: by 2002:ad4:5c87:0:b0:926:613c:2728 with SMTP id 6a1803df08f44-926613c275cmr358500336d6.18.1798677833506;
-        Wed, 30 Dec 2026 16:43:53 -0800 (PST)
+        bh=0O5ztRbb0+KWDDVEMk+2v/ZrwULfyqfh6dSYUgX0teE=;
+        b=djqEYlkmJ5Evm86QecBDIJGs4CLHR8wkseChsUgPj9Y75COVACKuJFqzUOjNKWZYPG
+         8VVIxl6rtO/nrWJ6MWGoq1HQsb4qEJ/B7pBy+DwOTVjISjpVNJRaxgltfVWTQKixvnWc
+         mgu2SQtoCtqf5vFTs8Z4Gw0I5RIPG4PNMR2pVTW30t7npH7zdvIT3K0DRMLV23H0YDXq
+         nxkanIot2zbYB26h5cL3MKghQc7DeBaWSwpejZar88bFkLP/qR1BExL1CYQ3yF5GH0tO
+         iyOdT0la7ps0ByUeNXQ88mJhR8wBTHCKJbzwHVj2+p9vWUHgxcldbnNgSqkh8YcAuHod
+         eC7A==
+X-Gm-Message-State: AB4q+uEue81A73aE4bnJtpW+dvXgmjbVvF0KuEAd51EioAtxAMMdabGd
+	OlSqfriFByAfstarrS24TDPTzuNbrpe28hd+aQKea/13/yKY95Eye6l5BaG4XC8V
+X-Gm-Gg: AZFdTZdy2nKuLlpjOW7/1Q1tvdbqPITfwquwY+XTPuJdtF5udybfeGuHEy+XwbIdItK
+	uBQXDHYA/8AHqVWn3bG4xO8+gv4kkbLAdNEpFH6Pzl2/gzWadKwIwvCDEHRhIEC/eLlhUqH6u/g
+	6j7OJNxScAZIWl7cZQENSf0nWcbUnS/COq/+WUe7xyklq2sxVU2zkcP/Hs7BvPTGJqO81MGtQYv
+	yLotA08sbqU4vVf2UieZ6DG86zfLzso5gJcYI7xQcD51/guJ5Hu6HCF8kuUrCbgpjcINo32OVe3
+	BH7/2c2B0M8CGa27FAEHDsrdVkAVkzdge42QOff3Rx11ZHrns2YtnEtPdi4DsV8Adt7mKL84aus
+	y++MDUcR32DOurJjkfaWdzjjkQadzzWqFyl7bdlV53Exb7ZK+NTW/UeqmvLIpWvOwToUM47kyn8
+	PgfwBvH6waVAJn6g20yi4cuyxnB4yVraOXW9gvd47SVZhc+F+fPM91Q33bYBxE0l2iUaFTrEi2B
+	J9xWyu/N98Bc6Jf7ewdDhgus3Ul9wRoJVJjmfGK0+2ORMGLZMNnVpe+zpUovoAFXkPKEavbqxZA
+	QnVeuPYZdFI6/amgeWIJzEClU5JDqfn0XKgvQuJdQVQUw9Q2BcTJ4YjuSrLXCRYRmvSmqxKqrWY
+	TV9xvAQQfEM9EHsoCuhSawZrshVEvWWXMYBf+/UdgqRCKD/BYDi9gGWxQ+Y6M6YV1Xf2VZxBDaw
+	==
+X-Received: by 2002:a05:620a:7085:b0:954:f5d8:85e6 with SMTP id af79cd13be357-955a2067688mr5223455085a.22.1798677878672;
+        Wed, 30 Dec 2026 16:44:38 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92493a954bdsm250266126d6.23.2026.12.30.16.43.52
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525408749csm2600956885a.29.2026.12.30.16.44.37
         for <yocto-patches@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:43:52 -0800 (PST)
-Date: Wed, 30 Dec 2026 19:43:51 -0500
+        Wed, 30 Dec 2026 16:44:37 -0800 (PST)
+Date: Wed, 30 Dec 2026 19:44:36 -0500
 From: Trevor Woerner <twoerner@gmail.com>
 To: yocto-patches@lists.yoctoproject.org
-Subject: Re: [yocto-patches] [meta-rockchip][PATCH] kernel: add the layer's
- kernel files only for Rockchip machines
-Message-ID: <azWlR9OZ79_cvwlo@localhost.localdomain>
-References: <18F56CC87AABA137.1697558@lists.yoctoproject.org>
+Subject: Re: [yocto-patches] [meta-rockchip][PATCH] SECURITY.md: add file
+Message-ID: <azWldICDOYyodswy@localhost.localdomain>
+References: <18F5C72E5614C91C.1918283@lists.yoctoproject.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <18F56CC87AABA137.1697558@lists.yoctoproject.org>
+In-Reply-To: <18F5C72E5614C91C.1918283@lists.yoctoproject.org>
 List-Id: <yocto-patches.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 31 Dec 2026 00:44:01 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5862
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto-patches@lists.yoctoproject.org>; Thu, 31 Dec 2026 00:44:41 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto-patches/message/5863
 
-On Mon 2026-12-28 @ 08:07:09 AM, Trevor Woerner via yocto-patches wrote:
-> kernel-yocto checksums every FILESEXTRAPATHS directory that holds
-> configuration fragments, so prepending linux-rockchip/ for every machine
-> changed linux-yocto's task signatures on other machines too, and
-> yocto-check-layer's signature test fails. Only Rockchip machines use
-> these files, so add the directory for them alone.
+On Tue 2026-12-29 @ 11:43:42 AM, Trevor Woerner via yocto-patches wrote:
+> The file gives users and security researchers one place to learn how
+> to report a vulnerability in this layer, including privately before it
+> is public, what the layer covers, and which branches receive fixes.
 > 
 > AI-Generated: codex/claude-opus 5.5 (xhigh)
 > Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 > ---
->  recipes-kernel/linux/linux-rockchip.inc | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  SECURITY.md | 31 +++++++++++++++++++++++++++++++
+>  1 file changed, 31 insertions(+)
+>  create mode 100644 SECURITY.md
 
 Applied to meta-rockchip, master branch.
 
-> diff --git a/recipes-kernel/linux/linux-rockchip.inc b/recipes-kernel/linux/linux-rockchip.inc
-> index cba82aa1c886..b023a3f607de 100644
-> --- a/recipes-kernel/linux/linux-rockchip.inc
-> +++ b/recipes-kernel/linux/linux-rockchip.inc
-> @@ -1,4 +1,4 @@
-> -FILESEXTRAPATHS:prepend := "${THISDIR}/linux-rockchip:"
-> +FILESEXTRAPATHS:prepend:rockchip := "${THISDIR}/linux-rockchip:"
-> 
->  # 32-bit devices
->  COMPATIBLE_MACHINE:firefly-rk3288 = "firefly-rk3288"
+> diff --git a/SECURITY.md b/SECURITY.md
+> new file mode 100644
+> index 000000000000..7413e74421d7
+> --- /dev/null
+> +++ b/SECURITY.md
+> @@ -0,0 +1,31 @@
+> +How to Report a Potential Vulnerability
+> +======================================+
+> +If you would like to report a public issue in this layer (for example,
+> +one with a released CVE number), please send it to the yocto-patches
+> +mailing list (yocto-patches@lists.yoctoproject.org) with
+> +"[meta-rockchip]" in the subject, copying the maintainer listed in the
+> +README.
+> +
+> +If you are dealing with a not-yet-released or urgent issue, please send
+> +it privately to the maintainer listed in the README, copying the Yocto
+> +Project Security team at security@yoctoproject.org. Include as many
+> +details as possible: the machine, the recipe and its version, the
+> +layer's revision, and any example code, if available.
+> +
+> +Scope
+> +-----
+> +
+> +This covers the layer's own metadata: its recipes, classes, machine
+> +configurations, kernel configuration fragments, and patches. Issues in
+> +the software it builds, such as the Linux kernel, U-Boot, Trusted
+> +Firmware-A, or Rockchip's binary firmware, belong with those projects,
+> +and issues in another layer's recipes belong with that layer.
+> +
+> +Branches maintained with security fixes
+> +---------------------------------------
+> +
+> +Fixes are made on master first, and backported to a release branch on
+> +request while the corresponding Yocto Project release is maintained.
+> +The [Releases page](https://www.yoctoproject.org/development/releases/)
+> +lists which releases those are.
 > --
 > 2.50.0.173.g8b6f19ccfc3a
 > 
@@ -99,8 +124,8 @@ Applied to meta-rockchip, master branch.
 > 
 > -=-=-=-=-=-=-=-=-=-=-=-
 > Links: You receive all messages sent to this group.
-> View/Reply Online (#5830): https://lists.yoctoproject.org/g/yocto-patches/message/5830
-> Mute This Topic: https://lists.yoctoproject.org/mt/122965591/900817
+> View/Reply Online (#5853): https://lists.yoctoproject.org/g/yocto-patches/message/5853
+> Mute This Topic: https://lists.yoctoproject.org/mt/122982592/900817
 > Group Owner: yocto-patches+owner@lists.yoctoproject.org
 > Unsubscribe: https://lists.yoctoproject.org/g/yocto-patches/leave/13168745/900817/63955952/xyzzy [twoerner@gmail.com]
 > -=-=-=-=-=-=-=-=-=-=-=-
